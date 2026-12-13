@@ -1,0 +1,7 @@
+# Research status
+
+The [manuscript](paper/paper.pdf) proves a uniform signed correction to both Pólya counts for the parallel square frames in Theorem 1 and gives separate size bounds for freely placed, rotated holes. The parameter normalization in Section 2 makes the target depend only on the scaled inner side and nominal thickness. Section 3 treats all scaled outer sides at least 128. Section 4 supplies a Dirichlet projection gap and Neumann trial spaces for the bounded remainder.
+
+Theorem 3 permits arbitrary orientations and aspect ratios for rectangular holes. In Section 6 a trace bound controls the loss of Neumann modes on the small holes collectively. Subtracting individual counts only on the finitely many larger holes avoids the divergence of the sum of their zero-mode contributions. The theorem concerns a variational count, with compact embedding verified separately for a family with infinitely many holes.
+
+The [exact checks](code/README.md) cover every bounded parameter box, the intermediate square radii, the rational inertia counts and the low frequencies for multiple holes. The [evidence map](paper/tex/EVIDENCE.md) distinguishes the checked arithmetic from the continuous proof. The [literature notes](paper/notes/2026-12-13-literature.md) compare this result with thin-frame, displaced-hole and small-hole theorems. Chandru's Dirichlet preprint already covers a wider one-hole displacement range for the uncorrected inequality. Arbitrary multiply connected domains and larger freely placed holes remain outside the proof.

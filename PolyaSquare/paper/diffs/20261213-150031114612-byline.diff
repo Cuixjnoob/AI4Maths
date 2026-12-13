@@ -1,0 +1,25 @@
+diff --git old/main.tex new/main.tex
+index 92d1de625326aa9ea385256e109a5205128601d6..7541cf9dc059934311827888a5456a1b53cf2b62 100644
+--- old/main.tex
++++ new/main.tex
+@@ -17,16 +17,16 @@
+ \newcommand{\ind}{\mathbf 1}
+ 
+ \title{Quantitative P\'olya Inequalities for Square Frames and Perforated Squares}
+-\author{AI-generated mathematical result by OpenAI Codex}
++\author{ChatGPT 6.3 Astra}
+ \date{13 December 2026}
+ \hypersetup{pdftitle={Quantitative Pólya Inequalities for Square Frames and Perforated Squares},
+-  pdfauthor={OpenAI Codex (AI-generated mathematical result)}}
++  pdfauthor={ChatGPT 6.3 Astra}}
+ 
+ \begin{document}
+ \maketitle
+ \begin{center}
+-\small OpenAI Codex produced the mathematical argument, manuscript and
+-verification programs. The proof is computer-assisted.
++\small The mathematical derivations, manuscript and verification code
++are AI-generated. The proof is computer-assisted.
+ \end{center}
+ 
+ \begin{abstract}

@@ -1,0 +1,1251 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\D}{\mathrm D}
+\newcommand{\N}{\mathrm N}
+\newcommand{\ind}{\operatorname{ind}_{-}}
+\newcommand{\scm}{\mathrm{sc}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\ran}{ran}
+
+\title{Half-Order Riesz Means and P\'olya's Inequalities\\
+for Cylinders and Sectors of Revolution}
+\author{ChatGPT 6.3 Astra}
+\date{13 December 2026}
+\hypersetup{pdftitle={Half-Order Riesz Means and Pólya's Inequalities for Cylinders and Sectors of Revolution},
+pdfauthor={ChatGPT 6.3 Astra}}
+
+\begin{document}
+\maketitle
+\begin{center}
+\small The mathematical derivations, manuscript and verification code
+are AI-generated. Section~\ref{sec:certificate} uses a finite rational check.
+\end{center}
+
+\begin{abstract}
+We prove the sharp semiclassical bounds for Riesz means of order
+$1/2$ on bounded convex sets, for both Dirichlet and Neumann
+conditions. The Neumann lower bound holds on every bounded open
+set. Consequently the strict P\'olya inequalities hold on cylinders
+of any length over convex bases, with a signed remainder proportional
+to the entire surface area. The Neumann inequality holds over
+arbitrary bases. We also give estimates for sectors of revolution.
+The proof uses one-dimensional matrix Schr\"odinger operators.
+For Dirichlet data a common endpoint of radial sections gives a
+contractive determinant. Its loss on the real axis controls the
+angular remainder in low dimensions, with a finite rational check.
+For convex sets both critical Riesz exponents are strictly below
+$1/2$. This verifies the half-order hypotheses in the shape
+optimization theorem of Frank and Larson.
+\end{abstract}
+
+\section{Results and scope}
+
+Write $H^\D_U$ and $H^\N_U$ for the nonnegative Laplacians on a
+nonempty bounded open set $U\subset\R^d$, defined by the gradient form on
+$H^1_0(U)$ and $H^1(U)$, respectively. Put
+\[
+ L_{\gamma,d}=(2\pi)^{-d}\int_{|p|<1}(1-|p|^2)^\gamma\,dp,\qquad
+ R^\sharp_\gamma(U,E)=\Tr(E-H^\sharp_U)_+^\gamma
+ \quad(\gamma>0).
+\]
+We allow infinite traces. For counting we use
+$N_\D(U,E)=\Tr\mathbf 1_{[0,E]}(H^\D_U)$ and
+$N_\N(U,E)=\Tr\mathbf 1_{[0,E)}(H^\N_U)$.
+P\'olya's inequalities ask whether
+\begin{equation}\label{eq:polya}
+ N_\D(U,E)\le L_{0,d}|U|E^{d/2}\le N_\N(U,E)
+ \qquad(E>0).
+\end{equation}
+With discrete spectra these conventions place the first Dirichlet
+eigenvalue at index one and the first Neumann eigenvalue at index zero.
+
+\begin{theorem}\label{th:half}
+For every nonempty bounded open $U\subset\R^d$ and $E>0$,
+\begin{equation}\label{eq:halfN}
+ R^\N_{1/2}(U,E)> L_{1/2,d}|U|E^{(d+1)/2}.
+\end{equation}
+The Dirichlet upper bound
+\begin{equation}\label{eq:halfD}
+ R^\D_{1/2}(U,E)< L_{1/2,d}|U|E^{(d+1)/2}
+\end{equation}
+holds if $U$ is convex. It also holds if, in some orthogonal
+coordinates and up to translation,
+\begin{equation}\label{eq:subgraph}
+ U=\{(s,z): z\in G,\ 0<s<h(z)\},
+\end{equation}
+where $G\subset\R^{d-1}$ is bounded and open and $h$ is bounded,
+positive and lower semicontinuous.
+In one dimension both assertions hold for every bounded open set.
+The leading constant is optimal on both sides.
+\end{theorem}
+
+\begin{theorem}\label{th:cylinder}
+For any $\ell>0$, the cylinder $U\times(0,\ell)$ satisfies the strict
+Neumann inequality in \eqref{eq:polya} in dimension $d+1$. It satisfies
+the strict Dirichlet inequality whenever the base satisfies
+\eqref{eq:halfD}, in particular for every bounded convex base.
+\end{theorem}
+
+For convex bases Theorem~\ref{th:surface} strengthens both conclusions
+by a term of order $|\partial(U\times(0,\ell))| E^{d/2}$ with a
+constant depending only on dimension. The Dirichlet upper bound is
+truncated at zero. This answers the remainder question in
+\cite[Question 1.5]{GMWZ} for cylinders with convex bases. The
+product estimates of \cite[Theorem 2.3]{JL} and
+\cite[Theorems 3.2 and 3.5]{GMWZ} assume the corresponding pointwise
+inequality on the base. Our proof uses the half-order estimates
+there and gives a constant uniform over the convex class.
+In eigenvalue notation the strict counting bounds on a domain $Y$
+of dimension $n$, when the spectra are discrete, read
+\[
+ \lambda_k^\D(Y)>
+ \left(\frac{k}{L_{0,n}|Y|}\right)^{2/n}>
+ \lambda_k^\N(Y),\qquad k\ge1.
+\]
+Indeed at a positive eigenvalue the inclusive Dirichlet count is at
+least its index and the strict Neumann count is at most its index.
+Zero Neumann eigenvalues with positive index satisfy the bound directly.
+
+For a bounded nonempty open set $B\subset (0,\infty)\times\R^m$ and
+$0<\alpha\le 2\pi$, define
+\[
+ S_\alpha(B)=\{(r\cos\theta,r\sin\theta,z):
+          (r,z)\in B,\ 0<\theta<\alpha\}.
+\]
+At $2\pi$ the two sides of the cut remain separate. For example, when
+$m=1$ the section $B$ can be a disk in the open half-plane with any
+finite collection of closed interior disks removed.
+
+\begin{theorem}\label{th:sector}
+Let $m\ge1$. The strict Neumann inequality holds on $S_\alpha(B)$
+for every such $B$ and $\alpha$. The strict Dirichlet inequality holds
+if
+\begin{equation}\label{eq:radialgraph}
+ B=\{(r,z):z\in G,\ a<r<h(z)\}
+\end{equation}
+with $a\ge0$ constant, $G$ bounded and open, and $h>a$ bounded and
+lower semicontinuous. In particular both inequalities hold on every
+sector of a ball about an axis through its center.
+\end{theorem}
+
+Freitas and Salavessa \cite[Sections 3--4]{FS} obtained sufficiently
+fine sector subdivisions of certain analytic convex solids of
+revolution and an improved universal Dirichlet constant for cylinders.
+He and Wang \cite[Theorem 1.2]{HW} proved both inequalities for
+sufficiently thin cylinders over piecewise smooth bases. Their
+discussion before that theorem identifies the missing order $1/2$
+in the product argument. Theorem~\ref{th:cylinder} removes the length
+restriction on the Neumann side, and on the Dirichlet side for
+convex bases and for \eqref{eq:subgraph}. The distinction between the base and its cylinder
+matters. A half-order estimate on $U$ controls a weighted average of
+its counting function. The unrestricted pointwise inequalities
+\eqref{eq:polya} on $U$ remain outside these conclusions.
+
+The Dirichlet proof for convex sets is given in
+Section~\ref{sec:radial}. It also treats radial graphs with arbitrary
+positive radial lengths in dimensions $d\ge4$, and with a restriction
+on opposite directions in dimensions two and three. For simply connected
+planar bases, the stronger pointwise Dirichlet theorem of Tang and Wang
+\cite[Theorem 1.2]{TW} already implies \eqref{eq:halfD} by integration.
+We give a common proof for convex bases in all dimensions. It combines
+a one-dimensional loss estimate with the shifted spherical bound
+of Buoso, Luzzini, Provenzano and Stubbe \cite{BLPS}.
+The uniform version of the radial estimate also has a consequence
+for optimization over convex sets. Frank and Larson
+\cite[Theorems 1.3 and 2.1]{FL} put both critical exponents below one
+and derived a shape theorem conditional on a half-order bound in
+one lower dimension. Section~\ref{sec:convex} puts both exponents
+strictly below one half and verifies that condition in every dimension.
+
+To see the role of the exponent, a fixed base eigenvalue $\lambda<E$
+contributes $\lfloor \ell\sqrt{E-\lambda}/\pi\rfloor$ Dirichlet
+modes or $\lceil \ell\sqrt{E-\lambda}/\pi\rceil$ Neumann modes.
+Thus at a fixed energy, for a base with discrete spectrum, the
+non-strict half-order estimate is equivalent to the corresponding
+non-strict counting bound on cylinders of all lengths. The converse
+follows by dividing by $\ell$ and letting $\ell$ tend to infinity.
+Here $L_{1/2,d}=\pi L_{0,d+1}$.
+
+\section{Two one-dimensional estimates}\label{sec:one}
+
+For a quadratic form $q$, let $\ind q$ be the supremum of the
+dimensions of subspaces on which $q$ is strictly negative. We use
+\begin{equation}\label{eq:layer}
+ \Tr(H)_-^{1/2}=\int_0^\infty \ind(H+t^2)\,dt
+\end{equation}
+for a lower semibounded self-adjoint operator $H$, with form notation
+on the right. This follows by the spectral theorem and integration of
+the indicator $0<t<\sqrt{-\lambda}$ for $\lambda<0$.
+
+\begin{lemma}[Full-line lower bound]\label{lem:full}
+Let $V$ be a bounded measurable Hermitian matrix function of finite
+size with $\int_{\R}(1+|s|)\|V(s)\|\,ds<\infty$. Then
+\begin{equation}\label{eq:matrixN}
+ \Tr\left(-\frac{d^2}{ds^2}-V\right)_-^{1/2}
+ \ \ge\ \frac14\int_{\R}\tr V(s)\,ds .
+\end{equation}
+The form domain is $H^1(\R;\C^n)$. No sign condition on $V$ is needed.
+\end{lemma}
+
+\begin{proof}
+For smooth compactly supported potentials this follows from the first
+matrix trace identity in Laptev and Weidl \cite[Section 1.10, (1.60),
+(1.63)]{LW}, with potential $-V$. We give the determinant argument
+to explain the change of sign in the next lemma.
+
+First assume $\supp V\subset[-b,b]$. Let $F$ solve
+$-F''-VF=k^2F$ with $F(s,k)=e^{iks}I$ for $s\ge b$. For $s<-b$
+write $F=e^{iks}A(k)+e^{-iks}C(k)$. Setting $M=e^{-iks}F$ gives
+\[
+ M(s,k)=I+\int_s^b\frac{1-e^{2ik(y-s)}}{2ik}V(y)M(y,k)\,dy,
+ \qquad A(k)=I+\frac1{2ik}\int_{-b}^b V(y)M(y,k)\,dy .
+\]
+Thus $A$ is analytic except for a possible pole at zero. Uniformly
+for $\operatorname{Im}k\ge0$ as $|k|\to\infty$, iteration gives
+$M=I+O(|k|^{-1})$ on the support. For real $k\ne0$ the conserved
+matrix $F^*F'-(F')^*F$ gives $A^*A-C^*C=I$, so $|\det A|\ge1$.
+
+The zeros of $\det A$ in the upper half-plane correspond to negative
+eigenvalues $-\kappa^2$, with $k=i\kappa$. Indeed a vector in
+$\ker A$ gives a solution decaying at both ends, and self-adjointness
+forces $k^2$ to be real. Conversely all decaying solutions arise this
+way. There are finitely many zeros since $\det A$ is meromorphic at
+zero and tends uniformly to one at infinity. Their orders matter for
+the lower bound. At such a zero put $\psi_c=F(\cdot,i\kappa)c$ for
+$c\in\ker A$. For $d\in\ker A$, the Wronskian of $\psi_d$ with
+$F$ gives $(Cd)^*A=0$. The map $d\mapsto Cd$ is injective on the
+kernel by uniqueness, so its image is the whole left null space.
+With a dot denoting differentiation in $\kappa$, integration of
+\[
+ \bigl(\psi_d^*\dot F'c-(\psi_d')^*\dot F c\bigr)'
+       =2\kappa\psi_d^*\psi_c
+\]
+gives $(Cd)^*\dot A c=\int_\R\psi_d^*\psi_c\,ds$. The boundary
+values of the Wronskian are zero on the right and
+$-2\kappa(Cd)^*\dot A c$ on the left. This positive definite Gram
+matrix makes the derivative from the kernel to the cokernel invertible.
+In bases adapted to these spaces, the singular block therefore has
+an invertible linear term and both off-diagonal blocks vanish at the
+zero. Taking the Schur complement gives order exactly $\dim\ker A$.
+
+Form $B(k)=\prod_j(k-i\kappa_j)/(k+i\kappa_j)$ with these
+multiplicities. Then $B/\det A$ is analytic in the upper half-plane,
+has modulus at most one on the real line and tends uniformly to one
+at infinity. The possible singularity at zero is removable by
+meromorphicity and the real-axis bound. The maximum principle applied
+at $i\tau$ gives
+\[
+ 1+\frac{\frac12\int_\R\tr V-2\sum_j\kappa_j}{\tau}
+       +O(\tau^{-2})=\frac{B(i\tau)}{\det A(i\tau)},\qquad
+ \left|\frac{B(i\tau)}{\det A(i\tau)}\right|\le1 ,
+\]
+which proves \eqref{eq:matrixN} for compact support.
+
+For general $V$ take $V_j=\mathbf 1_{[-j,j]}V$.
+The form error is at most $\|V_j-V\|_1\|u\|_\infty^2$, hence tends to
+zero in the $H^1$ form norm. The negative indices are uniformly
+bounded. Indeed, impose zero values at $\pm R$, at cost at most $2n$
+dimensions. On the right tail use
+$|u(s)|^2\le(s-R)\int_R^\infty |u'|^2$ and the corresponding inequality
+on the left. The tails are nonnegative for large fixed $R$ by uniform
+integrability of the first moments. On the middle interval comparison
+with a fixed constant potential gives a finite bound. By min--max the
+successive variational levels below zero, padded by zeros, converge.
+For clarity, on unit vectors of nonpositive energy the derivative norm
+is uniformly bounded, so the form error is uniformly small on every
+negative trial subspace in either comparison. The uniform index bound
+now gives convergence of the sums, proving \eqref{eq:matrixN}.
+\end{proof}
+
+For the upper estimate all intervals share an endpoint. We propagate
+from their separate endpoints towards the common one, so that new
+coordinates enter the system with zero position.
+
+\begin{lemma}[Intervals with a common endpoint]\label{lem:channel}
+Let $l_1,\ldots,l_n>0$. Let $A(r)$ be an absolutely continuous real
+symmetric matrix on $[0,\max l_i]$ with $A(0)\ge0$ and $A'(r)\ge0$
+almost everywhere, in the sense of quadratic forms. Extend each
+component of $y\in\bigoplus_i H^1_0(0,l_i)$ by zero. For the operator
+$H$ with form
+\[
+ \sum_i\int_0^{l_i}|y_i'|^2\,dr
+ -\int_0^{\max l_i}y(r)^*A(r)y(r)\,dr
+\]
+we have
+\begin{equation}\label{eq:matrixD}
+ 4\Tr(H)_-^{1/2}
+ \le \sum_i\int_0^{l_i} A_{ii}(r)\,dr
+ -\frac1\pi\int_\R\sum_j d_j(k)\,dk ,
+\end{equation}
+where the nonnegative terms $d_j$ are defined in \eqref{eq:loss} below.
+\end{lemma}
+
+\begin{proof}
+Reverse the coordinate by $s=-r$. Continue all the intervals past
+the common endpoint $s=0$ by free half-lines. The enlarged system
+has form domain $\bigoplus_i H^1_0(-l_i,\infty)$ and zero potential
+for $s>0$. The original functions extend by zero. Its spectrum
+below zero is discrete by compactness of the form perturbation on
+the bounded interaction region. Let $P(s)$
+project onto the coordinates with $-l_i\le s$ and put $C(s)=A(-s)$
+for $s\le0$. For each $j$ let $Y_j(s,k)$ start at $s=-l_j$ with
+position zero and velocity $e_j$. Before that time set it equal to
+zero. After it starts it solves
+\begin{equation}\label{eq:flow}
+ Y_j''+k^2 Y_j=-P(s)C(s)Y_j .
+\end{equation}
+A coordinate that opens later starts at zero with zero velocity
+in this column. Thus $P Y_j=Y_j$ and $P Y_j'=Y_j'$ almost everywhere.
+The solution on active coordinates is exactly the equation with the
+corresponding principal submatrix.
+
+Let $F(k)$ have columns $e^{ikl_j}(Y_j'(0,k)-ikY_j(0,k))$.
+Its entries are entire by the integral equation for \eqref{eq:flow}.
+At $k=i\kappa$, $\kappa>0$, the condition $Y'(0)=-\kappa Y(0)$
+is continuation by a decaying exponential. Thus $\dim\ker F(i\kappa)$
+is the multiplicity of $-\kappa^2$ on the enlarged system. Indeed
+the initial derivatives parametrize exactly the solutions vanishing
+at the separate left endpoints, and the column factors are nonzero.
+The order of the zero of $\det F$ is at least the kernel dimension,
+by choosing a column basis adapted to the kernel.
+
+For real $k$ the columns $Y_j$ are real. After the start of column
+$j$ the derivative of
+$\|Y_j'\|^2+k^2\|Y_j\|^2+\langle C Y_j,Y_j\rangle$
+equals $\langle C'Y_j,Y_j\rangle$. Opening a zero coordinate causes
+no jump. The initial energy is one. Consequently the squared norm
+of column $j$ of $F(k)$ is at most $1-d_j(k)$, where
+\begin{equation}\label{eq:loss}
+ d_j(k)=\int_0^{l_j}
+   \|A'(r)^{1/2}Y_j(-r,k)\|^2\,dr .
+\end{equation}
+The remaining term at the common endpoint is nonnegative.
+Hadamard's inequality yields
+$\log|\det F(k)|\le-\frac12\sum_j d_j(k)$.
+
+We give the large-$k$ calculation, since its coefficient determines
+the constant. Put $Z_j(s)=e^{ik(s+l_j)}Y_j(s,k)$ and
+$K_k(t)=(e^{2ikt}-1)/(2ik)$. Variation of constants gives
+\begin{align*}
+ Z_j(s)&=K_k(s+l_j)e_j-\int_{-l_j}^s K_k(s-v)P(v)C(v)Z_j(v)\,dv,\\
+ F(k)e_j&=e_j-\int_{-l_j}^0 P(v)C(v)Z_j(v)\,dv .
+\end{align*}
+For $\operatorname{Im} k\ge0$ and $t\ge0$, $|K_k(t)|\le1/|k|$.
+It follows first that $Z_j=O(|k|^{-1})$, then that
+$Z_j(s)=K_k(s+l_j)e_j+O(|k|^{-2})$, uniformly. Hence $\det F$ tends
+uniformly to one in the closed upper half-plane. At $k=i\tau$,
+$K_{i\tau}(t)=(1-e^{-2\tau t})/(2\tau)$. In the second integral the
+exponential part costs $O(\tau^{-2})$ including its prefactor. Thus
+\begin{equation}\label{eq:infinity}
+ \det F(i\tau)=1-\frac{1}{2\tau}\sum_j\int_0^{l_j} A_{jj}(r)\,dr
+                   +O(\tau^{-2}).
+\end{equation}
+
+For any finite list of bound states repeated with multiplicity, divide
+$\det F$ by $\prod_j(k-i\kappa_j)/(k+i\kappa_j)$. This gives an analytic
+function $f$ in the upper half-plane with unchanged boundary modulus.
+For a continuous compactly supported cutoff $0\le\chi\le1$, the Poisson
+integral of $-\chi\sum_j d_j/2$ majorizes $\log|f|$. Indeed the
+boundary comparison holds and both sides tend to zero at infinity,
+so the subharmonic maximum principle on large half-disks applies.
+In particular
+\[
+ \log|f(i\tau)|\le-\frac{1}{2\pi}\int_\R
+        \frac{\tau}{\tau^2+k^2}\chi(k)\sum_j d_j(k)\,dk .
+\]
+Multiply by $\tau$ and use \eqref{eq:infinity}. The division adds
+$2\sum_j\kappa_j$ in the limit. Let $\chi$ increase to one and take
+all the bound states. Min--max for the original zero extension gives
+\eqref{eq:matrixD}.
+\end{proof}
+
+\section{Slicing and the transverse Fourier phase}\label{sec:slicing}
+
+Let $m\ge1$, $Q=\prod_{\nu=1}^m(0,b_\nu)$, allowing a translation
+of the box, and $\vartheta\in[0,1]^m$. Write
+\[
+ p_j=\left(\frac{2\pi(j_\nu+\vartheta_\nu)}{b_\nu}\right)_{\nu=1}^m,
+ \quad \phi_j(z)=|Q|^{-1/2}e^{ip_j\cdot z},\qquad j\in\Z^m .
+\]
+These functions form an orthonormal basis on $Q$. Define
+\begin{equation}\label{eq:fourier}
+ P_Q(E,\vartheta)=\frac1{|Q|}\sum_{j\in\Z^m}(E-|p_j|^2)_+ .
+\end{equation}
+For $E>0$,
+\begin{equation}\label{eq:strict}
+ \min_\vartheta P_Q(E,\vartheta)
+ < \int_{[0,1]^m} P_Q(E,\vartheta)\,d\vartheta
+ = L_{1,m}E^{1+m/2}
+ < \max_\vartheta P_Q(E,\vartheta).
+\end{equation}
+The average follows by tiling momentum space. The sum is continuous
+and locally a strictly concave quadratic wherever the active set is
+fixed and nonempty. Such an open set exists near the origin after
+avoiding finitely many threshold surfaces, so the sum is nonconstant.
+
+Consider an open $X\subset\R\times Q$ with sections
+$X_s=\{z:(s,z)\in X\}$. We use either a bounded $X$ with $w=1$ or
+an $X$ bounded above in $s$ with $w=e^{2s}$. Put $M=\int_X w(s)\,ds\,dz$.
+For $t\ge0$ let $n_\sharp(t)$ be the negative index of
+\begin{equation}\label{eq:form}
+ q_t[u]=\int_X\bigl(|u_s|^2+t^2|u|^2+
+                  w(s)(|\nabla_z u|^2-E|u|^2)\bigr)\,ds\,dz .
+\end{equation}
+For Dirichlet data we take $C_c^\infty(X)$, which gives the same
+index as its completion in the norm with squared integrand
+$|u_s|^2+|u|^2+w|\nabla_z u|^2$. For Neumann data we use the space
+of locally $H^1$ functions with this norm finite. In particular our
+Neumann test space at $t=0$ still requires unweighted square
+integrability. A larger space at that single value can only increase
+the lower count.
+
+\begin{proposition}\label{prop:slice}
+For every phase $\vartheta$,
+\begin{equation}\label{eq:sliceN}
+ \int_0^\infty n_\N(t)\,dt\ \ge\ \frac M4 P_Q(E,\vartheta).
+\end{equation}
+If the nonempty fibers in the $s$ direction are intervals
+$(s_0,H(z))$ with a common left endpoint $s_0$, possibly $-\infty$
+when $w=e^{2s}$, then
+\begin{equation}\label{eq:sliceD}
+ \int_0^\infty n_\D(t)\,dt\ \le\ \frac M4 P_Q(E,\vartheta).
+\end{equation}
+\end{proposition}
+
+\begin{proof}[Neumann lower bound]
+Retain the indices $J=\{j:|p_j|^2<E\}$. If $J$ is empty the assertion
+is immediate. For a column $a=(a_j)_{j\in J}$ set
+$Ta=\sum_{j\in J}a_j\phi_j$ and define the Hermitian matrix $V(s)$ by
+\begin{equation}\label{eq:potential}
+ a^*V(s)a=w(s)\int_{X_s}\bigl(E|Ta|^2-|\nabla_z Ta|^2\bigr)\,dz .
+\end{equation}
+The matrix is bounded, vanishes outside the $s$ projection of $X$,
+and has integrable first moment even for the exponential weight.
+In the latter case it is $O(e^{2s})$ at $-\infty$. Its trace is
+\[
+ \tr V(s)=w(s)|X_s| P_Q(E,\vartheta).
+\]
+For $a\in H^1(\R;\C^{|J|})$ restrict $u(s,z)=T a(s)$ to $X$.
+The two unweighted positive terms in \eqref{eq:form} decrease under
+restriction from the whole box, and \eqref{eq:potential} accounts
+for the other terms exactly. Hence
+\[
+ q_t[u]\le\int_\R\bigl(|a'|^2+t^2|a|^2-a^*V(s)a\bigr)\,ds .
+\]
+On each strictly negative subspace of the right side the restriction
+is automatically injective, since a vector mapped to zero would
+have nonnegative form. Integrate the index comparison and apply
+\eqref{eq:layer} and Lemma~\ref{lem:full}. This gives \eqref{eq:sliceN}.
+\end{proof}
+
+\begin{proof}[Dirichlet upper bound]
+First let $s_0$ be finite and translate it to zero, translating the
+weight with it. Extend a test function by zero in every slice.
+On $L^2(Q)$ form the positive finite-rank operator
+\[
+ A=\sum_{j\in J}(E-|p_j|^2)|\phi_j\rangle\langle\phi_j|.
+\]
+By Parseval applied to the zero extension and its derivatives,
+\[
+ \int_{X_s}(E|u|^2-|\nabla_z u|^2)\,dz
+ \le \langle u(s),A u(s)\rangle .
+\]
+The extension vanishes at the box boundary, so integration by parts
+produces no boundary term for any phase. We may work with real test
+functions, since the original real form has the same index after
+complexification. Replace $A$ by the real part of its kernel, a real
+positive operator of finite rank with the same quadratic form on real
+functions. Its diagonal is still the constant $P_Q(E,\vartheta)$.
+
+Extend the length function by zero on missing fibers. Round the lengths
+up to a mesh of size $\varepsilon$, keeping zero lengths zero.
+Partition the positive part into the finitely many measurable sets
+$G_l$ of common rounded length $l$. Allow all longitudinal functions
+in
+\[
+ \bigoplus_l H^1_0((0,l);L^2(G_l)),
+\]
+using extension by zero after the indicated end. The original
+functions lie in this space. The transverse upper bound and this
+enlargement can only increase the negative index. In $L^2(G_l)$ keep
+the span of the restrictions of $\ran A$ and decompose orthogonally
+to it. These are fixed spaces along $(0,l)$. The discarded part
+contributes nonnegative kinetic and mass terms and is annihilated
+by $A$ after extension by zero. In real orthonormal bases of the
+retained spaces we have precisely the system of
+Lemma~\ref{lem:channel} with matrix $w(s)A$ in these bases, plus $t^2$. The trace of the block of $A$
+on the space for $G_l$ is $|G_l|P_Q(E,\vartheta)$, by integrating
+its diagonal. Thus
+\[
+ \int_0^\infty n_\D(t)\,dt
+ \le \frac14 P_Q(E,\vartheta)\sum_l|G_l|\int_0^l w(s)\,ds .
+\]
+Letting $\varepsilon\downarrow0$ proves \eqref{eq:sliceD}.
+For a common endpoint $-\infty$, intersect $X$ with $\{s>-R\}$.
+Every finite-dimensional subspace spanned by compactly supported
+test functions eventually lies in a truncation. The indices increase
+to the full indices, so monotone convergence completes the proof.
+\end{proof}
+
+In the reversed coordinate each additional channel opens at zero
+position, and all active channels run to the same end. With unrelated
+endpoints, a coordinate might have to be removed while its position
+is nonzero. The cross terms in $\langle C Y_j,Y_j\rangle$ then
+prevent the same energy comparison.
+
+\section{From the estimates to eigenvalue counts}\label{sec:application}
+
+\begin{proof}[Proof of Theorem~\ref{th:half} for Neumann data and for Dirichlet subgraphs]
+For $d=m+1\ge2$ take $X=U$, $w=1$ and any box containing the
+transverse projection. By \eqref{eq:layer} the integrated indices are
+$R_{1/2}^\sharp(U,E)$. Use the maximum in \eqref{eq:strict} for
+Neumann and the minimum for Dirichlet. The constants agree because
+\begin{equation}\label{eq:const}
+ \frac14 L_{1,m}=L_{1/2,m+1}=\pi L_{0,m+2}.
+\end{equation}
+Indeed $(2\pi)^{-1}\int_\R(a-p^2)_+^{1/2}\,dp=a_+/4$.
+In dimension one the two sums on an interval of length $b$ are the
+left and right endpoint sums, respectively, for the decreasing
+function $(E-(\pi x/b)^2)_+^{1/2}$ on $[0,\infty)$, with mesh one.
+The integral is $bE/4$ and both comparisons are strict. Add over the
+interval components. On cubes the rescaled sums converge to the
+corresponding integral as $E\to\infty$ by Riemann summation, proving
+optimality.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{th:cylinder} and~\ref{th:sector}]
+For a Dirichlet cylinder the mode formula of Section~1 gives
+$N_\D(Y,E)\le(\ell/\pi)R^\D_{1/2}(U,E)$, where $Y=U\times(0,\ell)$.
+Thus \eqref{eq:halfD} suffices, including the convex case proved below. To retain quantitative estimates in the other cases,
+for the cylinder with $d\ge2$ use $X=U$, $w=1$ and interval length $b=\ell$.
+For the sector take $b=\alpha$ and put
+\[
+ s=\log r,\qquad X=\{(s,z):(e^s,z)\in B\},\qquad w(s)=e^{2s}.
+\]
+In the latter case $r\,dr=e^{2s}\,ds$ and $\partial_r=e^{-s}\partial_s$.
+In both cases the volume of the full domain is $bM$. In the extra
+coordinate $v$ (height or angle) the gradient form minus $E$ times
+the squared norm becomes
+\[
+ \int_0^b\int_X\bigl(|u_s|^2+|u_v|^2+
+                w(s)(|\nabla_z u|^2-E|u|^2)\bigr)\,ds\,dz\,dv .
+\]
+Use cosine modes $j\ge0$ for Neumann and sine modes $j\ge1$ for
+Dirichlet. The form on the $j$th mode is \eqref{eq:form} with
+$t=j\pi/b$. The Neumann modes built out of the specified test space
+belong to the physical $H^1$ space, including when $r$ approaches
+zero. The sum of any finite collection of their negative subspaces
+is strictly negative. For Dirichlet data expand compactly supported
+smooth functions in the sine basis. Parseval gives the sum of the
+mode forms, and each coefficient is a compactly supported smooth
+function on $X$. The index of the orthogonal sum is at most the sum
+of the individual indices, by projecting onto the negative spectral
+subspaces of the completed forms. Density then gives the inequality
+for the full Dirichlet form.
+
+Denote the full domain by $Y$. Since $n_\sharp$ is nonincreasing,
+\begin{align*}
+ N_\N(Y,E)&\ge\sum_{j\ge0} n_\N(j\pi/b)
+      \ge\frac b\pi\int_0^\infty n_\N(t)\,dt ,\\
+ \Tr\mathbf 1_{[0,E)}(H^\D_Y)&\le\sum_{j\ge1}n_\D(j\pi/b)
+      \le\frac b\pi\int_0^\infty n_\D(t)\,dt .
+\end{align*}
+The hypotheses \eqref{eq:subgraph} and \eqref{eq:radialgraph} give
+the required common endpoint in the Dirichlet case. For the inclusive
+Dirichlet count first use energy $E+\varepsilon$ with the minimizing
+phase at $E$ held fixed, then let $\varepsilon\downarrow0$.
+The sum \eqref{eq:fourier} is continuous in energy. We obtain the
+quantitative comparisons
+\begin{equation}\label{eq:quant}
+ N_\D(Y,E)\le\frac{|Y|}{4\pi}\min_\vartheta P_Q(E,\vartheta),
+ \qquad
+ N_\N(Y,E)\ge\frac{|Y|}{4\pi}\max_\vartheta P_Q(E,\vartheta).
+\end{equation}
+The left bound in \eqref{eq:quant} uses \eqref{eq:subgraph} or \eqref{eq:radialgraph}.
+The strict bounds follow from \eqref{eq:strict} and \eqref{eq:const}.
+When $d=1$ in the cylinder case, apply Theorem~\ref{th:half} on
+each interval component and add the cylinder estimates. For $d\ge2$,
+the preceding transverse argument uses a box of positive dimension.
+\end{proof}
+
+\section{Dirichlet bounds from radial sections}\label{sec:radial}
+
+We now allow the longitudinal direction to vary. This permits a
+common endpoint on a convex body even when no parallel family of
+chords has one. The price is an angular spectral sum. The real-axis
+term in \eqref{eq:matrixD} will pay for the excess of this sum in
+the four lowest angular dimensions.
+
+\begin{theorem}\label{th:star}
+Let $d=m+1\ge2$. Suppose that, away from the origin, the nonempty
+radial sections of a bounded open set $U$ are $(0,h(\theta))$,
+$\theta\in\Gamma\subset S^m$. For $m=1,2$ assume in addition that
+$\Gamma\cap(-\Gamma)=\varnothing$. Then \eqref{eq:halfD} holds.
+For every finite $H>0$, the ratio of the left side to the right side
+is bounded by a constant strictly below one depending only on $m,H$
+when $\sqrt E\sup h\le H$.
+\end{theorem}
+
+Every nonempty bounded open convex set satisfies these hypotheses
+after translation. Choose any boundary point as the origin and a
+supporting hyperplane there. All directions meeting the open set lie
+in one open hemisphere, and convexity gives the indicated sections.
+
+\subsection{The angular operator}
+
+Scale the domain by $\sqrt E$ so that the energy is one. Let $\sigma$
+be probability measure on the full sphere, also used by restriction
+on $\Gamma$. Multiply the unknown by $|S^m|^{1/2}r^{m/2}$ in polar
+coordinates. Integration by parts transforms the Dirichlet form
+minus the squared norm into
+\begin{equation}\label{eq:radial}
+ \int_0^\infty \left(\|\partial_r u\|^2+
+      \langle (r^{-2}T-1)u,u\rangle\right)dr,\qquad
+ T=-\Delta_{S^m}+m(m-2)/4 .
+\end{equation}
+We start with smooth compactly supported test functions away from
+zero. If zero is interior then $m\ge3$ by the hypotheses, and a cutoff
+on a ball of radius $\varepsilon$ has gradient cost
+$O(\varepsilon^{d-2})$, giving form density.
+
+For $m\ge3$ use zero extension in angle. For $m=1,2$ put a copy of
+the angular function on $-\Gamma$ by oddness under the antipodal
+map, put zero elsewhere and divide by $\sqrt2$. The two copies have
+disjoint supports. This map, denoted by $J$, preserves the norm and
+angular energy on test functions and commutes with radial differentiation.
+In the latter case use only the odd subspace on the sphere. In either
+case set
+\[
+ A(r)=J^*(1-r^{-2}T)_+J,\qquad A(0)=0 .
+\]
+Replacing the potential in \eqref{eq:radial} by $-A(r)$ lowers the
+form. The operator $A$ is increasing in $r$, with $0\le A\le I$.
+Only finitely many angular degrees occur on a bounded range of radii,
+and the scalar multipliers are absolutely continuous there.
+
+Write $\nu_l$ for the shifted eigenvalues and $g_l$ for the constant
+diagonal of the corresponding projection pulled back by $J$, with
+respect to $d\sigma$. The data are
+\[
+\begin{array}{c|c|c|c}
+ m& l&\nu_l&g_l\\ \hline
+ 1&1,3,\ldots&l^2-1/4&4\\
+ 2&1,3,\ldots&l(l+1)&2(2l+1)\\
+ \ge3&0,1,\ldots&(l+(m-1)/2)^2-1/4&
+ (2l+m-1)(l+m-2)!/(l!(m-1)!)
+\end{array}
+\]
+Indeed degree $l$ harmonics have eigenvalue $l(l+m-1)$ and parity
+$(-1)^l$. Their dimension for $m\ge2$ is the difference between the
+dimensions of homogeneous polynomials of degrees $l$ and $l-2$ in
+$m+1$ variables. Rotation invariance makes the full projection
+diagonal constant, equal to that dimension. Odd extension doubles it
+for odd degrees since the measure on $\Gamma$ has not been renormalized.
+On the circle each positive degree has two modes. In particular
+the smallest $\nu_l$ in each row is positive.
+
+Define
+\[
+ \begin{split}
+ a(r)&=\sum_l g_l(1-\nu_l/r^2)_+,\qquad
+ S(r)=\sum_{\nu_l\le r^2}g_l\nu_l,\qquad b(r)=2S(r)/r^3,\\
+ G(h)&=\int_0^h a(r)\,dr
+       =\sum_l g_l (h-\sqrt{\nu_l})_+^2/h,\qquad
+ c_m=\frac4{m!(m+2)} .
+ \end{split}
+\]
+Here $a$ and $b$ are the diagonals of $A$ and $A'$ almost everywhere.
+When $S(r)>0$ write $\nu_*(r)$ for the largest active $\nu_l$.
+Our target for four times the half-order mean is
+\begin{equation}\label{eq:target}
+ 4L_{1/2,d}|U|=\int_\Gamma c_m\,\frac{h(\theta)^{m+1}}{m+1}\,d\sigma(\theta),
+\end{equation}
+since $4L_{1/2,m+1}|S^m|=c_m$ by the beta integral.
+
+\subsection{A lower bound on the real-axis loss}\label{sec:loss}
+
+We show that
+\begin{equation}\label{eq:integrated}
+ 4R^\D_{1/2}(U,1)
+ \le\int_\Gamma \bigl(G(h(\theta))-D(h(\theta))\bigr)\,d\sigma(\theta)
+\end{equation}
+where, with $t=h-r$,
+\begin{equation}\label{eq:D}
+ D(h)=\frac23\int_{\substack{0<r<h\\S(r)>0}} b(r)
+       \min\left\{t,\frac1t\sqrt{\frac{S(r)}{a(h)\nu_*(r)}}\right\}dr .
+\end{equation}
+Empty integrals are zero. The notation $D(h)$ denotes a correction,
+distinct from the count $N_\D$.
+
+Round radial lengths upwards on a mesh as in
+Proposition~\ref{prop:slice}. Within a set of directions of the
+same rounded length keep the span of the restrictions of all active
+angular harmonics up to the maximum rounded length. This is a fixed
+finite-dimensional space on each such set. The orthogonal complements
+are annihilated by $A(r)$ for all relevant $r$ and can contribute
+no negative eigenvalues. Denote the resulting matrix by $A$ again,
+and put $B=A'$. A group $I$ of channels of common length $h$,
+corresponding to directions of measure $w_I$, satisfies
+\begin{equation}\label{eq:group}
+ \sum_{j\in I} A_{jj}(r)=w_I a(r),\qquad
+ \sum_{j\in I} B_{jj}(r)=w_I b(r),\qquad
+ \|B(r)\|\le 2\nu_*(r)/r^3
+\end{equation}
+where the derivatives exist and $S(r)>0$. The trace identities
+follow by integrating the kernel diagonals on this group. The norm
+bound follows by compression of the angular multiplier. In particular
+the first term of \eqref{eq:matrixD} contributed by the group is
+$w_I G(h)$.
+
+Fix $j\in I$. In elapsed time $t$ from its opening write
+$P_t=P(t-h)$ and $C_t=A(h-t)$, with $P$ from \eqref{eq:flow}.
+For $\alpha,\beta\ge0$, $\alpha+\beta\le h$, solve the integral
+equation
+\[
+ U_j(\alpha,\beta)=e_j-
+ \int_0^\alpha\int_0^\beta P_{u+v} C_{u+v} U_j(u,v)\,dv\,du .
+\]
+Successive terms are bounded in norm by
+$(\alpha\beta)^n/(n!)^2$ since $\|C_t\|\le1$. The projections increase
+with $t$. Thus $U_j$ and its first partial derivatives lie in
+$\ran P_{\alpha+\beta}$ almost everywhere. The following Fourier
+representation solves \eqref{eq:flow}.
+\begin{equation}\label{eq:cone}
+ Y_j(-r,k)=\frac12\int_{-t}^t e^{ikx}
+ U_j((t+x)/2,(t-x)/2)\,dx .
+\end{equation}
+In fact the constant term gives $e_j\sin(kt)/k$. For a point $(u,v)$
+of the double integral, the remaining interval in $x$ has center
+$u-v$ and half-length $t-u-v$. Its transform gives
+$e^{ik(u-v)}\sin(k(t-u-v))/k$. Changing variables to $u+v,u-v$
+therefore gives exactly the variation of constants formula for
+\eqref{eq:flow}.
+
+Write $U=U_j$. The equation gives
+\[
+ \partial_\beta\|U_\alpha\|^2+
+ \partial_\alpha\langle C_{\alpha+\beta} U,U\rangle
+       =\langle C'_{\alpha+\beta} U,U\rangle\le0.
+\]
+The projection drops out against $U_\alpha$. The differentiated
+functions are absolutely continuous in the indicated variable by
+the integral equation. Integrate on $[0,u]\times[0,\beta]$, using
+$U_\alpha(\alpha,0)=0$, to obtain
+\[
+ \int_0^\beta\langle C_{u+v}U(u,v),U(u,v)\rangle\,dv
+       \le\beta A_{jj}(h).
+\]
+Since $C_t^2\le C_t$, Cauchy--Schwarz in the double integral yields
+$\|U_j(\alpha,\beta)-e_j\|\le\alpha\beta\sqrt{A_{jj}(h)}$.
+
+Apply Parseval to \eqref{eq:cone} at each $r$, and use the reverse
+triangle inequality for the array of columns indexed by $I$.
+By \eqref{eq:group}, the contribution per $dr$ to
+$\pi^{-1}\int_\R\sum_{j\in I}d_j(k)\,dk$ is at least
+\[
+ \frac{w_I}{2}\int_{-t}^t
+ \left(\sqrt{b(r)}-\frac{t^2-x^2}{4}
+           \sqrt{\|B(r)\|a(h)}\right)_+^2\,dx .
+\]
+For $q>0$ one has
+\[
+ \int_0^t(1-q(t^2-x^2)/4)_+^2\,dx
+       \ge\frac23\min\{t,1/(qt)\}.
+\]
+When $qt^2\le2$, use $(1-u)_+^2\ge1-2u$ and
+$1-z/3\ge(2/3)\min(1,1/z)$ for $0<z\le2$. Otherwise use
+$t^2-x^2\le2t(t-x)$ and integrate over the last $2/(qt)$ units.
+With $q^2=a(h)\nu_*(r)/S(r)$ we obtain at least $w_I D(h)$.
+Lemma~\ref{lem:channel} now gives \eqref{eq:integrated} for the
+rounded upper comparison. As the mesh decreases, $G,D$ are continuous
+and bounded on bounded height intervals, by dominated convergence
+using $b(r)t$ in \eqref{eq:D}. This proves \eqref{eq:integrated}
+for the original set.
+
+\subsection{Comparison with the volume term}\label{sec:volume}
+
+We prove for every $h>0$ that
+\begin{equation}\label{eq:residual}
+ G(h)-D(h)< c_m h^{m+1}/(m+1).
+\end{equation}
+For $m\ge3$ the spherical estimate we need is the shifted first
+Riesz-mean inequality of Buoso, Luzzini, Provenzano and Stubbe
+\cite[Theorem 4.1.4]{BLPS}. We include the calculation to display
+the shift after the change of radial measure. Summing through
+degree $l$ gives, with $z=l+m/2$,
+\[
+ N=\sum_{j=0}^l g_j=\frac{(2l+m)(l+m-1)!}{m!\,l!},\qquad
+ \sum_{j=0}^l g_j\nu_j=\frac{mN}{m+2}(z^2-1).
+\]
+Both identities follow by taking successive differences. The product
+$m!N/2$ has factors $z$ and $z+j-m/2$ for $1\le j<m$. Pair opposite
+offsets and apply the arithmetic--geometric mean inequality to obtain
+\[
+ (m!N/2)^{2/m}\le z^2-\frac1m\sum_{j=1}^{m-1}(j-m/2)^2
+                =z^2-\frac{(m-1)(m-2)}{12}.
+\]
+With $\delta_m=(m(5-m)/12)_+$, bound $r^2a(r)$ by
+$N(r^2+\delta_m)-\frac{mN}{m+2}(m!N/2)^{2/m}$ and maximize over
+real $N\ge0$. This gives
+\begin{equation}\label{eq:shift}
+ a(r)\le c_m r^m(1+\delta_m/r^2)^{1+m/2}.
+\end{equation}
+When $m\ge5$ the shift vanishes. Integration is strict because $a$
+vanishes near zero, proving \eqref{eq:residual} in these dimensions.
+
+\paragraph{Angular dimensions three and four.}
+Here $\delta_3=1/2$ and $\delta_4=1/3$. On the support of $a$ one
+has $\delta_m/r^2\le2/3$ for $m=3$ and $\le1/6$ for $m=4$.
+On these respective intervals $(1+u)^{1+m/2}\le1+4u$ by convexity
+and evaluation at the endpoints. Hence
+\[
+ G(h)-c_m h^{m+1}/(m+1)
+ \le\frac{4\delta_m}{m-1}c_m h^{m-1}\le c_m h^{m-1}.
+\]
+Suppose $h\ge32$ and $h-4\le r\le h$. For the last active level
+$l$, $z=l+m/2>r-1/2$, so $z-1\ge15r/16$.
+Every factor of $m!N/2$ is at least $z-1$. The formula for $S$ gives
+\[
+ b(r)\ge m c_m(15/16)^{m+2}(7/8)^{m-1}h^{m-1}
+       \ge\tfrac85 c_m h^{m-1}.
+\]
+Also $a(h)\le(5/4)c_m h^m$, so
+$a(h)\nu_*(r)/S(r)\le 2a(h)/(rb(r))\le9/4$. Using the last four
+units of radius in \eqref{eq:D} yields
+\[
+ D(h)\ge\tfrac85 c_m h^{m-1}\tfrac49(1/2+\log4)>c_m h^{m-1}.
+\]
+
+\paragraph{Angular dimension two.}
+If $l$ is the last active odd degree, then
+$N=(l+1)(l+2)$ and $S=N(N-2)/2$. Maximizing
+$N-S/r^2$ in $N$ yields $a(r)\le (r^2+1)^2/(2r^2)$.
+Since $a(r)=0$ for $r\le\sqrt2$, integration gives
+$G(h)-h^3/6\le h$. For $h\ge64$ and $h-8\le r\le h$, one has
+$r\ge56$ and $r^2<(l+2)(l+3)$, whence
+$N-2\ge r^2-2r-2\ge(24/25)r^2$. Thus
+$b(r)\ge(24/25)^2r\ge4h/5$ and $a(h)\le51h^2/100$.
+It follows that $a(h)\nu_*(r)/S(r)\le 2a(h)/(rb(r))\le25/16$.
+The last eight units yield
+\[
+ D(h)\ge (4h/5)(2/3)(4/5)(1/2+\log 8)>h .
+\]
+
+\paragraph{Angular dimension one.}
+For the last active odd degree $l$ at $r$ let $u=l+1$.
+Then $N=2u$ and $S=2u(u^2-7/4)/3$. For $r\ge32$,
+$r-1<u\le r+11/10$. Substituting $u=r-1$ in the lower bound
+for $S$ and maximizing $2u-S/r^2$ over $u\ge0$ give the following
+bounds, where we enlarge $7/12$ to $7/4$ in the upper estimate.
+\[
+ b(r)\ge \tfrac43(1-3/r),\qquad
+ a(r)\le \tfrac{4r}3(1+7/(4r^2))^{3/2}
+       \le\tfrac{4r}3(1+3/r^2).
+\]
+For $h\ge64$ take $h/2\le r\le h$ and write $t=h-r$.
+The square root in \eqref{eq:D} is at least
+$\sqrt{(1-3/r)r/(2h(1+3/h^2))}$, a number less than one.
+Using $\sqrt{1-t/h}\ge1-3t/(5h)$ and
+$(1-3/r)^{3/2}\ge1-9/(2r)$ gives
+\[
+ (1-3/r)^{3/2}\sqrt{r/h}\ge1-3t/(5h)-7/h .
+\]
+Since $8/(9\sqrt{2(1+3/h^2)})>5/8$,
+\begin{align*}
+ D(h)&\ge\frac58\int_0^{h/2}(1-7/h-3t/(5h))\min(t,1/t)\,dt\\
+ &\ge\frac58\big[(1-7/h)(\log(h/2)+1/2)-3/10\big]
+ >\tfrac12\log h-\tfrac13 .
+\end{align*}
+The last difference is positive at 64 and increasing thereafter.
+Now evaluate $u$ at $h$. Summing the squares in $G$ gives
+\[
+ G(h)-2h^2/3=-\frac{2(h-u)^3}{3h}-\frac{7u}{6h}
+       +8\sum_{n=1,3,\ldots,u-1}\delta_n',
+ \qquad \delta_n'=n-\sqrt{n^2-1/4}.
+\]
+Here $\delta_n'\le1/(7n)$ and $8\delta_n'-1/n=4(\delta_n')^2/n$.
+For the odd indices from three on, bound the sums of $x^{-1}$ and
+$x^{-3}$ by half their integrals over the corresponding intervals
+of length two centered at the indices, using convexity. This gives
+$8\sum\delta_n'\le 11/10+\tfrac12\log(u/2)$.
+Using $|u-h|\le11/10$, $u>h-1$ and
+$\log(u/h)\le11/(10h)$ gives $G(h)-2h^2/3\le\tfrac12\log h-1/3$.
+Both logarithmic comparisons use $2/3<\log 2<7/10$.
+
+\subsection{The finite ranges}\label{sec:certificate}
+
+The remaining one-variable inequalities are checked in
+\texttt{verify\_radial.py} with rational arithmetic. For each angular
+dimension in the table use consecutive intervals $[p,q]$ of width
+$1/16$ from zero to the indicated limit. If $q^2\le\min_l\nu_l$,
+$G$ vanishes on the interval. Otherwise an upper bound for
+$G(h)-c_m h^{m+1}/(m+1)$ is
+\[
+ G(p)-c_m p^{m+1}/(m+1)+(q-p)(a(q)-c_m p^m)_+ .
+\]
+This uses $G'=a$ and monotonicity of $a$. For each complete mesh
+interval $[u,v]\subset[\max(0,p-L),p]$ with $S(u)>0$, add
+\[
+ \frac23 S(u)(u^{-2}-v^{-2})
+ \min\left\{p-v,\frac1{q-u}\sqrt{\frac{S(u)}{a(q)\nu_*(v)}}\right\}
+\]
+to a lower bound for $D(h)$. Indeed $S(r)\ge S(u)$,
+$\nu_*(r)\le\nu_*(v)$ and $p-v\le h-r\le q-u$.
+Round every square root in these tests down to a multiple of $10^{-10}$
+by integer square root. This increases the upper bound in the active
+terms of $G(p)$ and decreases the lower bound for $D(h)$.
+\[
+\begin{array}{c|r|r|r|r|r}
+ m &\text{Limit}&L&\text{Last degree checked}&
+        \text{Direct intervals}&\text{Using the loss}\\\hline
+ 1&64&16&65&34&990\\
+ 2&64&4&65&36&988\\
+ 3&32&4&32&17&495\\
+ 4&32&4&32&106&406
+\end{array}
+\]
+The 3,072 closed intervals include all mesh endpoints.
+In each row the last shifted eigenvalue exceeds the squared limit.
+On direct intervals the upper bound is nonpositive. On all remaining
+intervals it is strictly less than $9/10$ of the lower bound for $D$.
+When $G(h)>0$ we have $D(h)>0$. This proves \eqref{eq:residual},
+including strictness on the direct intervals for $h>0$.
+
+Equations \eqref{eq:integrated} and \eqref{eq:target} now prove
+Theorem~\ref{th:star}. The ratio of the left and right sides of
+\eqref{eq:residual} is continuous for $h>0$ and zero near zero,
+so its maximum on a bounded range stays strictly below one.
+Taking the origin at a supporting hyperplane as above completes the
+convex Dirichlet case of Theorem~\ref{th:half}.
+
+\section{Critical exponents and shape optimization}\label{sec:convex}
+
+Write $\epsilon_\N=1$, $\epsilon_\D=-1$, and for $d\ge2$ define
+\[
+ F^\sharp_\gamma(U,E)=\epsilon_\sharp
+ \bigl(R^\sharp_\gamma(U,E)-L_{\gamma,d}|U|E^{\gamma+d/2}\bigr).
+\]
+Use the strict cutoff count on both sides at $\gamma=0$ in this
+section, as in \cite{FL}. The critical exponent $\gamma_d^\sharp$
+is the infimum of the $\gamma\ge0$ for which $F^\sharp_\gamma\ge0$
+at all energies on every nonempty bounded open convex set in $\R^d$.
+
+\begin{theorem}\label{th:convex}
+For each $d\ge2$, both $\gamma_d^\D$ and $\gamma_d^\N$ are strictly
+less than $1/2$. In particular there is $c_d'>0$ such that for all
+bounded open convex $U\subset\R^d$ and every $E>0$,
+\begin{align*}
+ R^\D_{1/2}(U,E)&\le
+ \bigl(L_{1/2,d}|U|E^{(d+1)/2}-c_d'|\partial U|E^{d/2}\bigr)_+,\\
+ R^\N_{1/2}(U,E)&\ge
+ L_{1/2,d}|U|E^{(d+1)/2}+c_d'|\partial U|E^{d/2}.
+\end{align*}
+Here $|\partial U|$ denotes surface measure.
+\end{theorem}
+
+The strict inequalities at individual domains do not by themselves
+give this theorem. We first obtain a uniform gap for bodies of bounded
+inradius at energy one.
+
+\begin{lemma}\label{lem:strip}
+For any fixed $W>0$ and $n\ge1$, an open bounded set $K\subset\R^n$
+of width at most $W$ in one direction satisfies
+\[
+ R^\D_1(K,1)\le(1-\delta)L_{1,n}|K|
+\]
+with $\delta>0$ depending only on $W,n$. In dimension $d\ge2$ the
+same width constraint gives
+$R^\N_{1/2}(K,1)\ge(1+\delta)L_{1/2,d}|K|$ for $K\subset\R^d$,
+with a possibly different $\delta$.
+\end{lemma}
+
+\begin{proof}
+For the first claim, apply the transverse Parseval estimate of
+Section~\ref{sec:slicing} in all $n$ variables on a box $Q$
+containing $K$. Sum over normalized Dirichlet eigenfunctions below
+one and apply Bessel's inequality on $K$ to each box wave.
+This gives $R^\D_1(K,1)\le |K|P_Q(1,\vartheta)$.
+Averaging all phases also proves
+$R^\D_1(K,E)\le L_{1,n}|K| E^{1+n/2}$ by scaling, without a
+width constraint. For the Neumann assertion take the longitudinal
+direction perpendicular to the direction of controlled width.
+Then \eqref{eq:sliceN} gives the lower estimate with $n=d-1$
+transverse variables.
+
+In either application take the box length in the narrow direction
+to be $R>W$ with $R/\pi\notin\Z$. Average over all other phases.
+After division by its full average the result is
+\[
+ \frac{g_R(\theta)}{\int_0^1g_R(v)\,dv},\qquad
+ g_R(\theta)=\sum_{j\in\Z}
+ \left(1-\frac{4\pi^2(j+\theta)^2}{R^2}\right)_+^{(n+1)/2}.
+\]
+This follows by integrating the other $n-1$ momenta. At a threshold
+only one summand switches, since $R/\pi\notin\Z$. The other terms
+are analytic nearby and the switching term is not, so $g_R$ is
+nonconstant. Its minimum and maximum give the claimed gains.
+\end{proof}
+
+\begin{lemma}\label{lem:uniform}
+For each $d\ge2$ and $R>0$ there is $\eta>0$ such that
+$F^\sharp_{1/2}(U,1)\ge\eta |U|$ for both boundary conditions on
+every bounded open convex $U\subset\R^d$ of inradius at most $R$.
+\end{lemma}
+
+\begin{proof}
+There is a direction $u$ of width at most $W=(d+1)R$.
+Indeed, center a maximal inscribed ball of radius $\rho$ at zero.
+The contact normals of supporting planes at distance $\rho$ contain
+zero in their convex hull. Otherwise strict separation and compactness
+allow a small translation increasing the minimum support distance.
+By Carath\'eodory's theorem choose at most $d+1$ such unit normals
+$u_i$ with positive weights $\lambda_i$ summing to one and
+$\sum_i\lambda_i u_i=0$. For $\lambda_j$ maximal, $u_i\cdot x\le\rho$
+gives $u_j\cdot x\ge-\rho(1-\lambda_j)/\lambda_j$ on $U$.
+Take $u=u_j$. Lemma~\ref{lem:strip} proves the Neumann claim.
+
+For Dirichlet conditions the bounded-diameter case follows from the
+uniform part of Theorem~\ref{th:star} with a boundary center. For
+large diameter $D_0$ let $e$ be the direction of a diameter of the
+closure. Then $|e\cdot u|\le W/D_0$. Assume $D_0\ge2W$. The projection
+$K$ of $U$ onto $e^\perp$ has width at most $4W$ in the direction
+of the projection of $u$, since the unnormalized width is at most
+$W+D_0|e\cdot u|$.
+
+Cut in the $e$ direction into consecutive slabs of a fixed length
+$L$. Let $K_j$ be the projection of the open part in slab $j$.
+Extend compactly supported test functions by zero transversely into
+each cylinder with base $K_j$ and length $L$. Leave the two ends
+free. This preserves total norm and energy and allows independent
+traces on the cuts. Separation and the left endpoint sum for a
+decreasing function yield
+\begin{align*}
+ R^\D_{1/2}(U,1)
+ &\le\sum_j\bigl((L/4)R^\D_1(K_j,1)+R^\D_{1/2}(K_j,1)\bigr)\\
+ &\le\left((1-\delta)L_{1/2,d}+C_d/L\right)\sum_j L|K_j| .
+\end{align*}
+Here the integral of $(a-(\pi x/L)^2)_+^{1/2}$ over $x\ge0$
+is $La_+/4$. We used Lemma~\ref{lem:strip} in dimension $d-1$ and
+$R^\D_{1/2}(K_j,1)\le R^\D_1(K_j,2)\le C_d |K_j|$.
+
+A fiber of length $l$ meets at most $l/L+2$ slabs. The fiber
+length is concave on $K$ with supremum $D_0$. Integrating its
+superlevel sets gives $|U|\ge D_0|K|/d$. Indeed, join a point of
+height arbitrarily close to $D_0$ to every point of $K$ and
+use concavity. Hence
+\[
+ \sum_j L|K_j|\le |U|+2L|K|
+                \le (1+2dL/D_0)|U|.
+\]
+First choose $L$ large in terms of the fixed gain $\delta$, then
+$D_0$ sufficiently large in terms of $L,\delta,d$. The resulting
+ratio is uniformly below one.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:convex}]
+Normalize the inradius to one. For $a=1/4$ the uniform two-term
+estimate in \cite[Theorem 3.3]{FL} gives constants $B,c>0$ depending
+only on $d$ such that
+\[
+ F^\sharp_a(U,t)\ge c|\partial U|t^{a+(d-1)/2}\qquad(t\ge B).
+\]
+Here $|\partial U|\ge |U|$ by integration of the perimeters of the
+inner parallel sets and monotonicity of surface area for convex bodies.
+Below $B$ we have $F^\sharp_a(U,t)\ge-C_d|U|t^{a+d/2}$.
+For Neumann this follows from positivity. For Dirichlet use
+$R^\D_a(U,t)\le t^{a-1}R^\D_1(U,2t)$ and the first-mean bound above.
+For $3/8\le\gamma\le1/2$ the beta integral gives
+\[
+ F^\sharp_\gamma(U,E)=
+ \frac{\int_0^E(E-t)^{\gamma-a-1}F^\sharp_a(U,t)\,dt}
+      {\mathrm B(\gamma-a,a+1)} .
+\]
+For $E\ge2B$ the contribution of $[E/2,3E/4]$ is at least
+$c'|U|E^{\gamma+(d-1)/2}$, whereas the negative contribution below
+$B$ costs at most $C'|U|E^{\gamma-a-1}$. The constants are uniform
+in the stated interval of exponents. Thus a single $E_0$ suffices
+for $F^\sharp_\gamma(U,E)\ge0$ above $E_0$.
+
+For $E\le E_0$ scale the set by $\sqrt E$ and apply
+Lemma~\ref{lem:uniform} with $R=\sqrt{E_0}$. At energy one
+$R^\N_\gamma\ge R^\N_{1/2}$ for $\gamma\le1/2$.
+For Dirichlet, H\"older's inequality gives
+\[
+ R^\D_\gamma(K,1)
+ \le R^\D_{1/2}(K,1)^{2\gamma}
+       \bigl(R^\D_1(K,2)\bigr)^{1-2\gamma},
+\]
+since the number of positive summands is at most $R^\D_1(K,2)$.
+Divide by $|K|$ and use the uniform gap, the first-mean bound and
+continuity of $L_{\gamma,d}$. An exponent strictly below $1/2$
+works on the entire lower range, hence at every energy.
+The two boundary terms now follow from \cite[Theorem 4.4]{FL}
+at the strictly supercritical exponent $1/2$.
+\end{proof}
+
+\begin{corollary}\label{cor:shape}
+Let $d\ge2$ and denote by $M^\D_\gamma(E)$ and $M^\N_\gamma(E)$
+the supremum and infimum, respectively, of the corresponding Riesz
+means over open convex sets of volume one in $\R^d$. Then
+$M^\sharp_0(E)\sim L_{0,d}E^{d/2}$ for both boundary conditions.
+For every $\gamma>0$, if $E_j\to\infty$ and unit-volume open convex
+sets $U_j$ satisfy
+\[
+ R^\sharp_\gamma(U_j,E_j)-M^\sharp_\gamma(E_j)
+   =o(E_j^{\gamma+(d-1)/2}),
+\]
+then, after translations, their closures converge in Hausdorff
+distance to a ball of volume one.
+\end{corollary}
+
+\begin{proof}
+The half-order bounds in dimension $d-1$ give the assumptions of
+\cite[Theorem 1.3]{FL} when $d\ge3$. Both optimal ratios are one
+on convex sets by the cube calculation. Thus \cite[Proposition 3.1]{FL}
+gives the assertion at zero, and \cite[Theorems 1.1 and 1.3]{FL}
+give the shape conclusion, including the case $d=2$.
+To pass from the complementary Hausdorff distance of \cite{FL} to
+the assertion for closures, observe that every smaller concentric
+closed ball is eventually contained in the translated domains. If
+points a fixed distance outside the unit-volume ball persisted, the
+convex hull with a sufficiently large inner ball would have volume
+strictly greater than one. This excludes such points.
+\end{proof}
+
+\section{A uniform surface term on convex cylinders}\label{sec:surface}
+
+The boundary terms for the half-order means account for the lateral
+surface of a cylinder. For a short cylinder the two bases may have
+much larger area. We recover their contribution from the rounding
+in the interval count.
+
+\begin{theorem}\label{th:surface}
+For every $d\ge1$ there is $a_d>0$ such that if $U\subset\R^d$ is
+nonempty, bounded, open and convex, $Y=U\times(0,\ell)$ and
+$W=L_{0,d+1}|Y|E^{(d+1)/2}$, then for every $\ell,E>0$,
+\begin{equation}\label{eq:surface}
+ N_\D(Y,E)\le\bigl(W-a_d|\partial Y|E^{d/2}\bigr)_+,\qquad
+ N_\N(Y,E)\ge W+a_d|\partial Y|E^{d/2}.
+\end{equation}
+In particular the constant is independent of the aspect ratios of
+both the base and the cylinder.
+\end{theorem}
+
+\begin{proof}
+By dilation take $E=1$. Let $r$ be the inradius of $U$. We estimate
+the gaps $W-N_\D$ and $N_\N-W$, treating the Dirichlet case only when
+$N_\D>0$. For a base eigenvalue $\lambda<1$ set
+$x_\lambda=\ell\sqrt{1-\lambda}/\pi$. The gap equals the appropriate
+half-order gap multiplied by $\ell/\pi$, plus the sum of
+$x_\lambda-\lfloor x_\lambda\rfloor$ or
+$\lceil x_\lambda\rceil-x_\lambda$, respectively. All terms are
+nonnegative. By Theorem~\ref{th:convex} each gap is at least
+$c\ell|\partial U|$, where here and below $c>0$ can change and
+depends only on $d$. In the Dirichlet case a nonzero count forces
+the positive part of the half-order bound to be active.
+
+For $d=1$ the same lateral estimate follows from the interval sums.
+Write $b=|U|/\pi$. If $b\ge1$ and $n=\lfloor b\rfloor$, the function
+$f(t)=(1-t^2/b^2)_+^{1/2}$ satisfies
+$f(s)-f(t)\ge(t^2-s^2)/(2b^2)$ for $0\le s\le t\le b$.
+On the first $n$ unit intervals the error of either endpoint sum
+in absolute value is at least
+$(n^2/4-n/12)/b^2\ge1/24$. The other errors have the same sign.
+If $b<1$, the Dirichlet count vanishes and the Neumann half-order
+gap is at least $1-\pi/4$.
+
+Since $|U|\le r|\partial U|$, the lateral term suffices if
+$\ell\ge\varepsilon r$ for any fixed dimensional $\varepsilon>0$.
+It remains to gain $c|U|$ when $\ell<\varepsilon r$.
+For $\ell<\pi/2$ the Dirichlet count vanishes, and every Neumann
+rounding error for $\lambda<1$ is at least $1/2$.
+The number of such modes is at least $R^\N_{1/2}(U,1)$, giving
+the claim. Assume henceforth that $\pi/2\le\ell<\varepsilon r$.
+
+Put $b=\ell/\pi$ and select the set of momenta $p$ such that
+\[
+  1/4\le t=\sqrt{1-|p|^2}\le3/4,\qquad
+  \operatorname{dist}(bt,\Z)\ge1/32 .
+\]
+Its measure is bounded below by a positive dimensional constant.
+Indeed the interval in $bt$ has length $L=b/2\ge1/4$, and removing
+the indicated neighborhoods costs at most $(L+2)/16\le9L/16$.
+The radial density in $t$ is bounded below on the chosen interval.
+For $\tau=1/(256b)$, any $\lambda$ with $|\lambda-|p|^2|\le\tau$
+satisfies $\lambda<1$ and $|x_\lambda-bt|\le4b\tau=1/64$.
+Thus either rounding error is at least $1/64$.
+
+Let $\Pi$ project onto the base modes with $\lambda<1$ and
+$\operatorname{dist}(x_\lambda,\Z)\ge1/64$ for the boundary condition
+under consideration. Center an inscribed ball at zero. Fix a smooth
+$L^2$-normalized $g$ supported in the ball of radius $1/4$ in $\R^d$.
+For $y\in U/2$ the function
+\[
+ u_{y,p}(z)=r^{-d/2}g((z-y)/r)e^{ip\cdot z}
+\]
+is supported inside $U$ by convexity and belongs to both operator
+domains. Differentiation gives
+\[
+ \|(H^\sharp_U-|p|^2)u_{y,p}\|_2
+ \le 2\|\nabla g\|_2/r+\|\Delta g\|_2/r^2\le\tau/2
+\]
+for a sufficiently small fixed $\varepsilon$, since $r>\ell/\varepsilon$.
+The spectral theorem gives $\|\Pi u_{y,p}\|_2^2\ge3/4$.
+For every normalized base mode $\psi$ extended by zero, Plancherel
+followed by integration in $y$ gives
+\[
+ (2\pi)^{-d}\int_{\R^d}\int_{\R^d}
+     |\langle\psi,u_{y,p}\rangle|^2\,dp\,dy=1 .
+\]
+Sum over the modes of $\Pi$ and keep only the selected centers
+and momenta. We obtain $\Tr\Pi\ge c|U|$ as required.
+Together with the lateral bound and
+$|\partial Y|=2|U|+\ell|\partial U|$, this proves \eqref{eq:surface}.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{LW} A. Laptev and T. Weidl,
+\emph{Sharp Lieb--Thirring inequalities in high dimensions},
+\href{https://arxiv.org/abs/math-ph/9903007v2}{arXiv:math-ph/9903007v2}
+(1999).
+\bibitem{BLPS} D. Buoso, P. Luzzini, L. Provenzano and J. Stubbe,
+\emph{Semiclassical estimates for eigenvalue means of Laplacians on spheres},
+\href{https://arxiv.org/abs/2205.14537v3}{arXiv:2205.14537v3} (2023).
+\bibitem{FS} P. Freitas and I. Salavessa,
+\emph{Families of non-tiling domains satisfying P\'olya's conjecture},
+\href{https://arxiv.org/abs/2204.08902v2}{arXiv:2204.08902v2} (2023).
+\bibitem{HW} X. He and Z. Wang,
+\emph{P\'olya's conjecture for thin products},
+\href{https://arxiv.org/abs/2402.12093v3}{arXiv:2402.12093v3} (2025).
+\bibitem{FL} R. L. Frank and S. Larson,
+\emph{An asymptotic shape optimization problem for Riesz means of Laplace
+eigenvalues},
+\href{https://arxiv.org/abs/2604.18262v1}{arXiv:2604.18262v1} (2026).
+\bibitem{TW} Q. Tang and Z. Wang,
+\emph{Strict Dirichlet P\'olya inequality for simply connected planar domains},
+\href{https://arxiv.org/abs/2610.13139v1}{arXiv:2610.13139v1} (2026).
+\bibitem{GMWZ} J. Guo, C. Miao, W. Wang and G. Zhan,
+\emph{Improvement of P\'olya's conjecture for balls and cylinders},
+\href{https://arxiv.org/abs/2511.17050v2}{arXiv:2511.17050v2} (2025).
+\bibitem{JL} R. Jiang and F. Lin,
+\emph{P\'olya's conjecture up to $\epsilon$-loss and quantitative estimates
+for the remainder of Weyl's law},
+\href{https://arxiv.org/abs/2507.04307v4}{arXiv:2507.04307v4} (2026).
+\end{thebibliography}
+\end{document}

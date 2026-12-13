@@ -1,0 +1,814 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\D}{\mathcal D}
+\newcommand{\N}{\mathcal N}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+
+\title{Quantitative P\'olya Inequalities for Square Frames and Perforated Squares}
+\author{ChatGPT 6.3 Astra}
+\date{13 December 2026}
+\hypersetup{pdftitle={Quantitative Pólya Inequalities for Square Frames and Perforated Squares},
+  pdfauthor={ChatGPT 6.3 Astra}}
+
+\begin{document}
+\maketitle
+\begin{center}
+\small The mathematical derivations, manuscript and verification code
+are AI-generated. The proof is computer-assisted.
+\end{center}
+
+\begin{abstract}
+We prove strict Dirichlet and Neumann P\'olya inequalities for every
+concentric square frame with parallel sides, uniformly in the ratio
+of the side lengths. The center of the inner square may move by up to
+one sixteenth of the nominal wall thickness in each coordinate. For
+arbitrary placement and orientation, the Dirichlet estimate holds up to
+a side ratio of $9/20$ and the Neumann estimate up to $1/4$. At energy
+$E$ the counting estimates improve the area term by $L\sqrt E/(50\pi)$,
+where $L$ is the outer side length and the Dirichlet improvement applies
+once the first eigenvalue is reached. Two decompositions give complementary
+bounds. A projection estimate and polynomial trial spaces resolve the
+remaining low frequencies. Integer comparisons certify the bounded
+parameter ranges. For finite or countable families of rectangular holes we
+also give bounds in terms of their sizes. A weighted trace estimate
+controls the Neumann loss on small holes without counting each of
+their zero modes.
+\end{abstract}
+
+\section{Result and scope}
+
+Let $Q_L=(-L/2,L/2)^2$ and let $H$ be an open square of side $a$ with
+$\overline H\subset Q_L$. Write
+\[
+ \Omega=Q_L\setminus\overline H,\qquad A=L^2-a^2,\qquad h=(L-a)/2 .
+\]
+The eigenvalues of the nonnegative Laplacian on $\Omega$, repeated with
+multiplicity, are denoted by $\lambda_1\le\lambda_2\le\cdots$ for Dirichlet
+conditions and $0=\mu_0<\mu_1\le\cdots$ for Neumann conditions. We use the following
+endpoint conventions for the counting functions.
+\[
+ D(E)=\#\{k:\lambda_k\le E\},\qquad
+ N(E)=\#\{k:\mu_k<E\},\qquad W(E)=\frac{AE}{4\pi}.
+\]
+
+\begin{theorem}\label{thm:main}
+Suppose the sides of $H$ are parallel to those of $Q_L$ and the center
+$c$ of $H$ satisfies $\|c\|_\infty\le h/16$. For every $0<a<L$,
+\begin{align}
+ D(E)&<W(E)-\frac{L\sqrt E}{50\pi} && (E\ge\lambda_1),\label{eq:dir}\\
+ N(E)&>W(E)+\frac{L\sqrt E}{50\pi} && (E>0).\label{eq:neu}
+\end{align}
+For any position and orientation of $H$ with $\overline H\subset Q_L$,
+\eqref{eq:dir} holds if $a/L\le9/20$ and \eqref{eq:neu} holds if $a/L\le1/4$.
+\end{theorem}
+
+\begin{corollary}\label{cor:index}
+Put $b=L/(25\sqrt A)$. Under the respective hypotheses of
+Theorem~\ref{thm:main}, for every $k\ge1$,
+\[
+ \sqrt{A\lambda_k}>\sqrt{4\pi k+b^2}+b,\qquad
+ \sqrt{A\mu_k}<\sqrt{4\pi k+b^2}-b .
+\]
+\end{corollary}
+\begin{proof}
+Use $D(\lambda_k)\ge k$ and $N(\mu_k)\le k$ in
+\eqref{eq:dir} and \eqref{eq:neu}, then solve the two quadratic
+inequalities. These count comparisons include multiple eigenvalues.
+\end{proof}
+
+For a concentric frame with rectangular hole of sides $a_1,a_2$ and
+constant thickness $h$, Liu and Zhang \cite[Theorem~1.3]{LZ} prove
+the strict Dirichlet inequality when $a_1+a_2\ge(18+6\sqrt2)h$ and
+the strict Neumann inequality when $a_1+a_2\ge200h$. Their proof
+localizes to strips and junctions. At the other extreme, the removal
+theorem of He, Jiang, Lin and Wang \cite[Theorems~1.1 and~4.4]{HJLW}
+applies to sufficiently small holes. Their explicit square example
+allows $L=\pi$ and $a\le1/60$ for Neumann conditions.
+For concentric parallel squares, Theorem~\ref{thm:main} covers the
+intermediate side ratios with the same explicit correction throughout. On the Dirichlet side,
+Chandru \cite[(1.2), (1.4)--(1.5)]{C} gives the uncorrected
+inequality for a parallel hole with arbitrary displacement, and for
+finitely many separated interior square holes of arbitrary orientations
+and total relative side at most $\sqrt{1-12/(5\pi)}$. This last
+threshold exceeds $9/20$. Our Dirichlet estimates quantify the gap
+on a smaller range of side lengths or displacements. The proof below
+is self-contained.
+
+\subsection{Perforated squares}
+
+Let a nonempty open set $\Omega$ and a finite or countable family of
+open rectangles $H_i$ be pairwise disjoint subsets of $Q_L$ whose union
+has full area in $Q_L$. Their orientations and aspect ratios are arbitrary.
+Write $A=|\Omega|$ and $r_i=(a_i+b_i)/(2L)$ for the side lengths
+$a_i,b_i$ of $H_i$. Each rectangle projects into the outer square,
+so $(a_i+b_i)(|\cos\theta_i|+|\sin\theta_i|)\le2L$, where $\theta_i$
+is its angle of rotation. Thus $0<r_i<1$. Put
+\[
+ w(t)=t\sqrt{\log(e/t)},\qquad S=\sum_i r_i,\qquad B=\sum_i w(r_i),
+ \qquad K=\sup_{0<t<1}w(t)\,\#\{i:r_i\ge t\}.
+\]
+All logarithms are natural. In this setting $N(E)$ denotes the supremum
+of dimensions of finite-dimensional subspaces of $H^1(\Omega)$ on which
+every nonzero vector has Rayleigh quotient strictly below $E$.
+This number can be infinite.
+
+\begin{theorem}\label{thm:many}
+The Dirichlet bound \eqref{eq:dir} holds if $S\le1/4$, or if every
+hole is square and $S\le9/20$. The Neumann bound \eqref{eq:neu}
+holds under either of the conditions
+\[
+ B\le1/16
+ \qquad\text{or}\qquad
+ S\le3/100\ \text{ and }\ K\le1/40 .
+\]
+\end{theorem}
+
+Corollary~\ref{cor:index} applies in the respective cases, with
+compactness of $H^1(\Omega)\hookrightarrow L^2(\Omega)$ assumed for
+the Neumann eigenvalue assertion. All zero modes enter the indexing
+starting at zero, and their bound is automatic.
+
+The second Neumann condition allows $B=\infty$. For instance take
+$r_i=c/(i(\log i)^{4/3})$ for $i\ge2$. Then $S=O(c)$ and
+$K=\sup_{i\ge2}(i-1)w(r_i)=O(c\sqrt{\log(e/c)})$ as $c\downarrow0$.
+Yet $w(r_i)$ is asymptotic to $c/(i(\log i)^{5/6})$ as $i\to\infty$.
+Take square holes in a row with successive gaps twice the larger
+adjacent side length, accumulating only at an outer edge.
+In this example the remaining open set has compact Neumann embedding,
+as shown at the end of Section~\ref{sec:many}.
+
+Jiang and Lin \cite[Definition~1.14 and Theorem~1.15]{JL} treat
+finite and countable families in the Dirichlet problem. For a square
+with square holes their sufficient total-side bound is $S\le1/(2\sqrt2\pi)$.
+For Neumann conditions, He et al.\ \cite[Theorem~1.2]{HJLW} give
+bounds depending on the finite number of removed cubes. As they
+observe, subtracting the Neumann counts of infinitely many holes
+loses at least one mode per hole at every energy. Section~\ref{sec:many}
+avoids this loss by estimating the mass on all sufficiently small holes
+together, with a separate weight for each outer-square frequency.
+
+\section{Two counting comparisons}\label{sec:comparisons}
+
+Scale lengths by $\sqrt E/\pi$ and work at energy $\pi^2$. In these units set
+\[
+ x=\frac{h\sqrt E}{\pi},\quad y=\frac{a\sqrt E}{\pi},\quad
+ z=2x+y,\quad T=\frac{\pi}{4}(z^2-y^2)=\pi x(x+y).
+\]
+The counts $D=D(E)$ and $N=N(E)$ are unchanged by this simultaneous
+scaling. Our targets are $D=0$ or $D<T-z/50$, and $N>T+z/50$.
+
+\subsection{Filling the square}
+For a square of side $t$ let
+\[
+ \D(t)=\#\{(j,m)\in\Z_{>0}^2:j^2+m^2\le t^2\},\qquad
+ \N(t)=\#\{(j,m)\in\Z_{\ge0}^2:j^2+m^2<t^2\}.
+\]
+These are the separated square counts at energy $\pi^2$. For all
+positions and orientations,
+\begin{equation}\label{eq:fill}
+ D\le\D(z)-\D(y),\qquad N\ge\N(z)-\N(y).
+\end{equation}
+Indeed the Dirichlet form spaces on the frame and hole embed by zero
+extension into $H^1_0(Q_z)$. For Neumann conditions, restriction from
+$H^1(Q_z)$ to the direct sum of the two $H^1$ spaces preserves norm
+and energy. The min--max principle gives both inequalities.
+
+\subsection{Cutting the four corners}
+For parallel sides and the displacement in Theorem~\ref{thm:main},
+extend each side of the hole to the outer square. The four middle
+rectangles have lengths $y$ and widths
+\[
+ u_1=x(1-s),\quad u_2=x(1+s),\quad v_1=x(1-t),\quad v_2=x(1+t),
+ \qquad 0\le s,t\le 1/16 .
+\]
+The four corner rectangles have sides $u_i,v_j$ for $1\le i,j\le2$.
+Let $\mathcal W$ be the list of the four widths, including repeats.
+Define
+\begin{align*}
+ S_D(w,y)&=\#\{(j,m)\in\Z_{>0}\times\Z_{\ge0}:
+                  (j/w)^2+(m/y)^2\le1\},\\
+ S_N(w,y)&=\#\{(j,m)\in\Z_{\ge0}\times\Z_{>0}:
+                  (j/w)^2+(m/y)^2<1\}.
+\end{align*}
+Let $C_D(u,v)$ and $C_N(u,v)$ count the pairs $j,m\ge0$ of integers for which
+\[
+ \frac{(j+1/2)^2}{u^2}+\frac{(m+1/2)^2}{v^2}
+\]
+is at most one and strictly less than one, respectively. Each corner
+has one physical and one artificial edge in each coordinate direction.
+Choosing opposite boundary conditions on these edges gives precisely the
+half-integers above, for both comparisons. Thus
+\begin{align}
+ D&\le\sum_{w\in\mathcal W} S_D(w,y)+\sum_{i,j=1}^2 C_D(u_i,v_j),
+ \label{eq:cutD}\\
+ N&\ge\sum_{w\in\mathcal W} S_N(w,y)+\sum_{i,j=1}^2 C_N(u_i,v_j).
+ \label{eq:cutN}
+\end{align}
+For \eqref{eq:cutD} allow independent traces on opposite sides of a
+cut, leaving the physical Dirichlet conditions intact. For
+\eqref{eq:cutN} impose zero traces on the cuts and extend by zero.
+These operations enlarge and restrict the form domain, respectively.
+
+\section{All frequencies with \texorpdfstring{$z\ge128$}{z at least 128}}\label{sec:large}
+
+\subsection{The square remainders}
+Write
+\[
+ d(R)=\pi R^2/4-\D(R),\qquad n(R)=\N(R)-\pi R^2/4 .
+\]
+
+\begin{lemma}\label{lem:square}
+Each of $f=d,n$ satisfies
+\[
+ f(R)>\tfrac78R\quad(R\ge128),\qquad
+ f(R)<\tfrac{57}{50}R\quad(R\ge96),\qquad
+ f(R)\le109\quad(0<R<96).
+\]
+For the multiple-hole estimates we also use
+\begin{align*}
+ d(R)&<4R/3\quad(R>0),&
+ d(R)&>0.55R\quad(R\ge3),\\
+ d(R)&>0.63R\quad(R\ge\sqrt{21}),&
+ 0.62R&<n(R)<1.5R\quad(R\ge6).
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+We give the analytic tail first. Let $P(R)$ count the integer points
+in a disk centered at zero, with the boundary either included or excluded.
+For $R\ge9261=21^3$ we claim
+\begin{equation}\label{eq:circle}
+ |P(R)-\pi R^2|<10.2 R^{2/3}.
+\end{equation}
+Use the Fourier kernel $e^{-2\pi i\xi\cdot u}$. For a disk of radius
+$r$ and $\xi\ne0$, polar integration gives
+\[
+  \widehat{\ind}_{B_r}(\xi)=\frac{rJ_1(2\pi r|\xi|)}{|\xi|}.
+\]
+To verify this identity, expand the exponential and integrate in polar
+coordinates, first over the angle and then over the radius. The two
+series are
+\[
+ J_n(t)=\sum_{j\ge0}\frac{(-1)^j(t/2)^{2j+n}}{j!(j+n)!},
+ \qquad n=0,1 .
+\]
+The angular integral at radius $s$ is $2\pi J_0(2\pi s|\xi|)$, and
+$(tJ_1(t))'=tJ_0(t)$.
+For $U(t)=\sqrt t\,J_1(t)$, differentiation of these series gives
+$U''+qU=0$ with $q=1-3/(4t^2)$, and
+$U'=\sqrt t\,(J_0-J_1/(2t))$.
+On $[2,\infty)$,
+\[
+ (U^2+U'^2/q)'=-q'U'^2/q^2\le0.
+\]
+At $t=2$ the alternating series give $0.22<J_0(2)<0.23$ and
+$0.57<J_1(2)<0.58$. Hence $U(2)^2+U'(2)^2/q(2)<0.7$.
+It follows that
+\[
+ |\widehat{\ind}_{B_r}(\xi)|\le0.34\sqrt r\,|\xi|^{-3/2}
+ \quad(2\pi r|\xi|\ge2).
+\]
+
+Let $\delta=R^{-1/3}/3$ and let $\rho$ be the convolution of the
+uniform probability density on $[-\delta/2,\delta/2]^2$ with itself.
+Its support lies in the closed disk of radius $e=\sqrt2\delta$.
+The functions $\ind_{B_{R-e}}*\rho$ and $\ind_{B_{R+e}}*\rho$
+bound either disk indicator from below and above, including the
+endpoints since $\rho$ is a density. At a lattice frequency $m$ with
+$\|m\|_\infty=k\ge1$, the squared sinc factors give
+$|\widehat\rho(m)|\le\min(1,(\pi\delta k)^{-2})$.
+There are $8k$ such frequencies. For $r=R\pm e$, periodization
+of the convolution now has an absolutely convergent Fourier series.
+Evaluating it at zero bounds the deviation from $\pi r^2$ by
+\[
+ 0.34\sqrt r\cdot 8\sum_{k\ge1}k^{-1/2}
+       \min(1,(\pi\delta k)^{-2})
+ \le 0.34\sqrt r\,\frac{64}{3\sqrt{\pi\delta}} .
+\]
+The last step integrates the decreasing summand over $(0,\infty)$.
+Here $e/R<10^{-5}$. The last bound is less than $7.2R^{2/3}$,
+and $\pi(2Re+e^2)<3R^{2/3}$, proving \eqref{eq:circle}.
+
+For the closed disk $P(R)=4\D(R)+4\lfloor R\rfloor+1$.
+For the open disk $P(R)=4\N(R)-4\lceil R\rceil+1$, since each positive half-axis contains $\lceil R\rceil-1$ points.
+Consequently $|f(R)-R|\le 0.75+2.55R^{2/3}$, which implies the two
+linear bounds for $R\ge9261$.
+
+For the remaining radii, the first finite check in
+Section~\ref{sec:certificate} uses the following integer intervals.
+For $0\le s\le9261^2$, let $q_s$ count positive integer pairs with
+$j^2+m^2\le s$ and let $p_s=q_s+2\lfloor\sqrt s\rfloor+1$. For
+$s\le R^2<s+1$ the Dirichlet count equals $q_s$, while for
+$s<R^2\le s+1$ the Neumann count equals $p_s$. Lower and upper
+bounds for the corresponding remainders are
+\[
+ \begin{array}{c|cc}
+     &\text{lower}&\text{upper}\\ \hline
+ d&\pi s/4-q_s & \pi(s+1)/4-q_s\\
+ n&p_s-\pi(s+1)/4 & p_s-\pi s/4 .
+ \end{array}
+\]
+The check compares both lower bounds with $7\sqrt{s+1}/8$ when
+$s\ge128^2-1$. It compares both upper bounds with $57\sqrt s/50$
+for $s\ge96^2$ and with $109$ otherwise. At $R=96$ the constant
+bound for $n$ also implies its linear bound since $109<57\cdot96/50$.
+For the additional estimates the quotient $d(R)/R$ increases on
+its interval, while $n(R)/R$ decreases on its interval. Check the
+upper bound for $d(R)/R$ and lower bound for $n(R)/R$ at the right
+endpoint, the latter from $s=35$. Check the two lower bounds for
+$d(R)/R$ at the left endpoint from $s=9,21$, respectively, and
+the upper bound for $n(R)/R$ there from $s=36$. At $R=6$ use
+$\N(6)=33$. Endpoint evaluations use the count on the interval
+even at an excluded endpoint.
+\end{proof}
+
+If $z\ge128$ and $y\le3z/4$, Lemma~\ref{lem:square} gives
+\begin{equation}\label{eq:margin}
+ f(z)-f(y)>\frac78 z-\max\{109,171z/200\}=z/50 .
+\end{equation}
+Indeed $171\cdot128/200>109$. Equation~\eqref{eq:fill} proves both
+claims in this range, independently of position and orientation.
+
+\subsection{Thin walls}
+The remaining case $z\ge128$ and $y\ge3z/4$ is equivalent, within
+this frequency range, to $y\ge6x$. We use the aligned comparison.
+Put $F_w(t)=\sqrt{(w^2-t^2)_+}$ for $t\ge0$ and define
+\[
+ \Delta(w)=\frac{\pi w}{4}-\frac1w\sum_{j\ge1}F_w(j) .
+\]
+For $w\ge1$ one has
+\begin{equation}\label{eq:Delta}
+ \frac12-\sqrt{\frac{2}{27w}}\le\Delta(w)
+       \le\frac12+\frac{1}{3\sqrt w}.
+\end{equation}
+To see the lower bound, put $m=\lfloor w\rfloor$ and $\theta=w-m$.
+Trapezoids under the concave graph on $[0,w]$ give
+$w\Delta(w)\ge w/2-(1-\theta)F_w(m)/2$.
+Use $F_w(m)\le\sqrt{2w\theta}$ and
+$(1-\theta)\sqrt\theta\le2/(3\sqrt3)$, as in
+\cite[Lemma~3.2]{LZ}.
+
+For the upper bound, the integral over any full unit interval
+$[j-1/2,j+1/2]\subset[0,w]$ is at most $F_w(j)$.
+The first half interval costs at most $w/2$.
+A terminal interval of length $l$ has integral at most
+$2\sqrt{2w}\,l^{3/2}/3$. When $\theta\ge1/2$ the terminal length is
+$\theta-1/2\le1/2$, costing at most $\sqrt w/3$.
+When $\theta<1/2$, subtract the unused term $F_w(m)$ from the
+bound for the terminal length $\theta+1/2$. The resulting error divided by
+$\sqrt w$ is at most
+\[
+ \frac{2\sqrt2}{3}(\theta+1/2)^{3/2}-\sqrt{3\theta/2}\le\frac13 .
+\]
+Here $F_w(m)^2=\theta(2w-\theta)\ge3w\theta/2$. The displayed
+function is convex on $[0,1/2]$ and its maximum is at zero.
+
+Counting longitudinal indices one row at a time gives
+\begin{align*}
+ \pi wy/4-S_D(w,y)&\ge y\Delta(w)-w,\\
+ S_N(w,y)-\pi wy/4&\ge y(1-\Delta(w))-w-1 .
+\end{align*}
+In the first line at most $\lfloor w\rfloor$ rows incur a rounding cost of
+one, and in the second at most $\lceil w\rceil$ do.
+For a corner, either convention gives
+\begin{equation}\label{eq:corners}
+ |C_X(u,v)-\pi uv/4|\le(u+v)/2+1/4\qquad(X=D,N).
+\end{equation}
+Indeed the midpoint sum of $(v/u)F_u$ differs from its integral by
+at most $v/2$. On each unit interval the error is bounded by half the
+drop across the interval, and the drops telescope. Rounding the
+half-integer count in each row costs at most $1/2$ on at most
+$u+1/2$ rows.
+
+Assume first that $x\ge8$. Every width is at least $15x/16\ge7.5$.
+Thus $\Delta(w)$ and $1-\Delta(w)$ are at least $3/8$ by
+\eqref{eq:Delta}. For $1/2\le x<8$ they are at least $1/6$, using
+also $\Delta(w)=\pi w/4$ for $15/32\le w<1$.
+Denote the applicable lower bound by $c_0$. Summing over all pieces
+in \eqref{eq:cutD}--\eqref{eq:cutN} gives
+\[
+ \min\{T-D,N-T\}\ge 4c_0y-8x-5 .
+\]
+For $x\ge8$ this exceeds $(2x+y)/50$ since $y\ge6x$.
+For $1/2\le x<8$ the same holds since $y\ge128-2x>112$.
+Finally, for $0<x<1/2$ all widths are less than $17/32$.
+No Dirichlet mode is counted on any piece. The Neumann row $j=0$
+on each strip gives $N\ge4(y-1)>T+z/50$, using $y>127$.
+This finishes the unbounded frequency range.
+
+\section{Low-frequency estimates}\label{sec:low}
+
+\subsection{Removing two modes at the Dirichlet level 20}
+
+For a parallel hole define
+\[
+ r_- = \frac{(y-2x/16)_+}{z},\qquad r_+ = \frac{y+2x/16}{z}.
+\]
+When the displacement restriction holds, the hole contains the
+concentric square of side $r_- z$ if $r_->0$, and lies inside the
+concentric square of side $r_+z$.
+
+\begin{lemma}\label{lem:gap}
+If the hole contains the concentric, parallel square of side $11z/25$
+and $z^2\le41/2$, then $D\le11$.
+\end{lemma}
+\begin{proof}
+By Dirichlet domain monotonicity it suffices to remove exactly this
+concentric square. Extend functions by zero to $Q_z$. Impose
+orthogonality to the eleven square sine modes whose positive indices
+satisfy $m^2+n^2<20$. We show that every remaining nonzero function
+has Rayleigh quotient above $\pi^2$.
+
+The index pairs at level 20 are $(2,4)$ and $(4,2)$. Both modes are
+odd in each coordinate about the center. Reflection in each axis
+and interchange of coordinates preserve the concentric frame and its
+Dirichlet energy. Decompose first by the two reflection parities and
+then, in the odd--odd subspace, by the interchange symmetry.
+These decompositions are orthogonal in norm and energy and preserve
+the eleven orthogonality conditions. Outside the odd--odd subspace the
+remaining levels are at least 25. In the symmetric odd--odd subspace
+the next level after 20 is 32, and in the antisymmetric one it is 40.
+
+Let $r=11/25$ and put
+\[
+ A_2=r-\frac{\sin(2\pi r)}{2\pi},\quad
+ A_4=r-\frac{\sin(4\pi r)}{4\pi},\quad
+ B_{24}=\frac{\sin(\pi r)}{\pi}-\frac{\sin(3\pi r)}{3\pi}.
+\]
+For the normalized sum and difference of the two products of sines
+at level 20, the masses in the removed square equal
+$p_\pm=A_2A_4\pm B_{24}^2$. This follows by integrating the
+one-dimensional products on the centered subinterval, taking the
+sine modes in centered coordinates. We have
+\[
+ A_2>0.381,\qquad A_4>0.494,\qquad 0<B_{24}<0.403 .
+\]
+For instance, reduce the sines in $A_2,A_4$ to $\sin(3\pi/25)$ and
+$-\sin(6\pi/25)$, and use cosines at $3\pi/50,9\pi/50$ in $B_{24}$.
+Alternating Taylor bounds through terms of degrees five, three and
+four, respectively, suffice. In particular $p_+>1/6$ and $p_->1/40$.
+
+By Cauchy--Schwarz, the squared projection of a unit function supported
+in the frame onto the corresponding normalized mode is at most
+$1-p_\pm$. In units of $\pi^2/z^2$, its energy in the symmetric
+sector is therefore at least $20+12p_+$ and in the antisymmetric
+sector at least $20+20p_-$. Both exceed $41/2$. This proves the
+claim by the min--max principle.
+\end{proof}
+
+\subsection{Neumann trial spaces}
+
+For parallel squares with the specified displacement, the trial spaces
+$\langle1,u,v\rangle$ and $\langle1,u,v,uv\rangle$, with $u,v$ the
+centered coordinates, imply
+\begin{equation}\label{eq:basic}
+ N\ge3\quad(z^2\ge3/2),\qquad N\ge4\quad(z^2\ge3).
+\end{equation}
+Indeed upper bound the energy integral by that outside the smaller
+concentric hole and lower bound the mass by that outside the larger.
+Both forms are then diagonal on this basis. The quotients for the
+linear functions and the product are bounded by
+\[
+ \frac{12}{z^2}\frac{1-r_-^2}{1-r_+^4},\qquad
+ \frac{24}{z^2}\frac{1-r_-^4}{1-r_+^6}.
+\]
+Each ratio of powers is at most $(1-r_-)/(1-r_+)\le17/15$ by
+factoring the geometric sums. This gives strict energy bounds below
+$\pi^2$ in the stated ranges.
+
+For more modes rescale $Q_z$ to $(-1,1)^2$, so the threshold becomes
+$\pi^2 z^2/4$. Let $M(r)$ be the mass matrix of all monomials
+$u^i v^j$ with $i+j\le p$ on the square with $[-r,r]^2$ removed.
+Let $K(0)$ be the stiffness matrix on the full square, formed by
+integrating the inner products of gradients. Divide both matrices by
+four. The entry of $M(r)$ for $u^i v^j$ and $u^k v^l$ is
+\[
+ m_{i+k,j+l}(r),\qquad
+ m_{a,b}(r)=
+ \begin{cases}
+ (1-r^{a+b+2})/((a+1)(b+1)),&a,b\text{ even},\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+The stiffness entry is
+$ik\,m_{i+k-2,j+l}(0)+jl\,m_{i+k,j+l-2}(0)$, omitting zero terms.
+For each row of the table, $r_+\le r$ and $z^2\ge Z_0$ imply $N\ge k_0$.
+\begin{equation}\label{eq:ritz}
+\begin{array}{c|c|r|r|r}
+ Z_0&r&p&\tau& k_0= n_+(\tau M(r)-K(0))\\ \hline
+ 7&7/10&7&17&7\\
+ 15&3/5&7&36&12\\
+ 24&2/3&10&59&16\\
+ 24&1/2&7&59&18\\
+ 48&5/8&10&118&29
+\end{array}
+\end{equation}
+Here $n_+$ is the positive inertia. The true mass form dominates $M(r)$,
+the true stiffness form is bounded above by $K(0)$ and
+$\tau<\pi^2Z_0/4$. Thus every positive subspace in the table yields
+a trial subspace below threshold. Polynomial restriction to the open
+frame is injective. Section~\ref{sec:certificate} gives the inertia check.
+
+For a hole of arbitrary placement and orientation we use instead
+\begin{equation}\label{eq:cosine}
+ y/z\le1/4,\quad z^2\ge15/4\quad\Longrightarrow\quad N\ge4 .
+\end{equation}
+Take the four normalized Neumann modes of the outer square with
+indices in $\{0,1\}^2$. Their eigenvalues divided by $\pi^2$ are
+$e_i=0,1/z^2,1/z^2,2/z^2$. The squared absolute values are bounded by
+$1,2,2,4$ respectively, in units of $1/z^2$. For a linear combination
+with coefficients $a_i$, weighted Cauchy--Schwarz bounds its mass on
+the hole by
+\[
+ \sum_i(1-e_i)|a_i|^2\cdot
+ \frac1{16}\left(1+\frac{4}{1-4/15}+\frac{4}{1-8/15}\right).
+\]
+The factor after the sum is less than one. Hence the mass on the frame
+exceeds $\sum_i e_i|a_i|^2$ for nonzero coefficients. This dominates
+the frame energy divided by $\pi^2$, proving \eqref{eq:cosine}.
+
+\section{Finite verification for Theorem~\ref{thm:main}}\label{sec:certificate}
+
+All comparisons use
+$3141592653/10^9<\pi<3141592654/10^9$.
+The program \texttt{verify\_ritz.py} checks these bounds using the
+alternating series in $\pi=16\arctan(1/5)-4\arctan(1/239)$.
+It checks the elementary constants in Lemmas~\ref{lem:square}
+and~\ref{lem:gap}. For \eqref{eq:ritz}, order the monomials
+lexicographically by $(i,j)$. In each step of symmetric elimination,
+write the active matrix as
+$\left(\begin{smallmatrix}a&v^T\\v&B\end{smallmatrix}\right)$.
+Record the sign of $a$ and replace the matrix by $B-vv^T/a$.
+All pivots are nonzero. Congruence preserves inertia, so the positive
+pivot counts give the last column of \eqref{eq:ritz}. The operations
+use exact fractions.
+
+The program \texttt{verify\_square.cpp} first verifies the
+$85\,766\,122$ intervals in Lemma~\ref{lem:square}. It increments the
+bin at $j^2+m^2$ for every ordered positive pair up to squared radius
+$9261^2$, then takes cumulative sums. Comparisons with square roots
+use squaring after a positivity check for the lower bounds.
+
+\subsection{Covering the continuous parameters}
+It remains to check $z<128$. For the aligned and freely placed cases
+separately, start with $[0,128]^2$ in $(x,y)$ and bisect both sides
+of each unresolved square. In a box write $x_-,x_+$ for the endpoints
+in $x$ and similarly for $y$ and $z=2x+y$. A box with $z_-\ge128$
+is covered by Section~\ref{sec:large}. In the free case omit the
+Dirichlet test if $11y_->18x_+$, and omit the Neumann test if
+$3y_->2x_+$. The omitted ratio ranges lie outside the respective
+assertions. For the remaining points in the box an upper count $U$
+and a lower count $V$ suffice when
+\[
+ U=0\quad\text{or}\quad U+z_+/50<\pi x_-(x_-+y_-),\qquad
+ V>\pi x_+(x_++y_+)+z_+/50 .
+\]
+Each comparison uses the adverse endpoint of the rational enclosure
+of $\pi$. The two counts may come from different tests.
+
+\begin{itemize}
+\item In \eqref{eq:fill} use $\D(z_+)-\D(y_-)$
+and $\N(z_-)-\N(y_+)$. The constant Neumann function gives $V=1$.
+In the free case also test \eqref{eq:cosine} at $z_-$.
+\item In the aligned case test Lemma~\ref{lem:gap} at $z_+$ and
+use $y_--2x_+/16\ge11z_+/25$ to check containment.
+Test \eqref{eq:basic} and \eqref{eq:ritz} at $z_-$, checking
+$y_++2x_+/16\le r z_-$ in each Ritz row.
+\item For aligned boxes of side at most $1/16$, also try
+\eqref{eq:cutD} and \eqref{eq:cutN}. Evaluate all lengths at
+$(x_+,y_+)$ for the upper count and $(x_-,y_-)$ for the lower count.
+For each of $s,t$ use both intervals $[i/32,(i+1)/32]$, $i=0,1$.
+On one such interval the two widths divided by $x$ are bounded above by
+$1-i/32,1+(i+1)/32$ and below by $1-(i+1)/32,1+i/32$.
+Round the resulting lengths outwards to multiples of $1/2048$.
+Take the largest upper count and smallest lower count over the three
+unordered interval pairs, using interchange of axes.
+\end{itemize}
+
+All separated counts are nondecreasing in each length. A zero lower
+length in a piece gives the valid lower bound zero. The upper
+lengths use the top endpoints of positive-width boxes. To implement
+strict counts, subtract one from the integer right side of the
+cleared inequality before using a non-strict test. Thus lattice
+points exactly on a circle or ellipse have the required treatment.
+
+\[
+\begin{array}{l|r|r|r|r}
+ &\text{Visited boxes}&\text{Leaves}&\text{Maximum depth}&
+     \text{Unresolved}\\ \hline
+ \text{Parallel, bounded displacement}&1\,219\,269&914\,452&17&0\\
+ \text{Free position and orientation}&225\,441&169\,081&16&0
+\end{array}
+\]
+Depth zero denotes the starting square. A box unresolved at depth
+18 would cause the check to fail. In the aligned cover, 19 leaves use
+Lemma~\ref{lem:gap} and 146 use \eqref{eq:ritz}. In the free cover,
+99 leaves use \eqref{eq:cosine}.
+
+The bin entries are at most $9261$, since fixing the first coordinate
+allows at most one positive second coordinate. Scaled counts and
+scaled area terms for the square intervals are below $4\cdot10^{17}$
+before squaring. Box lengths have numerators at most $384\cdot2048$.
+The cleared products for the ellipses and the squared remainder
+comparisons are below $2^{127}$. The program uses signed 128-bit
+integers for these products. The two covers and the unbounded range
+exhaust the parameters, proving Theorem~\ref{thm:main}.
+
+\section{Proof of Theorem~\ref{thm:many}}\label{sec:many}
+
+As before let $z=L\sqrt E/\pi$. In the scaled square $Q_z$ the
+rectangles have sides $u_i=za_i/L$, $v_i=zb_i/L$ and area
+$A_i=u_iv_i\le y_i^2$, where $y_i=zr_i$. The area term is
+$T=\pi(z^2-\sum_i A_i)/4$. Let $D_i,N_i$ be their individual
+counts at energy $\pi^2$, and set
+$d_i=\pi A_i/4-D_i$, $n_i=N_i-\pi A_i/4$. Then
+\[
+ d_i\le 2y_i,\qquad n_i\le1+2y_i .
+\]
+Indeed the quarter ellipse $(s/u_i)^2+(t/v_i)^2<1$ outside the
+strips $s<1$ and $t<1$ is covered by unit cells with positive
+integer lower left vertices in the ellipse. These cells give the
+Dirichlet estimate since the strips cost at most $u_i+v_i$ in area.
+The cells with positive integer upper right vertices in the ellipse
+lie inside it. Adding the lattice points on the two axes gives the
+Neumann estimate.
+
+\subsection{Dirichlet subtraction}
+Suppose $S\le9/20$ and $D(E)>0$. Then $z\ge\sqrt2$ and zero
+extension gives
+\[
+ T-D(E)\ge d(z)-\sum_i d_i .
+\]
+Only finitely many $D_i$ are nonzero at a fixed energy.
+Since $\sum_i A_i\le z^2S^2$, for $z<3$ the lower bound
+$\pi(1-(9/20)^2)z^2/4-\D(z)$ exceeds $z/50$.
+Indeed the difference is increasing between jumps, and the pairs
+$(z^2,\D(z))$ to test are $(2,1),(5,3),(8,4)$.
+For $z\ge3$ and $S\le1/4$, Lemma~\ref{lem:square} gives
+$(T-D(E))/z>0.55-2S\ge0.05$.
+For square holes $d_i=d(y_i)$. If $3\le z<\sqrt{21}$, then
+$d(y_i)/y_i\le7/6$.
+For $0<u<\sqrt2$ use $d(u)/u=\pi u/4$, and from $\sqrt2$ to
+$9\sqrt{21}/20$ use $d(u)/u\le\pi u/4-1/u$.
+Lemma~\ref{lem:square} then gives
+$(T-D(E))/z>0.55-7S/6\ge0.025$.
+For $z\ge\sqrt{21}$ it gives $(T-D(E))/z>0.63-4S/3\ge0.03$.
+
+\subsection{Restriction of Neumann modes}
+Suppose $z\ge7$. Put
+\[
+ R=\sqrt{z^2-2z/5},\qquad \ell=\log(ez),\qquad M=\N(R).
+\]
+Since $R\ge6$ and $R/z>0.97$, Lemma~\ref{lem:square} gives
+\[
+ M>\pi z^2/4+(0.62\cdot0.97-\pi/10)z>\pi z^2/4+0.287z.
+\]
+Choose the $M$ normalized cosine modes $\phi_j$ of $Q_z$ with
+levels $q_j=m^2+n^2<R^2$, $m,n\ge0$. Their energies divided by
+$\pi^2$ are $q_j/z^2$, and $|\phi_j|\le2/z$.
+
+Fix any finite index set $J$. Retain the holes indexed by $J$ as
+separate components, and write $U=\bigcup_{i\notin J}H_i$ for the
+other holes in scaled coordinates. On a linear combination of the
+modes with coefficient vector $a$, the squared norm minus the energy
+divided by $\pi^2$, summed over $\Omega$ and the retained holes,
+is bounded below by $a^*(G-C)a$, where
+\[
+ G=\operatorname{diag}(1-q_j/z^2),\qquad
+ C_{jk}=\int_U\overline{\phi_j}\phi_k .
+\]
+Indeed the removed energy on $U$ is nonnegative. Since
+$G^{-1/2}CG^{-1/2}$ is positive semidefinite, the number of its
+eigenvalues in $[1,\infty)$ is bounded by its trace.
+By congruence $G-C$ is positive on a subspace of dimension at least
+$M-\operatorname{tr}(G^{-1/2}CG^{-1/2})$. Impose orthogonality on
+each retained hole to all its Neumann modes below $\pi^2$.
+The corresponding contribution of that hole to the form is now
+nonpositive. Restriction to $\Omega$ is therefore injective on
+the remaining subspace and gives
+\begin{equation}\label{eq:trace}
+ N(E)\ge M-\sum_{i\in J}N_i
+      -4\left(\sum_{i\notin J}y_i^2\right)
+       \sum_{q_j<R^2}\frac{1}{z^2-q_j}.
+\end{equation}
+The last term bounds the trace using $|\phi_j|\le2/z$ and
+$|U|\le\sum_{i\notin J}y_i^2$.
+
+Unit squares with lower left vertices at the nonnegative lattice
+points inside a quarter disk cover its interior. Hence
+$\N(\sqrt t)\ge\pi t/4$ for $t>0$. Integrating the summand from
+each $q_j$ to $R^2$ and using $n(R)<3R/2$ gives
+\begin{align*}
+ \sum_{q_j<R^2}\frac{1}{z^2-q_j}
+ &=\frac{\N(R)}{z^2-R^2}
+     -\int_0^{R^2}\frac{\N(\sqrt t)}{(z^2-t)^2}\,\dd t\\
+ &\le\frac{\pi}{4}\log(5z/2)+\frac{15}{4}<2.1\ell .
+\end{align*}
+Here $\ell>2.9$ and $\log(5z/2)<\ell$.
+Using $n_i\le1+2y_i$ in \eqref{eq:trace} yields
+\begin{equation}\label{eq:loss}
+ N(E)>T+0.287z-
+   \left(\sum_{i\in J}(1+2y_i)+8.4\ell\sum_{i\notin J} y_i^2\right).
+\end{equation}
+
+If $B\le1/16$, take $J=\{i:y_i\ge1/(2\sqrt\ell)\}$.
+For $i\notin J$ one has $8.4\ell y_i^2\le4.2\sqrt\ell\,y_i
+\le4.2z w(r_i)$, since $r_i<1/z$.
+For $i\in J$, monotonicity of $w$ on $(0,1)$ gives
+\[
+ 2z w(r_i)\ge2z w\big(1/(2z\sqrt\ell)\big)\ge1 .
+\]
+Consequently $1+2y_i\le4z w(r_i)$, and the loss in parentheses
+in \eqref{eq:loss} is at most $4.2zB\le0.2625z$.
+
+If $S\le3/100$ and $K\le1/40$, take $t=1/(4z\sqrt\ell)$ and
+$J=\{i:r_i\ge t\}$. Then $\#J\le4Kz$ and
+\[
+ \sum_{i\notin J}r_i^2
+ \le2\int_0^t u\,\#\{i:r_i\ge u\}\,\dd u
+ \le\frac{2Kt}{\sqrt\ell}.
+\]
+The loss is at most $(4K+2S+4.2K)z\le0.265z$.
+Both choices of $J$ are finite and leave more than $z/50$.
+
+\subsection{The first 39 Neumann modes}
+Both hypotheses imply $S\le3/100$. Indeed $B\le1/16$ implies
+$r_i<1/32$ since $w(1/32)>1/16$, whence
+$S\le1/(16\sqrt{\log(32e)})<3/100$.
+
+For $0<z<7$ set $k=1+\lfloor\pi z^2/4+z/50\rfloor\le39$.
+The constant function handles $k=1$. For $k\ge2$ use the first
+$k$ normalized cosine modes of the outer square in order of
+nondecreasing level $q_j$. By Cauchy--Schwarz their restriction
+loses at most the fraction $4k\sum_i r_i^2\le9k/2500$ of squared
+norm and cannot increase the energy integral. Put
+$\sigma_k=q_k/(1-9k/2500)$. The finite check is
+\[
+ \pi\sigma_k/4+\sqrt{\sigma_k}/50<k-1\qquad(2\le k\le39).
+\]
+The program \texttt{verify\_ritz.py} sorts $m^2+n^2$ with
+$0\le m,n\le8$ and checks these inequalities by rational squaring
+after isolating the square root. The last level is $q_{39}=40$,
+so the list contains all required modes. Since
+$k-1\le\pi z^2/4+z/50$, we have $z^2>\sigma_k$.
+The restricted subspace has dimension $k$ and its Rayleigh quotients
+are at most $\pi^2\sigma_k/z^2<\pi^2$. Thus
+$N(E)\ge k>T+z/50$, completing the proof.
+
+\subsection{Compactness in the example}
+Suppose the closed square holes are locally finite in $Q_L$, the concentric
+doubles $2H_i$ are disjoint and contained in $Q_L$, and
+$\Omega=Q_L\setminus\bigcup_i\overline H_i$. These conditions hold in
+the row example of Section~1.1 for sufficiently small $c$. Write
+$P_i=2H_i\setminus\overline H_i$ and $a_i=Lr_i$.
+The Sobolev extension theorem on a fixed Lipschitz square annulus
+gives extensions into each $H_i$ with
+\begin{align*}
+ \|\nabla Eu\|_{L^2(H_i)}^2 &\le C\|\nabla u\|_{L^2(P_i)}^2,\\
+ \|Eu\|_{L^2(H_i)}^2 &\le C\big(\|u\|_{L^2(P_i)}^2
+                     +a_i^2\|\nabla u\|_{L^2(P_i)}^2\big).
+\end{align*}
+Indeed, subtract the mean on the fixed annulus, use the Poincar\'e
+inequality, restore the mean and rescale. Local finiteness gives a
+well-defined local $H^1$ extension, and disjointness allows summation
+of the bounds. Compactness follows by extending to $Q_L$, using the
+compact embedding there and restricting to $\Omega$.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{C}
+R. Arun Chandru,
+\emph{P\'olya inequalities for displaced square holes and perforated
+squares}, Zenodo preprint, version 2 (2026).
+\href{https://doi.org/10.5281/zenodo.23019031}{doi:10.5281/zenodo.23019031}.
+
+\bibitem{HJLW}
+X. He, R. Jiang, F. Lin and Z. Wang,
+\emph{New qualitative and quantitative estimates for Neumann
+eigenvalues toward P\'olya's conjecture}, preprint (2026).
+\href{https://arxiv.org/abs/2610.19455v1}{arXiv:2610.19455v1}.
+
+\bibitem{JL}
+R. Jiang and F. Lin,
+\emph{P\'olya's conjecture up to $\epsilon$-loss and quantitative
+estimates for the remainder of Weyl's law}, preprint (2026).
+\href{https://arxiv.org/abs/2507.04307v4}{arXiv:2507.04307v4}.
+
+\bibitem{LZ}
+K. Liu and L. Zhang,
+\emph{P\'olya inequalities on thin planar networks}, preprint (2026).
+\href{https://arxiv.org/abs/2611.19186v1}{arXiv:2611.19186v1}.
+\end{thebibliography}
+\end{document}
