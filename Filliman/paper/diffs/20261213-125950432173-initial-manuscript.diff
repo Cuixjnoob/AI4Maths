@@ -1,0 +1,651 @@
+diff --git new/EVIDENCE.md new/EVIDENCE.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..931dc9dd7d768df3771f8d79d963022b306d2322
+--- /dev/null
++++ new/EVIDENCE.md
+@@ -0,0 +1,10 @@
++# Proof and verification map
++
++The supplied [original manuscript](<../../Filliman .pdf>) is the source of the result, proof and moment table. The revised TeX follows the [Thomas–Fermi article](../../../thomas-fermi-non-liouvillian/paper/tex/main.tex). The initial [revision record](../diffs/INDEX.md) tracks the English edition.
++
++| Claim in the current paper | Mathematical evidence | Computational verification |
++|---|---|---|
++| Exact minimum value and all balanced minimizers | Sections 2–4, including the change from volume to the cone integral and its evaluation on block-averaging projections | [Determinant.lean](../../lean/Filliman/Determinant.lean) verifies the finite matrix estimate from a supplied symmetric inverse. [Deficit.lean](../../lean/Filliman/Deficit.lean) derives the logarithmic deficit and block-averaging equality from the transport and angular hypotheses. [Orthant.lean](../../lean/Filliman/Orthant.lean) evaluates the orthant integral on positive block sizes and proves sharp balancing. |
++| Both angular bounds for all correlations | Section 3 and Appendix A, using a series of squares, the Gaussian Hermite expectation, and the moment enclosures | [LogCosh.lean](../../lean/Filliman/LogCosh.lean) proves the pointwise expansion. [GaussianCertificate.lean](../../lean/Filliman/GaussianCertificate.lean) proves the implications from the stated intervals and Hermite estimates. [verify_gaussian.py](../../code/verify_gaussian.py) checks 24 centers on 49,152 nodes and the rational error budget. |
++| Linear stability and sharp exponent | Section 5 derives block recovery, volume growth around a balanced partition, and the rotating-subspace upper bound on the deficit | The geometric argument is provided in the manuscript. |
++| Affine inequality and equality | Section 6 uses Cauchy–Binet after whitening the centered points | The proof is provided in the manuscript. |
+diff --git new/main.tex new/main.tex
+new file mode 100644
+index 0000000000000000000000000000000000000000..301ab243247af1d37892bc8951d92ec5b3c2599b
+--- /dev/null
++++ new/main.tex
+@@ -0,0 +1,629 @@
++\documentclass[11pt]{article}
++\usepackage[T1]{fontenc}
++\usepackage[a4paper,margin=28mm]{geometry}
++\usepackage{amsmath,amssymb,amsthm}
++\usepackage[hidelinks]{hyperref}
++\usepackage{microtype}
++
++\newtheorem{theorem}{Theorem}
++\newtheorem{proposition}[theorem]{Proposition}
++\newtheorem{lemma}[theorem]{Lemma}
++\newtheorem{corollary}[theorem]{Corollary}
++\newcommand{\R}{\mathbb R}
++\newcommand{\E}{\mathbb E}
++\newcommand{\one}{\mathbf 1}
++\newcommand{\vol}{\operatorname{vol}}
++\newcommand{\tr}{\operatorname{tr}}
++\newcommand{\Var}{\operatorname{Var}}
++
++\title{Minimum-Volume Projections of a Regular Simplex}
++\author{AI-generated mathematical result by ChatGPT 6.3 Astra}
++\date{13 December 2026}
++\hypersetup{pdftitle={Minimum-Volume Projections of a Regular Simplex},
++  pdfauthor={ChatGPT 6.3 Astra (AI-generated mathematical result)}}
++
++\begin{document}
++\maketitle
++\begin{center}
++\small The result and its original derivation were generated solely by ChatGPT 6.3 Astra.
++This edition and the accompanying Lean and verification code are AI-generated.
++\end{center}
++
++\begin{abstract}
++We determine the least volume of an orthogonal projection of a regular
++simplex in every dimension. At each minimum, the vertices project onto
++$k+1$ points with multiplicities as equal as the number of vertices
++permits. We retain an angular remainder in a logarithmic determinant
++bound and carry it through the Gaussian transport proof of reverse
++Brascamp--Lieb. The remainder gives the exact bound with integer
++multiplicities and controls the distance to a minimizing subspace.
++The angular estimate uses a finite rational certificate for Gaussian
++moments. Near a minimum, the distance is at most linear in the volume
++deficit, and the exponent one is sharp in positive codimension.
++\end{abstract}
++
++\section{Result and scope}
++
++In $\R^N$, with $N=n+1$, put
++\[
++ \Delta_n=\operatorname{conv}\{e_i-N^{-1}\one:1\le i\le N\}
++       \subset\one^\perp .
++\]
++Its edge length is $\sqrt2$. Fix $1\le k\le n$ and set
++\[
++ d=k+1,\qquad N=qd+r,\quad 0\le r<d,\qquad M=q^{d-r}(q+1)^r.
++\]
++A partition $\mathcal B$ of $[N]$ into $d$ nonempty blocks is
++\emph{balanced} if each block has size $q$ or $q+1$.
++Write $H_{\mathcal B}$ for the space of vectors in $\one^\perp$ that
++are constant on each block, and $\Pi_H$ for orthogonal projection onto $H$.
++
++\begin{theorem}\label{thm:min}
++For every $k$-dimensional subspace $H$ of $\one^\perp$,
++\begin{equation}\label{eq:minimum}
++ \vol_k(\Pi_H\Delta_n)\ge V_*:=\frac{\sqrt N}{k!\sqrt M}.
++\end{equation}
++Equality holds exactly for $H=H_{\mathcal B}$ with $\mathcal B$ balanced.
++\end{theorem}
++
++This is the minimum assertion of Filliman's conjecture as formulated
++by Pandis \cite[Conj.~1.1]{pandis}. The cases listed there for the
++minimum are $k=1,2,n-1$, and all dimensions for $n\le6$. For example,
++when $n=8$ and $k=3$, the minimizing multiplicities are $3,2,2,2$
++and $V_*=1/(4\sqrt6)$.
++
++\section{The lifted projection and the determinant remainder}
++
++Identify $E=H\oplus\R\one$ isometrically with $\R^d$. Let $V$ be the
++$d\times N$ matrix for projection in these coordinates and define
++\[
++ P=V^{\mathsf T}V,\quad v_i=Ve_i,\quad \theta=V\one,\quad
++ c_i=P_{ii},\quad u_i=\frac{v_i}{\sqrt{c_i}},\quad
++ \rho_{ij}=\langle u_i,u_j\rangle .
++\]
++Since $VV^{\mathsf T}=I_d$ and $P\one=\one$, we have
++$\|\theta\|^2=N$, $\langle\theta,v_i\rangle=1$ and $1/N\le c_i\le1$.
++In particular the $u_i$ are defined and have unit length. We will use
++\begin{equation}\label{eq:frame}
++ \sum_i c_i u_i u_i^{\mathsf T}=I_d,\qquad
++ \sum_i c_i=d,\qquad
++ P_{ij}^2=c_i c_j\rho_{ij}^2,\qquad
++ \sum_j c_j\rho_{ij}^2=1.
++\end{equation}
++For $C=\sum_i\R_{\ge0}v_i$, the section at height
++$\langle\theta,y\rangle=1$ is $\operatorname{conv}\{v_1,\ldots,v_N\}$.
++It is a translate of $\Pi_H\Delta_n$. At height $t>0$ the section
++is scaled by $t$, and the height coordinate contributes the factor
++$\|\theta\|^{-1}$. Consequently
++\begin{equation}\label{eq:cone}
++ I:=\int_C e^{-\langle\theta,y\rangle}\,dy
++   =\frac{\vol_k(\Pi_H\Delta_n)}{\sqrt N}
++      \int_0^\infty e^{-t}t^{d-1}\,dt
++   =\frac{k!}{\sqrt N}\vol_k(\Pi_H\Delta_n).
++\end{equation}
++
++\begin{lemma}\label{lem:det}
++Suppose $VV^{\mathsf T}=I_d$ and let $D=\operatorname{diag}(\lambda_i)$
++with $\lambda_i>0$. With $P=V^{\mathsf T}V$ and $c_i=P_{ii}$,
++\begin{equation}\label{eq:det}
++ \log\det(VDV^{\mathsf T})-\sum_i c_i\log\lambda_i
++ \ \,\ge\,\,\sum_{i,j} P_{ij}^2
++     \log\cosh\!\left(\frac{\log\lambda_i-\log\lambda_j}{2}\right).
++\end{equation}
++\end{lemma}
++
++\begin{proof}
++Let $B=D+sI_N=\operatorname{diag}(b_i)$ for $s\ge0$.
++By the resolvent integral for the logarithm, the left-hand side
++of \eqref{eq:det} is the integral over $s$ of
++\[
++ \tr(PB^{-1})-\tr((VBV^{\mathsf T})^{-1})
++ =\min_{X=PXP,\,X=X^{\mathsf T}}
++     \|B^{-1/2}P-B^{1/2}X\|_F^2 .
++\]
++Indeed, write $X=V^{\mathsf T}YV$. The quadratic becomes
++$\tr(PB^{-1})-2\tr Y+\tr(YVBV^{\mathsf T}Y)$ and is minimized at
++$Y=(VBV^{\mathsf T})^{-1}$.
++Allow any symmetric $X$, which can only decrease the minimum.
++For each unordered pair $i<j$, minimizing over the common entry $x$
++gives
++\[
++ \min_x\left\{\frac{(P_{ij}-b_i x)^2}{b_i}
++               +\frac{(P_{ij}-b_j x)^2}{b_j}\right\}
++   =P_{ij}^2\left(\frac{1}{b_i}+\frac{1}{b_j}-\frac{4}{b_i+b_j}\right).
++\]
++The diagonal terms minimize to zero. The expression in parentheses
++integrates to $2\log((\lambda_i+\lambda_j)/(2\sqrt{\lambda_i\lambda_j}))$.
++Writing the resulting sum over ordered pairs gives \eqref{eq:det}.
++\end{proof}
++
++\section{Gaussian transport and the angular estimate}\label{sec:transport}
++
++Let $\phi,\Phi$ be the standard normal density and distribution function.
++Set $t(x)=-\log\Phi(-x)$ and $h(x)=t'(x)=\phi(x)/\Phi(-x)$.
++For a pair of standard normals $(X,Y)$ with correlation $s$ write
++\[
++ K(s)=\E\log\cosh\!\left(\frac{\log h(X)-\log h(Y)}2\right),
++ \qquad R(s)=K(s)-\frac{1-s}{1000}.
++\]
++
++\begin{proposition}\label{prop:transport}
++In the setting of \eqref{eq:cone},
++\begin{equation}\label{eq:transport}
++ \log I\ge\frac12\sum_i c_i\log c_i+\sum_{i,j}P_{ij}^2K(\rho_{ij}).
++\end{equation}
++\end{proposition}
++
++\begin{proof}
++Use the transport map from the method of Barthe \cite{barthe}, with
++a scale $\sqrt{c_i}$ in each direction.
++\[
++ T(x)=\sum_i c_i^{3/2}u_i t(\langle u_i,x\rangle),
++ \qquad DT(x)=V\operatorname{diag}\!\big(\sqrt{c_i}h(\langle u_i,x\rangle)\big)
++                   V^{\mathsf T}.
++\]
++Its image lies in $C$ since $t>0$. Its positive definite differential
++implies injectivity by integration along line segments. Moreover,
++$\langle\theta,T(x)\rangle=\sum_i c_i t(\langle u_i,x\rangle)$.
++For a standard Gaussian $G\in\R^d$, put $X_i=\langle u_i,G\rangle$.
++By \eqref{eq:frame}, the density of $G$ at this point is
++$\prod_i\phi(X_i)^{c_i}$. Change variables on the image of $T$, and
++apply Jensen's inequality for the logarithm to obtain
++\[
++ \log I\ge\E\left[\log\det DT(G)
++         -\sum_i c_i\big(t(X_i)+\log\phi(X_i)\big)\right].
++\]
++The expression in parentheses equals $\log h(X_i)$ and is integrable,
++since $t(X_i)$ has the mean-one exponential law. The eigenvalues of
++$DT(G)$ lie between the smallest and largest diagonal multipliers in
++the formula for $DT(G)$, so its log determinant is integrable.
++
++Lemma~\ref{lem:det} leaves the weighted log term
++$\frac12\sum_i c_i\log c_i$. Exchangeability makes the difference
++$\log h(X_i)-\log h(X_j)$ symmetric. The expectation of $\log\cosh$ of
++half this difference plus a constant is even and convex in the constant.
++Setting the constant to zero gives \eqref{eq:transport}.
++\end{proof}
++
++\begin{lemma}\label{lem:angular}
++For $-1\le s\le1$ and $z=|s|$,
++\begin{align}
++ R(s)&\ge 0.11(1-s^2),\label{eq:angular1}\\
++ R(s)&\ge (1-z)(0.176+0.034z+0.010z^2).\label{eq:angular2}
++\end{align}
++All terminating decimals are exact rationals.
++\end{lemma}
++
++\begin{proof}
++Put $U(x)=(4h(x)-1)/(4h(x)+1)$ and $f_m=U^m$ for $m\ge1$.
++For $u=U(x)$ and $v=U(y)$, the logarithm has the expansion
++\begin{align*}
++ \log\cosh\!\left(\frac{\log h(x)-\log h(y)}{2}\right)
++ &=\log(1-uv)-\tfrac12\log(1-u^2)-\tfrac12\log(1-v^2)\\
++ &=\frac12\sum_{m\ge1}\frac{(u^m-v^m)^2}{m}.
++\end{align*}
++Here $|U|<1$. Use the orthonormal probabilists' Hermite polynomials
++$H_j$ for the standard Gaussian law, with $H_0=1$, $H_1=x$ and
++$H_2=(x^2-1)/\sqrt2$. The generating function gives
++$\E[H_j(X)H_l(Y)]=\mathbf1_{j=l}s^j$ by expanding
++$\E[e^{tX-t^2/2}e^{wY-w^2/2}]=e^{stw}$. The Hermite polynomials span
++$L^2$ of the Gaussian law. Indeed, a function orthogonal to every
++polynomial has an entire Gaussian Laplace transform with all
++Taylor coefficients zero, and Fourier uniqueness gives the claim.
++With $\alpha_{mj}=\E[f_m(X)H_j(X)]$, it follows by $L^2$ approximation
++and monotone convergence of the sum of squares that
++\begin{equation}\label{eq:hermite}
++ K(s)=\sum_{m\ge1}\frac{1}{m}\sum_{j\ge1}\alpha_{mj}^2(1-s^j).
++\end{equation}
++This identity includes $s=\pm1$.
++
++Define
++\[
++ A=\sum_{m=1}^6\frac{\Var f_m(X)}{m},\qquad
++ B=A-\sum_{m=1}^6\frac{\alpha_{m1}^2}{m},\qquad
++ C_0=B-\sum_{m=1}^6\frac{\alpha_{m2}^2}{m}.
++\]
++The rational calculation in Appendix~\ref{app:certificate} gives
++\begin{equation}\label{eq:moments}
++ A>0.177,\qquad B>0.034,\qquad C_0>0.010,\qquad \alpha_{11}^2>0.11.
++\end{equation}
++For $0\le z\le1$, retain $m\le6$ in \eqref{eq:hermite} and use
++$1-z^j\ge (1-z)(1+z\mathbf1_{j\ge2}+z^2\mathbf1_{j\ge3})$ to get
++$K(z)\ge(1-z)(A+zB+z^2C_0)$. Also
++$K(-z)-K(z)\ge 2z\alpha_{11}^2$ by keeping the term $m=j=1$ among
++the nonnegative odd-degree terms. Therefore $R(-z)-R(z)\ge
++2z(\alpha_{11}^2-0.001)\ge0$, proving \eqref{eq:angular2}.
++Subtracting $0.11(1+z)$ from $0.176+0.034z+0.010z^2$ leaves
++$(1-z)(0.066-0.010z)\ge0$. Together with \eqref{eq:angular2},
++this proves \eqref{eq:angular1}.
++\end{proof}
++
++\section{The integer constraint and the equality case}\label{sec:round}
++
++We prove the bound
++\begin{equation}\label{eq:entropy}
++ \frac12\sum_i c_i\log(1/c_i)-\sum_{i,j}P_{ij}^2R(\rho_{ij})
++ \le\frac12\log M.
++\end{equation}
++In conjunction with \eqref{eq:transport}, it implies
++\begin{equation}\label{eq:deficit}
++ \log\frac{\vol_k(\Pi_H\Delta_n)}{V_*}
++ =\log I+\frac12\log M\ge \frac{\mathcal D(P)}{1000},
++ \qquad
++ \mathcal D(P)=\sum_{i,j}P_{ij}^2(1-\rho_{ij}).
++\end{equation}
++
++\subsection{Block sizes at least two}
++
++For $q\ge2$, set $L=\log(1+1/q)$ and
++$\ell_q(x)=\log q+(x-q)L$. For any finite family $b_j\in[0,1]$,
++with $z=\sum_j b_j$, we have
++\begin{equation}\label{eq:row}
++ \sum_j b_j e^{-0.22(1-b_j)}\le e^{\ell_q(z)}.
++\end{equation}
++For $z$ outside $[q,q+1]$ the sum is at most $z$, and
++$z\le e^{\ell_q(z)}$ follows from concavity of $\log$ for $z>0$.
++For $z=q+a$, $0\le a\le1$, the convexity of
++$b\mapsto b e^{-0.22(1-b)}$ gives the upper bound
++$q+a e^{-0.22(1-a)}$ by successively moving fractional pairs toward the
++endpoints while preserving their sum. For $a>0$ the function
++\[
++ f(a)=\log\frac{q(e^{La}-1)}a
++     =\log\left(q\int_0^L e^{au}\,du\right)
++\]
++is convex by H\"older's inequality, and $f(1)=0$.
++Its slope at $1$ is $(q+1)L-1\le 3\log(3/2)-1<0.22$.
++The middle expression decreases with $q$ because
++$\log(1+1/q)<1/q$. The tangent at $1$ thus gives
++$f(a)\ge-0.22(1-a)$, or $q+a e^{-0.22(1-a)}\le q e^{La}$.
++The case $a=0$ gives equality, proving \eqref{eq:row}.
++
++For row $i$, let $b_{ij}=\rho_{ij}^2$ and $z_i=\sum_j b_{ij}$.
++The weights $p_{ij}=c_j b_{ij}$ sum to one by \eqref{eq:frame}.
++Jensen's inequality, \eqref{eq:angular1}, and \eqref{eq:row} give
++\begin{align*}
++ \sum_j p_{ij}\big(\log(1/c_j)-2R(\rho_{ij})\big)
++ &\le \log \sum_j b_{ij}e^{-2R(\rho_{ij})}\\
++ &\le \log \sum_j b_{ij} e^{-0.22(1-b_{ij})}\le \ell_q(z_i).
++\end{align*}
++Multiply by $c_i$ and sum over $i$. Symmetry in \eqref{eq:frame} gives
++$\sum_i c_i p_{ij}=c_j$ and $\sum_i c_i z_i=N$. The affine right side
++sums to $d\log q+(N-dq)L=\log M$, proving \eqref{eq:entropy}.
++
++\subsection{Block sizes one and two}
++
++For $q=1$, put $a_i=1/c_i-1$ and, for $a\ge0$, define
++\[
++ F(a)=\frac{1+a}{2}\left(\frac{\log(1+a)}a-\log 2\right),
++\]
++with the continuous value at $a=0$. For $i\ne j$, nonnegativity of
++the $2\times2$ principal minor of $I_N-P$ gives
++$|\rho_{ij}|\le\sqrt{a_i a_j}$. On $[0,\infty)$,
++\[
++ F'(a)=\frac12\left(\int_0^1\frac{t}{1+at}\,dt-\log 2\right)<0,
++ \qquad F''(a)=-\frac12\int_0^1\frac{t^2}{(1+at)^2}\,dt<0.
++\]
++For $0\le a\le1$, $F''(a)\le F''(1)=\log 2-3/4<-0.05$.
++Since $F(1)=0$ and $F'(1)=1/2-\log 2$, Taylor's inequality gives
++$F(z)\le (1-z)(0.169+0.025z)$ for $0\le z\le1$.
++Consequently, by \eqref{eq:angular2}, monotonicity and concavity,
++\[
++ R(\rho_{ij})\ge F(|\rho_{ij}|)
++ \ge F\!\left(\frac{a_i+a_j}2\right)\ge\frac{F(a_i)+F(a_j)}2
++ \qquad(i\ne j).
++\]
++Using $R(1)=0$ and $\sum_{j\ne i}P_{ij}^2=c_i(1-c_i)$ yields
++\[
++ \sum_{i,j}P_{ij}^2R(\rho_{ij})\ge \sum_i c_i(1-c_i)F(a_i)
++ =\frac12\sum_i c_i\log(1/c_i)-\frac12(N-d)\log 2.
++\]
++This gives \eqref{eq:entropy} because $M=2^{N-d}$.
++The scalar logarithm comparisons used in both cases are certified in
++Appendix~\ref{app:certificate}.
++
++\subsection{Identification of the minimizers}
++
++Equality in \eqref{eq:minimum} forces $\mathcal D(P)=0$ by
++\eqref{eq:deficit}. Two distinct directions among the $u_i$ are then
++orthogonal, because $P_{ij}^2>0$ whenever $\rho_{ij}\ne0$, and a pair
++with $\rho_{ij}=1$ has the same direction. The directions span $\R^d$
++by \eqref{eq:frame}, so there are exactly $d$ classes. Within each
++class the $v_i$ coincide since $\langle\theta,v_i\rangle=1$. For a
++class of size $m$ the corresponding diagonal entries of $P$ are $1/m$
++by \eqref{eq:frame}. Thus $P$ is the projection onto vectors constant
++on each class and $H=H_{\mathcal B}$.
++
++Conversely, for any such partition with sizes $m_1,\ldots,m_d$,
++use the normalized block indicators as coordinates of $E$.
++Then $C$ is the nonnegative orthant and
++$\theta=(\sqrt{m_1},\ldots,\sqrt{m_d})$. It follows that
++$I=(\prod_{l=1}^d m_l)^{-1/2}$. If $a\ge b+2$, moving one element
++from a block of size $a$ to a block of size $b$ increases their
++product by $a-b-1>0$. Thus precisely the balanced sizes maximize
++the product, with value $M$. This proves Theorem~\ref{thm:min}.
++
++\section{Linear stability}\label{sec:stability}
++
++\begin{theorem}\label{thm:stability}
++Write $\varepsilon=\log(\vol_k(\Pi_H\Delta_n)/V_*)$.
++If $\varepsilon\le1/(256000N^3)$, some balanced partition $\mathcal B$
++satisfies
++\[
++ \|\Pi_H-\Pi_{H_{\mathcal B}}\|_F\le 23N\varepsilon .
++\]
++For $1\le k<n$ the power one cannot be replaced by a greater exponent,
++even with constants depending on $n,k$.
++\end{theorem}
++
++\begin{proof}
++Put $W=\mathcal D(P)\le1/(256N^3)$. If $\rho_{ij}\ge1/2$, then
++$P_{ij}^2\ge1/(4N^2)$ and $1-\rho_{ij}\le4N^2W\le1/64$.
++The relation $\rho_{ij}\ge1/2$ is transitive. For two successive
++pairs satisfying it, the triangle inequality gives a distance at
++most $2\sqrt{2/64}$ between their endpoint unit vectors, so the
++endpoint correlation is above $1/2$. Let $\mathcal B$ be the resulting
++partition, $b$ its number of blocks and $Q$ the projection onto the vectors
++constant in each block. Since entries in different classes have
++$1-\rho_{ij}>1/2$,
++\begin{equation}\label{eq:cross}
++ \sum_{B\in\mathcal B}\|P_{B,B^c}\|_F^2\le2W.
++\end{equation}
++Using $P\one=\one$, the two parts of $(I_N-P)\one_B$ are
++$P_{B,B^c}\one_{B^c}$ and $-P_{B^c,B}\one_B$, with the ones restricted
++to their respective coordinates. Their squared norms sum to at
++most $N\|P_{B,B^c}\|_F^2$. Divide by $|B|$ and sum to obtain
++$b-\tr(PQ)\le2NW<1$, hence $b\le d$.
++
++On a principal block $P_{BB}$ the top eigenvalue is at least
++$(63/64)^2\tr(P_{BB})$. To see this, the nonzero eigenvalues are
++those of $\sum_{i\in B}c_i u_i u_i^{\mathsf T}$, whose Rayleigh
++quotient in any one direction $u_j$ from $B$ has the required bound.
++The top eigenvalue is at most one. The sum of the other eigenvalues
++is at most $(64/63)^2-1<1/2$, so each such eigenvalue $\lambda$
++satisfies $\lambda\le2\lambda(1-\lambda)$. From $P^2=P$ and
++\eqref{eq:cross}, we get
++\[
++ d\le b+2\sum_{B\in\mathcal B}\tr(P_{BB}-P_{BB}^2)
++   =b+2\sum_{B\in\mathcal B}\|P_{B,B^c}\|_F^2
++   \le b+4W<b+1 .
++\]
++Thus $b=d$ and $\delta:=d-\tr(PQ)\le2NW$.
++
++Let $U_0$ have columns the normalized block indicators. The
++sum of the deficits of the eigenvalues of $U_0^{\mathsf T}PU_0$ from one
++is $\delta<1$, so that matrix is invertible. Write a basis of the
++range of $P$ as the columns of
++\[
++ U_0+Z=PU_0(U_0^{\mathsf T}PU_0)^{-1}.
++\]
++Then $U_0^{\mathsf T}Z=0$ and taking the Gram matrix gives
++$U_0^{\mathsf T}PU_0=(I_d+Z^{\mathsf T}Z)^{-1}$.
++For the eigenvalues $s_l$ of $Z^{\mathsf T}Z$, we have
++$\sum_l s_l/(1+s_l)=\delta$, so
++\begin{equation}\label{eq:Zsmall}
++ S:=\|Z\|_F^2\le\frac{\delta}{1-\delta}\le4NW\le\frac1{64N^2}.
++\end{equation}
++
++Let $D_0=\operatorname{diag}(m_1,\ldots,m_d)$ for the block sizes and
++$A=D_0^{1/2}(U_0+Z)^{\mathsf T}$. For $i$ in the $l$th block its column
++is $a_i=e_l+z_i$, where $z_i=D_0^{1/2}Z^{\mathsf T}e_i$. The columns
++in that block have mean $e_l$ since $U_0^{\mathsf T}Z=0$. The vector
++$u=(\sqrt{m_l})_{l=1}^d$ obeys $U_0u=\one$ and
++$U_0^{\mathsf T}PU_0u=u$, so $Zu=0$ and all columns lie in
++$\one^{\mathsf T}x=1$.
++Let $L$ be the volume of $\operatorname{conv}\{a_i\}$ relative to
++the standard simplex in this hyperplane. The class means put that
++simplex inside the convex hull. For an added point $a_i$, the pyramids
++over the visible facets have disjoint interiors. Their heights,
++relative to the opposite simplex vertices, are $(-a_{li})_+$.
++Thus $L\ge1+\tau$, where $\tau=\max_i\sum_l(-a_{li})_+$.
++
++Off the class coordinate, the total negative mass of all $z_i$ is
++at most $N\tau$ and the positive mass there equals it by the class
++means. Each column sums to zero, so the sum of absolute values in
++the class coordinates is at most the off-class sum. Therefore
++$\sqrt S\le \sum_i\|z_i\|_1\le4N\tau$, using
++$S=\sum_i\|D_0^{-1/2}z_i\|^2$ for the first inequality.
++The row spaces of $A$ and $V$ coincide, so $A=BV$ for an invertible
++matrix $B$. Then
++\[
++ |\det B|=\sqrt{\det(AA^{\mathsf T})}
++  =\sqrt{\Big(\prod_l m_l\Big)\det(I_d+Z^{\mathsf T}Z)}.
++\]
++The equality $B^{\mathsf T}\one=\theta$ follows from
++$\one^{\mathsf T}A=\one^{\mathsf T}$. Changing variables in
++\eqref{eq:cone} and taking the ratio to the standard simplex
++shows that $|\det B|I=L$. Since $\log(1+s_l)\le s_l$, we obtain
++\[
++ \varepsilon\ge\frac12\log\frac M{\prod_l m_l}
++   +\log\left(1+\frac{\sqrt S}{4N}\right)-\frac12 S
++ \ge\frac12\log\frac M{\prod_l m_l}+\frac{\sqrt S}{16N}.
++\]
++The last inequality uses \eqref{eq:Zsmall} and
++$\log(1+t)\ge t/2$ for $0\le t\le1$. If the partition were unbalanced,
++a transfer between uneven blocks would increase their product by a
++factor at least $1+1/N^2$. Then the log term would be at least
++$1/(4N^2)$, contradicting the deficit assumption.
++Finally $\|P-Q\|_F^2=2\delta\le2S$, and the common projection onto
++$\R\one$ cancels. Thus $\|\Pi_H-\Pi_{H_{\mathcal B}}\|_F
++\le16\sqrt2 N\varepsilon\le23N\varepsilon$.
++
++For sharpness when $k<n$, rotate a unit direction of a minimizer towards
++a perpendicular direction in $\one^\perp$ by angle $t$, fixing its other
++directions. The nearest minimizing projection for small $t$ is the
++original one, since the set of minimizers is finite. The distance is
++$\sqrt2|\sin t|$. After rotating back to the original subspace, the
++projected vertices move by $O(|t|)$. The limiting body contains a ball
++about the origin, so the perturbed body is contained in a dilation of
++the limiting body by $1+O(|t|)$. The volume deficit is therefore
++$O(|t|)$, which rules out every exponent greater than one.
++\end{proof}
++
++\section{An affine formulation}
++
++\begin{corollary}\label{cor:affine}
++Let $y_1,\ldots,y_N$ affinely span $\R^k$, with repetitions allowed.
++For $J\subseteq[N]$ put $K_J=\operatorname{conv}\{y_i:i\in J\}$
++and $K=K_{[N]}$. Then
++\[
++ \sum_{|J|=k+1}\vol_k(K_J)^2\le M\vol_k(K)^2 .
++\]
++Equality holds exactly for $k+1$ affinely independent points repeated
++with balanced multiplicities.
++\end{corollary}
++
++\begin{proof}
++Translate the points to zero mean and apply an invertible linear
++transformation that makes the matrix $Y$ of columns $y_i$ satisfy
++$YY^{\mathsf T}=I_k$. The volume ratio is invariant. The rows of
++$Y$ span a subspace $H$ of $\one^\perp$ and $K$ is isometric to
++$\Pi_H\Delta_n$. Appending a row of ones to $Y$ and applying
++Cauchy--Binet gives $(k!)^2\sum_{|J|=k+1}\vol_k(K_J)^2=N$.
++Theorem~\ref{thm:min} gives the inequality. If $H=H_{\mathcal B}$,
++the columns of $Y$ agree within the blocks of $\mathcal B$. Affine
++spanning requires $d$ distinct points, so these are precisely the
++classes of identical columns. Conversely, if there are $d$ distinct
++points with balanced multiplicities, the rows of $Y$ are constant
++on the corresponding blocks and have zero sum. Their span has
++dimension $k$, so it is $H_{\mathcal B}$.
++\end{proof}
++
++\appendix
++\section{Rational certificate for the Gaussian moments}\label{app:certificate}
++
++For a standard normal $X$ and the functions $f_m=U^m$ from
++Lemma~\ref{lem:angular}, set
++\[
++ (a_m,b_m,v_m,w_m)
++ =\big(\E f_m(X),\ \E f_{2m}(X),\ \E[X f_m(X)],\
++       \E[(X^2-1)f_m(X)]\big).
++\]
++The table contains centers and has uniform absolute error at most
++$25\cdot10^{-6}$. The units are $10^{-6}$.
++\[
++\begin{array}{r|r|r|r|r}
++ m&a_m&b_m&v_m&w_m\\ \hline
++ 1&408017&300165&338583&-184774\\
++ 2&300165&131808&148117&123967\\
++ 3&160861&66422&194398&-20955\\
++ 4&131808&36501&89292&121802\\
++ 5&73072&21455&114657&5826\\
++ 6&66422&13374&49061&97602
++\end{array}
++\]
++Use the lower endpoints for $b_m$ and the largest absolute endpoints
++for each subtracted square. The lower bounds for $A,B,C_0$ are
++respectively
++\[
++ \frac{10647647197907}{60000000000000},\qquad
++ \frac{85514838741}{2500000000000},\qquad
++ \frac{422433318317}{40000000000000}.
++\]
++The subtractions in $C_0$ use $\alpha_{m2}^2=w_m^2/2$.
++Also $\alpha_{11}=v_1\ge0.338558$. These bounds imply \eqref{eq:moments}.
++
++\subsection{Tail and midpoint error}
++
++Write each moment as the integral of $g=p\phi f_m$, with
++$p=1,x,x^2-1$ and $m\le12$. Because $|f_m|\le1$, the error from
++restricting to $[-6,6]$ is at most $12\phi(6)+4\Phi(-6)<10^{-6}$.
++The bound follows by integrating the Gaussian derivatives and using
++$\Phi(-6)\le\phi(6)/6$.
++With mesh $1/J$, $J=4096$, the composite midpoint error is at most
++$\|g''\|_1/(8J^2)$. On each cell the linear term about the midpoint
++integrates to zero, and the integrated second-order remainder has
++kernel bounded by $1/(8J^2)$.
++
++For $l=\log h$, $l'=h-x>0$ and $-1\le l''\le0$.
++In fact $h$ is the conditional mean of a standard normal above $x$,
++and $1-h'(x)=1+xh(x)-h(x)^2$ is its conditional variance.
++The identity $h'=h(h-x)>0$ gives the lower bound on $l''$.
++Thus $l'\le h(-6)+6<7$ in the interval, and
++$U=\tanh((\log 4+l)/2)$ gives $|U'|\le3.5$ and $|U''|\le25$.
++It follows that $|f_m'|\le3.5m$ and
++$|f_m''|\le12.25m(m-1)+25m$.
++For $p=1,x,x^2-1$ of degree $j$, the $a$th derivative of $p\phi$
++is, up to sign, a probabilists' Hermite polynomial of degree $j+a$
++times $\phi$. Its $L^1$ norm is at most $\sqrt{(j+a)!}$.
++The product rule gives
++\[
++ \|g''\|_1\le\sqrt{24}+84\sqrt6+(12.25\cdot12\cdot11+300)\sqrt2<3000.
++\]
++
++\subsection{Fixed-point evaluation}
++
++Use $D=2J$, $S=10^{40}$, and
++$K_0=125331413731550025120788\cdot10^{17}$. Then
++$K_0/S<\sqrt{\pi/2}<K_0/S+10^{-23}$ by Machin's arctangent
++identity and the alternating-series bounds with 24 and 25 terms.
++At each midpoint $x=a/D$ with odd $|a|<6D$, write
++\[
++ F_x=e^{-x^2/2},\quad G_x=\sqrt{\pi/2}-\int_0^x e^{-w^2/2}\,dw,
++ \quad U(x)=\frac{4F_x-G_x}{4F_x+G_x},\quad
++ \phi(x)=\frac{F_x}{2\sqrt{\pi/2}}.
++\]
++The script starts with $t=f=b=S$ and for $j=1,\ldots,90$ updates
++\[
++  t\gets\left\lfloor\frac{-a^2t}{2D^2j}\right\rfloor,\qquad
++  f\gets f+t,\qquad b\gets b+\left\lfloor\frac{t}{2j+1}\right\rfloor.
++\]
++It sets $c=K_0-\lfloor ab/D\rfloor$.
++Thus $f/S,c/S$ approximate $F_x,G_x$ by Taylor expansion and termwise
++integration. The exponential remainder is below $18^{91}/91!<10^{-25}$,
++and the integrated remainder is at most six times that bound.
++The floor error of the $j$th exponential term in units of $1/S$
++obeys $E_0=0$, $E_j\le1+(18/j)E_{j-1}$. Iteration gives
++$E_j\le e^{18}<10^8$. Accounting for the further floors in the
++integral gives $|f/S-F_x|<10^{-24}$ and $|c/S-G_x|<2\cdot10^{-23}$.
++Since $F_x>10^{-8}$ and $G_x>0$, the fixed-point values
++\[
++ u=\left\lfloor\frac{S(4f-c)}{4f+c}\right\rfloor,qquad
++ p_0=\left\lfloor\frac{Sf}{2K_0}\right\rfloor
++\]
++satisfy $|u/S-U(x)|<3\cdot10^{-15}$ and
++$|p_0/S-\phi(x)|<10^{-22}$.
++Starting at $w=S$ and applying $w\gets\lfloor wu/S\rfloor$ for the
++six powers controls the propagated errors in $w/S$ and $(w/S)^2$.
++For the weighted terms the largest error is bounded by
++$35(6\cdot3\cdot10^{-15}+6/S)\cdot0.4+35\cdot10^{-22}<10^{-12}$,
++using $|x^2-1|\le35$, $|x|\le6$ and $\phi\le0.4$. The unweighted
++square has error at most $2\cdot10^{-13}\cdot0.4+10^{-22}$.
++
++The accompanying \texttt{code/verify\_gaussian.py} accumulates the
++four moment sums over the $12J=49152$ midpoints, with integer
++numerators and denominator $JD^2S^3$. Each sum differs from its
++table center by less than $10^{-6}$. Thus the total error is at most
++\[
++ 10^{-6}+\frac{3000}{8J^2}+12\cdot10^{-12}+10^{-6}<25\cdot10^{-6}.
++\]
++The script also checks the scalar comparisons for $\log 2$ and
++$\log(3/2)$ using $\log(1+1/q)=2\sum_{j\ge0}x^{2j+1}/(2j+1)$,
++$x=1/(2q+1)$, with the tail from $j=12$ bounded by
++$2x^{25}/(25(1-x^2))$.
++
++\section{Lean verification}
++
++The Lean companion verifies the finite matrix resolvent bound from
++a symmetric inverse of the compressed diagonal matrix, the pointwise
++log-cosh expansion, the moment threshold arithmetic, and both rounding
++regimes. From \eqref{eq:transport} and the angular bounds it derives
++\eqref{eq:deficit}, proves block averaging of the projection matrix at
++zero deficit, and verifies the block orthant integral and its balanced
++equality case. The paper supplies the geometric cone normalization,
++the determinant logarithm integral, the transport and Hermite arguments,
++the continuous quadrature error bounds, and the geometric stability
++proof. The finite midpoint computation is reproducible with Python
++integers and rational comparisons.
++
++\begin{thebibliography}{9}
++\raggedright
++\bibitem{barthe}
++F. Barthe, \emph{On a reverse form of the Brascamp--Lieb inequality},
++Invent. Math. \textbf{134} (1998), 335--361.
++\href{https://arxiv.org/abs/math/9705210v1}{arXiv:math/9705210v1}.
++
++\bibitem{pandis}
++C. Pandis, \emph{On extremal volume projections of the simplex and the
++cube}, \href{https://arxiv.org/abs/2601.18436v1}{arXiv:2601.18436v1} (2026).
++\end{thebibliography}
++\end{document}

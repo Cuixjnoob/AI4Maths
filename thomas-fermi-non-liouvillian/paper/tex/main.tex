@@ -1,0 +1,274 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\trdeg}{trdeg}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Lie}{\mathcal D}
+\newcommand{\VF}{\mathscr X}
+\usepackage{mathrsfs}
+
+\title{The Neutral Thomas--Fermi Solution Is Non-Liouvillian}
+\author{AI-generated mathematical result by ChatGPT 6.2 Sol}
+\date{7 December 2026}
+\hypersetup{pdftitle={The Neutral Thomas-Fermi Solution Is Non-Liouvillian},
+  pdfauthor={ChatGPT 6.2 Sol (AI-generated mathematical result)}}
+
+\begin{document}
+\maketitle
+\begin{center}
+\small The result and its original derivation were generated solely by ChatGPT 6.2 Sol.
+The manuscript and Lean code are AI-generated. No human contributed to the mathematical derivation presented here or authored this note.
+\end{center}
+
+\begin{abstract}
+The neutral-atom solution of the Thomas--Fermi equation is non-Liouvillian over
+$\C(x)$. The scaling reduction gives a two-dimensional differential system.
+Over any differential field containing $\C$ as constants, a solution pair of
+this system cannot have transcendence degree one. To prove this, we show that
+an irreducible invariant polynomial would be monic in the second coordinate.
+After rescaling at infinity, its first eight coefficient polynomials are
+forced by a finite computation. This forces its root sum to have a nonzero
+inverse-power coefficient, contradicting polynomiality. A tower of
+single-generator differential extensions would have to pass through
+transcendence degree one.
+\end{abstract}
+
+\section{Result and scope}
+
+The neutral Thomas--Fermi boundary value problem is
+\begin{equation}\label{eq:TF}
+ y''=\frac{y^{3/2}}{\sqrt x},\qquad x>0,\qquad
+ \lim_{x\downarrow0}y(x)=1,\qquad \lim_{x\to\infty}y(x)=0.
+\end{equation}
+The exponent $3/2$ uses the positive real square root on the positive solution.
+We study a germ in the interior where $y>0$. There the right-hand side of the
+ODE is analytic in $(x,y)$ after choosing the positive branches, so the
+solution gives a local complex analytic germ.
+
+A function is \emph{Liouvillian over $\C(x)$} if it belongs to a differential
+field obtained from $\C(x)$ by finitely many single-generator adjunctions.
+Each adjoined generator $a$ is algebraic over the current field, has $a'$
+in that field, or is nonzero with $a'/a$ in that field.
+An expression assembled using algebraic operations, algebraic functions,
+exponentials and indefinite integrals gives such a tower. We allow ambient
+differential extensions and impose no restriction on their field of constants.
+
+\begin{theorem}\label{thm:main}
+The positive neutral-atom solution of \eqref{eq:TF} is non-Liouvillian over
+$\C(x)$. In fact, the conclusion holds for every positive solution germ for
+which $x^3 y$ is nonconstant.
+\end{theorem}
+
+Majorana's scaling reduction and the ensuing series and quadrature were
+described by Esposito \cite{esposito}. Englert \cite{englert} revisits that
+reduction for neutral and weakly ionized atoms. Rosu and Mancas
+\cite[Sec.~3.1]{rosu} study the same Abel reduction and test a sufficient
+integrability condition. Demina \cite[Thms.~3.2--3.3]{demina} derives root-sum conditions for
+polynomial Li\'enard fields over $\C$. When $D_K=0$, the derivation
+\eqref{eq:VF} has linear damping and quartic restoring terms, and falls within
+the degree range of those results. The obstruction here applies with coefficients
+in any differential field $K$ containing $\C$ as constants. It excludes
+finite towers with successive transcendence degrees at most one, the class
+of decomposable extensions in the terminology of Nishioka \cite{nishioka}.
+Majorana's representation uses an infinite series, which lies outside the
+finite operations in the definition above.
+
+\section{Scaling and invariant polynomials}
+
+Put $\delta=x\,d/dx$, $w=x^3y/144$, $u=\sqrt w$ and $v=\delta w$.
+Since $\delta^2w-7\delta w+12w=x^5y''/144=12w^{3/2}$, we obtain
+\begin{equation}\label{eq:system}
+ 2u\,\delta u=v,\qquad \delta v=7v+12u^2(u-1).
+\end{equation}
+The scaling by $x$ leaves the differential towers over $\C(x)$ unchanged,
+since multiplication or division by $x$ converts the two derivations.
+
+\begin{proposition}\label{prop:trdeg}
+Let $K\subset L$ be differential fields with derivation $\delta$ and with
+$\C\subseteq\ker(\delta|_K)$. If $(u,v)\in L^2$ solves \eqref{eq:system}, then
+$\trdeg_K K(u,v)\in\{0,2\}$.
+\end{proposition}
+
+Suppose that $\trdeg_K K(u,v)=1$. If $u$ is algebraic over $K$, differentiating
+its separable minimal polynomial shows that $\delta u\in K(u)$. Then
+$v\in K(u)$, which contradicts transcendence degree one. Thus $u$ is
+transcendental and $v$ is algebraic over $K(u)$. Write $T,Y$ for indeterminates.
+The kernel of evaluation at $(u,v)$ on $K[T,Y]$ is generated by a primitive
+polynomial $F(T,Y)$ obtained by clearing denominators from the minimal
+polynomial over $K(T)$. This follows from Gauss's lemma over $K[T]$.
+Define the derivation
+\begin{equation}\label{eq:VF}
+ \VF=2T D_K+Y\,\partial_T+
+       \bigl(14TY+24T^3(T-1)\bigr)\partial_Y,
+\end{equation}
+where $D_K$ acts only on coefficients. By \eqref{eq:system}, evaluation
+intertwines $\VF$ with $2u\delta$. Hence $\VF F=QF$ for $Q\in K[T,Y]$.
+
+Let $n=\deg_Y F>0$ and $f_n(T)$ be its leading coefficient in $Y$.
+The $Y$-degree of $\VF F$ is at most $n+1$, so $Q=q_0(T)+q_1(T)Y$.
+The coefficient of $Y^{n+1}$ gives $f_n'=q_1 f_n$, where the prime is
+$\partial_T$. A nonconstant $f_n$ has derivative of strictly smaller
+$T$-degree in characteristic zero, so $f_n\in K^\times$ and $q_1=0$.
+Dividing $F$ by $f_n$ changes the cofactor by an element of $K[T]$.
+Consequently we may assume
+\begin{equation}\label{eq:normalized}
+ F\text{ is monic in }Y,\qquad \VF F=q(T)F,\quad q(T)\in K[T].
+\end{equation}
+In particular, the sum of the roots of $F(T,Y)$, with multiplicity, is
+$S(T)=-[Y^{n-1}]F\in K[T]$.
+
+\section{The first eight coefficients at infinity}
+
+Substitute $T=z^{-2}$, $Y=z^{-5}h$ and put
+$A(z,h)=z^{5n}F(z^{-2},z^{-5}h)$, a Laurent polynomial in $z$ with coefficients
+in $K[h]$. The transformed derivation $2z^3\VF$ is
+\begin{equation}\label{eq:D}
+ \Lie=-zh\,\partial_z+(48-5h^2+28zh-48z^2)\partial_h+4zD_K.
+\end{equation}
+Equation \eqref{eq:normalized} becomes
+\begin{equation}\label{eq:D-A}
+ \Lie A=(-5nh+r(z))A,\qquad r(z)=2z^3q(z^{-2}).
+\end{equation}
+The derivation in \eqref{eq:D} cannot decrease the least $z$-exponent.
+If $\deg_T q\ge2$, the least exponent of the right side of \eqref{eq:D-A}
+would be strictly smaller than that of $A$. Thus $r$ has only possible
+powers $z$ and $z^3$.
+
+Write $j=\ord_z A$ and $P=[z^j]A$. Since $[h^n]A=1$, we have $j\le0$ and
+$d=\deg_h P\le n$. Taking $[z^j]$ in \eqref{eq:D-A} gives
+\begin{equation}\label{eq:first}
+ -5J P'+(5n-j)hP=0,\qquad J=h^2-\frac{48}{5},
+\end{equation}
+where the prime is $\partial_h$. The coefficient of $h^{d+1}$ gives
+$j=5(n-d)\ge0$. Therefore $j=0$, $d=n$, and $P=A(0,h)$ is monic.
+Equation \eqref{eq:first} reduces to $JP'=nhP$. To solve this equation,
+write $P=J^sR$ with $J\nmid R$. Cancelling $J^s$ gives
+$JR'=(n-2s)hR$. The polynomials $h$ and $J$ are coprime, so $n=2s$.
+The degree and monicity of $P$ give $R=1$. We write $n=2m$ and $P=J^m$.
+
+\subsection{A finite reference polynomial}
+
+For $a^2=48/5$ define $H_a(z)=a\sum_{k=0}^7 b_k(z/a)^k$, with $b_0=1$.
+The desired divisibility is
+\begin{equation}\label{eq:resid}
+ 5H_a^2-zH_a H_a'-28zH_a-48+48z^2\equiv0\pmod{z^8}.
+\end{equation}
+Here the prime is $d/dz$. In the variable $s=z/a$ the equation for
+$G(s)=\sum b_k s^k$ is $5G^2-sGG'-28sG-5+48s^2\equiv0\pmod{s^8}$.
+For $1\le k\le7$ this gives the recurrence
+\begin{equation}\label{eq:recurrence}
+ (10-k)b_k=28b_{k-1}-48\mathbf1_{k=2}
+           -\left(5-\frac{k}{2}\right)\sum_{i=1}^{k-1}b_i b_{k-i}.
+\end{equation}
+The rational coefficients are
+\[
+\begin{array}{c|rrrrrrrr}
+ k &0&1&2&3&4&5&6&7\\ \hline
+ b_k &1&\frac{28}{9}&\frac{4}{81}&\frac{32}{729}&\frac{440}{6561}&
+ \frac{9728}{59049}&\frac{112736}{177147}&\frac{6295552}{1594323}
+\end{array}
+\]
+In particular, the seventh coefficient is independent of the sign of $a$:
+\begin{equation}\label{eq:a7}
+ [z^7]H_{a}=[z^7]H_{-a}=\frac{b_7}{(48/5)^3}=\frac{192125}{43046721}.
+\end{equation}
+
+Fix such an $a\in\C$ and set $W=(h-H_a)^m(h-H_{-a})^m$. The coefficients
+of $H_{\pm a}$ are constants for $D_K$. By \eqref{eq:resid},
+\[
+ \Lie(h-H_{\pm a})\equiv
+ \bigl(-5h-5H_{\pm a}+28z+zH_{\pm a}'\bigr)(h-H_{\pm a})\pmod{z^8}.
+\]
+The derivation preserves the ideal $(z^8)$. The product rule gives
+$\Lie W\equiv(-5nh+r_W(z))W\pmod{z^8}$ for a scalar polynomial $r_W$
+with $r_W(0)=0$. Also $W(0,h)=J^m$ and $W$ is monic in $h$.
+
+\subsection{Uniqueness through order seven}
+
+Let $k\in\{1,\ldots,7\}$ and suppose $A\equiv W$ and $r\equiv r_W$ modulo
+$z^k$. Taking the difference of the invariance equations at order $k$ yields
+\begin{equation}\label{eq:diff}
+ -5J U'+(5n-k)hU=cJ^m,\qquad U=[z^k](A-W),\qquad c=[z^k](r-r_W).
+\end{equation}
+Monicity gives $\deg_h U<n$ if $U\ne0$. For such a nonzero $U$ write
+$U=J^sR$ with $J\nmid R$. The degree gives $s<m$, and cancelling $J^s$
+from \eqref{eq:diff} gives
+\[
+ -5JR'+\bigl(10(m-s)-k\bigr)hR=cJ^{m-s}.
+\]
+The scalar $10(m-s)-k$ is nonzero. Coprimality of $J$ and $h$ forces
+$J\mid R$, a contradiction. Thus $U=0$, and \eqref{eq:diff} then gives
+$c=0$. Induction from order zero proves $A\equiv W\pmod{z^8}$.
+
+The negative of the coefficient of $h^{n-1}$ in $A$ is $z^5S(z^{-2})$.
+The exponents in this Laurent polynomial are at most five. For $W$ the
+corresponding coefficient with its sign reversed is $m(H_a+H_{-a})$,
+whose $z^7$ coefficient is $n\cdot192125/43046721\ne0$. This contradicts the
+congruence and proves Proposition~\ref{prop:trdeg}. Equivalently,
+$[z^7]r_W = (7-5)n\cdot192125/43046721$ by the displayed linear cofactors,
+whereas $[z^7]r=0$.
+
+\section{The differential-field tower}
+
+For a positive solution germ with $x^3y$ nonconstant, $u$ is nonconstant and
+hence transcendental over the algebraically closed constant field $\C$.
+Proposition~\ref{prop:trdeg} gives $\trdeg_{\C}\C(u,v)=2$. If $y$ were
+Liouvillian, first adjoin $x$, with $\delta x=x$, to $\C$, then use a
+Liouvillian tower for $y$ and finally adjoin the algebraic square root $u$.
+The top field contains $u$ and $v$ because it contains $x,y$ and is closed
+under $\delta$.
+
+More generally, let $K_i\subseteq K_{i+1}$ be a step of transcendence degree
+at most one in a tower of differential subfields of a common ambient field.
+For $d_i=\trdeg_{K_i}K_i(u,v)$, additivity of transcendence degree gives
+\[
+ d_i\le\trdeg_{K_i}K_{i+1}(u,v)
+      =\trdeg_{K_i}K_{i+1}+d_{i+1}\le1+d_{i+1}.
+\]
+Starting at $d_0=2$ and ending at zero forces a step with $d_i=1$, excluded
+by Proposition~\ref{prop:trdeg}. This proves the assertion for any
+positive germ with $x^3y$ nonconstant.
+
+For \eqref{eq:TF}, the limit at zero gives $u(x)\sim x^{3/2}/12$ as
+$x\downarrow0$. Thus $u$ is positive and nonconstant on a sufficiently
+small interval; analyticity gives the corresponding nonconstant germs.
+This proves Theorem~\ref{thm:main}. The positive constant orbit $u=1,v=0$
+corresponds to the particular solution $y=144/x^3$, which is singular at
+the origin. The boundary condition at infinity selects the physical
+solution but is unnecessary for the obstruction once nonconstancy is known.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{esposito}
+S. Esposito, \emph{Majorana solution of the Thomas--Fermi equation},
+American Journal of Physics \textbf{70} (2002), 852--856.
+\href{https://doi.org/10.1119/1.1484144}{doi:10.1119/1.1484144}.
+
+\bibitem{englert}
+B.-G. Englert, \emph{Thomas--Fermi equation revisited: A variation on a theme by Majorana},
+\href{https://arxiv.org/abs/2603.29482v1}{arXiv:2603.29482v1} (2026).
+
+\bibitem{rosu}
+H. C. Rosu and S. C. Mancas, \emph{Generalized Thomas--Fermi equations as the
+Lampariello class of Emden--Fowler equations}, Physica A \textbf{471} (2017),
+212--218. \href{https://doi.org/10.1016/j.physa.2016.12.007}{doi:10.1016/j.physa.2016.12.007}.
+
+\bibitem{demina}
+M. V. Demina, \emph{Necessary and sufficient conditions for the existence of
+invariant algebraic curves}, Electronic Journal of Qualitative Theory of
+Differential Equations (2021), no.~48, 1--22.
+\href{https://doi.org/10.14232/ejqtde.2021.1.48}{doi:10.14232/ejqtde.2021.1.48}.
+
+\bibitem{nishioka}
+K. Nishioka, \emph{A note on the transcendency of Painlev\'{e}'s first
+transcendent}, Nagoya Mathematical Journal \textbf{109} (1988), 63--67.
+\href{https://doi.org/10.1017/S0027763000002762}{doi:10.1017/S0027763000002762}.
+\end{thebibliography}
+\end{document}

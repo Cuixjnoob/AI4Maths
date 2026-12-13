@@ -1,0 +1,5 @@
+.DS_Store
+.history.lock
+.lake/
+__pycache__/
+*.pyc

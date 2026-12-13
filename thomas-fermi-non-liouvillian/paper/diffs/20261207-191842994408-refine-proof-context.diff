@@ -1,0 +1,85 @@
+diff --git new/EVIDENCE.md new/EVIDENCE.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..83a58f838758d210432b7c821a6de126e1527277
+--- /dev/null
++++ new/EVIDENCE.md
+@@ -0,0 +1,8 @@
++# Evidence by Section
++
++| Manuscript section | Reference or proof |
++|---|---|
++| §1 Majorana's series and the Abel integrability criterion | Esposito 2002, Englert 2026, Rosu–Mancas 2017 §3.1 |
++| §1 Liénard systems over the constants and decomposable extensions | Demina 2021, Theorems 3.2–3.3, and Nishioka 1988 |
++| §§2–4 Non-Liouvillianity theorem | [C-001](../claims/C-001-non-liouvillian.md) |
++| §3 Rational coefficient certificate | [Certificate.lean](../../lean/ThomasFermi/Certificate.lean) |
+diff --git old/main.tex new/main.tex
+index f910cb73b3f70c7c0f1873bc1cdc9b1d2b350595..9155c7decfca96e52e5e73f86b076a1847c86875 100644
+--- old/main.tex
++++ new/main.tex
+@@ -7,7 +7,6 @@
+ 
+ \newtheorem{theorem}{Theorem}
+ \newtheorem{proposition}[theorem]{Proposition}
+-\newtheorem{lemma}[theorem]{Lemma}
+ \DeclareMathOperator{\trdeg}{trdeg}
+ \DeclareMathOperator{\ord}{ord}
+ \newcommand{\C}{\mathbb C}
+@@ -54,9 +53,9 @@ ODE is analytic in $(x,y)$ after choosing the positive branches, so the
+ solution gives a local complex analytic germ.
+ 
+ A function is \emph{Liouvillian over $\C(x)$} if it belongs to a differential
+-field obtained from $\C(x)$ by finitely many single-generator steps of these
+-kinds: an algebraic adjunction, the adjunction of $a$ with $a'$ in the current
+-field, or the adjunction of nonzero $a$ with $a'/a$ in the current field.
++field obtained from $\C(x)$ by finitely many single-generator adjunctions.
++Each adjoined generator $a$ is algebraic over the current field, has $a'$
++in that field, or is nonzero with $a'/a$ in that field.
+ An expression assembled using algebraic operations, algebraic functions,
+ exponentials and indefinite integrals gives such a tower. We allow ambient
+ differential extensions and impose no restriction on their field of constants.
+@@ -71,8 +70,11 @@ Majorana's scaling reduction and the ensuing series and quadrature were
+ described by Esposito \cite{esposito}. Englert \cite{englert} revisits that
+ reduction for neutral and weakly ionized atoms. Rosu and Mancas
+ \cite[Sec.~3.1]{rosu} study the same Abel reduction and test a sufficient
+-integrability condition. Here the obstruction applies to individual
+-solution germs and to arbitrary finite Liouvillian towers. It also excludes
++integrability condition. Demina \cite[Thms.~3.2--3.3]{demina} derives root-sum conditions for
++polynomial Li\'enard fields over $\C$. When $D_K=0$, the derivation
++\eqref{eq:VF} has linear damping and quartic restoring terms, and falls within
++the degree range of those results. The obstruction here applies with coefficients
++in any differential field $K$ containing $\C$ as constants. It excludes
+ finite towers with successive transcendence degrees at most one, the class
+ of decomposable extensions in the terminology of Nishioka \cite{nishioka}.
+ Majorana's representation uses an infinite series, which lies outside the
+@@ -209,7 +211,9 @@ The negative of the coefficient of $h^{n-1}$ in $A$ is $z^5S(z^{-2})$.
+ The exponents in this Laurent polynomial are at most five. For $W$ the
+ corresponding coefficient with its sign reversed is $m(H_a+H_{-a})$,
+ whose $z^7$ coefficient is $n\cdot192125/43046721\ne0$. This contradicts the
+-congruence and proves Proposition~\ref{prop:trdeg}.
++congruence and proves Proposition~\ref{prop:trdeg}. Equivalently,
++$[z^7]r_W = (7-5)n\cdot192125/43046721$ by the displayed linear cofactors,
++whereas $[z^7]r=0$.
+ 
+ \section{The differential-field tower}
+ 
+@@ -241,6 +245,7 @@ the origin. The boundary condition at infinity selects the physical
+ solution but is unnecessary for the obstruction once nonconstancy is known.
+ 
+ \begin{thebibliography}{9}
++\raggedright
+ \bibitem{esposito}
+ S. Esposito, \emph{Majorana solution of the Thomas--Fermi equation},
+ American Journal of Physics \textbf{70} (2002), 852--856.
+@@ -255,6 +260,12 @@ H. C. Rosu and S. C. Mancas, \emph{Generalized Thomas--Fermi equations as the
+ Lampariello class of Emden--Fowler equations}, Physica A \textbf{471} (2017),
+ 212--218. \href{https://doi.org/10.1016/j.physa.2016.12.007}{doi:10.1016/j.physa.2016.12.007}.
+ 
++\bibitem{demina}
++M. V. Demina, \emph{Necessary and sufficient conditions for the existence of
++invariant algebraic curves}, Electronic Journal of Qualitative Theory of
++Differential Equations (2021), no.~48, 1--22.
++\href{https://doi.org/10.14232/ejqtde.2021.1.48}{doi:10.14232/ejqtde.2021.1.48}.
++
+ \bibitem{nishioka}
+ K. Nishioka, \emph{A note on the transcendency of Painlev\'{e}'s first
+ transcendent}, Nagoya Mathematical Journal \textbf{109} (1988), 63--67.

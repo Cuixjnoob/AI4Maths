@@ -1,0 +1,391 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\permanent}{per}
+\newcommand{\Lamb}{\Lambda_n^4}
+
+\title{Maximum Permanents of Four-Regular Binary Matrices}
+\author{AI-generated mathematical result by ChatGPT 6.3 Astra}
+\date{13 December 2026}
+\hypersetup{pdftitle={Maximum Permanents of Four-Regular Binary Matrices},
+  pdfauthor={ChatGPT 6.3 Astra (AI-generated mathematical result)}}
+
+\begin{document}
+\maketitle
+\begin{center}
+\small The result and its original derivation were generated solely by ChatGPT 6.3 Astra.
+This edition and the accompanying Lean and verification code are AI-generated.
+\end{center}
+
+\begin{abstract}
+We determine the maximum permanent of an $n\times n$ binary matrix with
+four ones in each row and column, and classify all maximizing matrices up
+to independent row and column permutations. Every nonmaximizer has
+permanent at most $444/451$ times the maximum. We characterize equality in
+this bound. The proof uses Br\'egman's inequality on the part of a connected
+component left after exposing at most nine rows. A finite search bounds
+the contribution of the exposed rows uniformly in the order of the
+component. Six block replacements then give the maximum and the sharp gap.
+\end{abstract}
+
+\section{Result and scope}
+
+Let $\Lamb$ be the set of $n\times n$ matrices with entries in $\{0,1\}$
+and four ones in every row and every column. For $A=(a_{ij})\in\Lamb$, we have
+\[
+ \permanent A=\sum_{\sigma\in S_n}\prod_{i=1}^{n}a_{i,\sigma(i)},
+ \qquad M_n=\max_{A\in\Lamb}\permanent A .
+\]
+This counts the perfect matchings of the bipartite graph with biadjacency
+matrix $A$. Two matrices are equivalent if one can be obtained from the
+other by independently permuting the rows and the columns.
+
+We use $J,D,E,F,G$ for the following blocks. An integer specifies a row
+by its binary digits, with the least significant digit in the first column.
+Here $J$ is the $4\times4$ all-ones matrix and $D$ is equivalent to the
+complement of the identity of order five.
+\[
+\begin{array}{c|r|l|r}
+  \text{Block}&\text{Order}&\text{Row masks}&\text{Permanent}\\ \hline
+  J&4&(15,15,15,15)&24\\
+  D&5&(15,23,27,29,30)&44\\
+  E&6&(15,23,39,57,58,60)&82\\
+  F&7&(15,15,23,105,114,116,120)&148\\
+  G&7&(15,23,39,89,106,116,120)&148
+\end{array}
+\]
+Write $J^{\oplus t}$ for $t$ copies of $J$ in a block diagonal sum,
+with $t=0$ denoting an empty summand.
+
+\begin{theorem}\label{thm:max}
+  Let $n=4q+r\ge4$, where $0\le r<4$. The maximum $M_n$ and all
+  equivalence classes that attain it are as follows.
+  \[
+  \begin{array}{l|r|l}
+    \text{Condition}&M_n&\text{Maximizers up to equivalence}\\ \hline
+    r=0 & 24^q & J^{\oplus q}\\
+    r=1 & 44\cdot 24^{q-1} & J^{\oplus(q-1)}\oplus D\\
+    r=2 & 82\cdot 24^{q-1} & J^{\oplus(q-1)}\oplus E\\
+    n=7 & 148 & F\text{ or }G\\
+    r=3,\ q\ge2 & 3608\cdot 24^{q-2} & J^{\oplus(q-2)}\oplus D\oplus E
+  \end{array}
+  \]
+\end{theorem}
+
+\begin{theorem}\label{thm:gap}
+If $A\in\Lamb$ and $\permanent A<M_n$, then
+\[
+  \permanent A\le\frac{444}{451}M_n.
+\]
+Equality holds exactly when $n=4q+3\ge11$ and $A$ is equivalent to
+$J^{\oplus(q-1)}\oplus F$ or $J^{\oplus(q-1)}\oplus G$.
+In particular, $444/451$ is the smallest uniform constant.
+\end{theorem}
+
+Theorem~\ref{thm:max} treats line sum four in Minc's Problem~4, as
+formulated by Cheon and Wanless \cite[Problem~4]{cheon-wanless}.
+The case $4\mid n$ is classical from Br\'egman's inequality and its
+equality case. Wanless \cite[Sec.~4]{wanless} reports that Bol'shakov
+established the maximum for $n\equiv1\pmod4$. Cheon and Wanless
+\cite[Table~2]{cheon-wanless} give the maxima through order eleven and
+recall the eventual periodicity of the maximizing matrices for fixed
+line sum \cite[Thm.~4.4]{cheon-wanless}. Theorem~\ref{thm:max} makes
+the classification explicit at every order for line sum four.
+
+\section{A bound from exposed rows}\label{sec:prefix}
+
+Each connected component of the bipartite graph has the same number of
+row and column vertices. Indeed, counting edges from either side gives
+four times the number of vertices on that side. A perfect matching is a
+choice of a perfect matching in every component, so permanents multiply
+across the resulting diagonal blocks.
+
+Put $\rho=24^{1/4}$ and $b_s=(s!)^{1/s}$ for $s=1,2,3$. In a component of
+order $m$, expose $d$ rows and all their neighbors. Let $C$ be the set of
+touched columns, let $c=|C|$, and let $f_j$ count the exposed neighbors of
+column $j$. A column is full when $f_j=4$. Let $\mathcal I$ consist of the
+injections from the exposed rows to adjacent columns that cover every
+full column.
+
+\begin{lemma}\label{lem:prefix}
+The permanent of the component satisfies
+\begin{equation}\label{eq:prefix}
+  \permanent A\le \rho^{m-c}U,\qquad
+  U=\sum_{\iota\in\mathcal I}\prod_{j\in C\setminus\operatorname{im}\iota}
+                       b_{4-f_j}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+A perfect matching restricts to an injection in $\mathcal I$, since all
+neighbors of a full column have been exposed. After fixing $\iota$, delete
+the exposed rows and their matched columns. The remaining columns have
+sums four for the $m-c$ untouched columns and $4-f_j$ for the touched
+columns outside $\operatorname{im}\iota$. Br\'egman's inequality bounds the
+number of completions by the product of the corresponding $(s!)^{1/s}$.
+Sum this bound over $\mathcal I$. If every touched column is full, all
+exposed rows and columns lie in an isolated subgraph, and $U$ is the
+permanent of this subgraph.
+\end{proof}
+
+For the bound in Lemma~\ref{lem:prefix}, one may use Radhakrishnan's
+entropy proof \cite{radhakrishnan}. If there is at least one perfect
+matching, sample one uniformly and independently put the columns in
+uniform random order. The logarithm of the permanent is the entropy of
+the matching. The chain rule bounds it by $\sum_j\mathbb E\log N_j$,
+where $N_j$ is the number of free neighbors of column $j$ before revealing
+its match. For a fixed matching and a column of degree $s$, each neighbor
+is matched to a distinct column and one of these columns is $j$.
+The relative rank of $j$ among the $s$ columns is uniform. Thus $N_j$ is
+uniform on $1,\ldots,s$ and $\mathbb E\log N_j=\log(s!)/s$.
+The bound is immediate if there are no perfect matchings.
+
+\section{The connected-component bound}\label{sec:search}
+
+\begin{proposition}\label{prop:large}
+For a connected four-regular bipartite graph with $m$ vertices on each
+side,
+\[
+  \permanent A\le360\quad(m=8),\qquad
+  \permanent A<148\rho^{m-7}\quad(m\ge9).
+\]
+\end{proposition}
+
+By \eqref{eq:prefix}, a prefix with $c\ge8$ can be pruned whenever
+\begin{equation}\label{eq:prune}
+  U<148\rho^{c-7}.
+\end{equation}
+The factor for untouched columns cancels, so this test applies to every
+completion of the prefix.
+
+\subsection{Coverage of the search}
+
+For a given connected component, take the maximum $p$ of the number of
+common neighbors of any two distinct vertices on the same side, over
+both sides. We have $1\le p\le4$. The permanent is invariant under
+transposition, so we can take the first two rows to attain $p$. Their
+supports can be labeled $\{1,2,3,4\}$ and
+$\{1,\ldots,p\}\cup\{5,\ldots,8-p\}$. The second interval is empty for
+$p=4$. A prefix in which two rows or two columns already share more than
+$p$ neighbors cannot occur in this component.
+
+Once the first two rows have been exposed, choose a touched nonfull
+column of largest $f_j$, breaking ties by smallest label. Its unused
+neighbors include an unexposed row. Put one such row next. Its other
+three neighbors can be chosen from the nonfull touched columns and
+fresh columns. Give fresh columns consecutive labels. Columns with
+identical incidence in the exposed rows can be permuted while keeping
+the exposed rows fixed. Within each such class, keeping the chosen
+column fixed, take the smallest labels for each possible count of
+additional neighbors. These permutations may be extended to the
+unexposed part of the component. Thus, at every step, the given
+component has a relabeled prefix in at least one branch.
+
+If all touched columns are full, the prefix is the entire component by
+connectedness. In this case $c=d$ and the program records $U$ exactly.
+Every other prefix is extended unless it passes \eqref{eq:prune}.
+
+\subsection{Integer arithmetic and termination}
+
+For each set of used columns $T$, keep the number $w(T)$ of injections
+of the exposed rows with image $T$ that cover the current full columns.
+Begin with $w(\varnothing)=1$. When a row with support $R$ is added,
+for each $j\in R\setminus T$ add $w(T)$ to the entry for $T\cup\{j\}$,
+retaining only entries that cover the new full columns. A discarded
+entry cannot be the restriction of a covering injection at a later
+stage, since unexposed rows have no neighbors in the omitted full
+columns.
+
+Suppose that among the unused touched columns there are $a$ with
+$f_j=1$ and $b$ with $f_j=2$. The weight of their injection is
+$6^{a/3}2^{b/2}$. With $S=10^5$, the test uses the rational bounds
+\[
+ \frac{181713}{S}>6^{1/3},\qquad
+ \frac{141422}{S}>2^{1/2},\qquad
+ \frac{221336}{S}<\rho ,
+\]
+checked by cubing, squaring and taking a fourth power, respectively.
+Start a weight at $S$, use the first multiplier $a$ times and the
+second $b$ times, and round up at each step. For the threshold start at
+$148S$, use the third multiplier $c-7$ times and round down at each step.
+If the weighted injection count is strictly less than this threshold,
+\eqref{eq:prune} holds. For a closed prefix all retained weights are $S$.
+
+The following counts include prefixes that pass the common-neighbor
+filter. They may include isomorphic prefixes.
+\[
+\begin{array}{r|r|r|r|r|r}
+ d&\text{Visited}&\text{Pruned}&\text{Closed}&\text{Continued}
+    &\text{Largest closed permanent}\\ \hline
+ 1&1&0&0&1&-\\
+ 2&4&0&0&4&-\\
+ 3&18&0&0&18&-\\
+ 4&214&0&1&213&24\\
+ 5&5467&336&1&5130&44\\
+ 6&172171&73648&10&98513&82\\
+ 7&5938072&5846270&154&91648&148\\
+ 8&10026961&10026946&4&11&360\\
+ 9&758&758&0&0&-
+\end{array}
+\]
+Every component of order at least nine therefore reaches a pruned prefix.
+For order eight, a closed prefix has permanent at most $360$ and a
+pruned one gives $\permanent A<148\rho<360$. This proves
+Proposition~\ref{prop:large}. For checking integer ranges, the search has
+$d\le9$ and $c\le 3d+1$, since the first row introduces four columns
+and each later row introduces at most three. Thus $a+b\le19$,
+each integer weight is at most $2^{19}S$, and there are at most $4^9$
+injections. The weighted sums are below $1.4\cdot10^{16}$. The threshold
+update can be computed by dividing the previous threshold by $S$ before
+forming the quotient and remainder contributions.
+
+\section{Optimal blocks and the sharp gap}\label{sec:blocks}
+
+For $4\le m\le7$, a four-regular graph must be connected, since each
+component has order at least four. We enumerate the small matrices by
+fixing the first row mask to $15$ and sorting the remaining row masks
+in nondecreasing order. Column permutations send any chosen row to
+$15$, and $15$ is the smallest mask with four set bits. The enumeration
+chooses successive masks with four set bits and discards a prefix
+if a column still needs a negative number of ones or more ones than
+there are rows left. At each leaf the permanent is computed by the
+inclusion--exclusion formula
+\begin{equation}\label{eq:ryser}
+ \permanent A=\sum_{T\subseteq[m]}(-1)^{m-|T|}
+             \prod_{i=1}^m\sum_{j\in T}a_{ij}.
+\end{equation}
+Indeed, expanding the product counts all functions from rows into $T$,
+and the alternating sum retains exactly the functions using all columns.
+The table gives the permanent and, in parentheses, its multiplicity
+among the normalized matrices.
+\[
+\begin{array}{c|l|l}
+ m&\text{Permanent (multiplicity)}&\text{Representatives at the maximum}\\ \hline
+ 4&24\ (1)&J\\
+ 5&44\ (1)&D\\
+ 6&80\ (42),\quad 82\ (4)&E\\
+ 7&144\ (2768),\quad 148\ (384)&F,\ G
+\end{array}
+\]
+For each representative, permute the columns and sort the rows. The
+union of the normalized orbits is exactly the set of maximizing
+leaves at that order. The two order-seven representatives are inequivalent
+because $F$ has a repeated row and $G$ has distinct rows.
+
+Let $B_m$ denote the proposed maximum in Theorem~\ref{thm:max} and put
+$\gamma=444/451$. The stated blocks realize each $B_m$.
+A nonmaximizing small block has ratio to $B_m$ at most
+$\max(80/82,144/148)<\gamma$. An order-eight connected block has ratio
+at most $360/576<\gamma$. For $m\ge9$, dividing $B_m$ by $\rho^{m-7}$
+gives $\rho^7$, $44\rho^2$, $82\rho$, or $3608/24$ as $m$ ranges
+over the residues $0,1,2,3$ modulo four. The smallest is $3608/24$,
+since $\rho>2$ and $\rho^4=24$. Proposition~\ref{prop:large} therefore
+gives
+\[
+ \frac{\permanent A}{B_m}<\frac{148\cdot24}{3608}=\gamma
+ \quad\text{for each connected block of order }m\ge9.
+\]
+Any connected block outside the five maximizing small types can be
+replaced by a direct sum achieving $B_m$ at its own order.
+
+The remaining replacements involve only the five small block types.
+Let $H,H'$ each stand for $F$ or $G$ and suppress the direct-sum symbol.
+For each replacement the table gives the ratio of the old permanent to the
+new one.
+\[
+\begin{array}{l|r@{\qquad}l|r}
+  DD\to JE&1936/1968& HJ\to DE&3552/3608=\gamma\\
+  EE\to JJJ&6724/13824& HD\to JJJ&6512/13824\\
+  HH'\to JJE&21904/47232& HE\to JJD&12136/25344
+\end{array}
+\]
+All replacements preserve the order and strictly increase the permanent
+of the replaced summands. The six ratios are at most $\gamma$, with
+strict inequality except for $HJ\to DE$. After the connected-block
+replacements, all block permanents are positive. The six replacements
+then strictly increase their product at each step and must terminate,
+since there are finitely many block multisets of a given order. An
+unreplaceable multiset consists of one $H$, or copies of $J$ with at most
+one each of $D$ and $E$. The total order determines the type in
+Theorem~\ref{thm:max}. Consequently every other multiset has a smaller
+permanent.
+
+If the starting permanent is zero it is strictly below $\gamma B_n$.
+Otherwise the ratio to the maximizing product is the product of all
+replacement ratios. It equals $\gamma$ only if the process makes just
+one replacement, of $HJ$ by $DE$. For the output to be unreplaceable,
+all other blocks must be $J$. Conversely, applying this replacement to
+$J^{\oplus(q-1)}\oplus H$ for $q\ge2$ gives the indicated maximizing
+matrix. This proves Theorems~\ref{thm:max} and~\ref{thm:gap}.
+
+\section{Circulants}
+
+For $S\subset\mathbb Z/n\mathbb Z$ of size four, let $C_n(S)$ be the
+circulant with entry $1$ in position $(i,j)$ if $j-i\in S$.
+
+\begin{corollary}\label{cor:circulant}
+A circulant in $\Lamb$ attains $M_n$ if and only if $4\mid n$ or
+$n\in\{5,6\}$.
+\end{corollary}
+
+\begin{proof}
+Simultaneous cyclic shift of the rows and columns is an automorphism
+that is transitive on row vertices. All connected components therefore
+have the same order. This excludes every multi-type maximizing form in
+Theorem~\ref{thm:max}. At $n=7$, evaluating \eqref{eq:ryser} for the
+$\binom{7}{4}=35$ possible supports gives permanent $144$ in all cases.
+When $4\mid n$, take $S$ to be the subgroup of order four. Its cosets
+give the $J$ blocks. At $n=5$ use the complement of $\{0\}$ and at $n=6$
+use the complement of $\{0,2\}$ as $S$. Formula~\eqref{eq:ryser} gives
+$44$ and $82$, respectively.
+\end{proof}
+
+This gives the degree-four instance of the comparison with the largest
+circulant permanent in Cheon and Wanless \cite[Problem~12]{cheon-wanless}.
+
+\section{Reproduction and Lean verification}\label{sec:reproduce}
+
+The C++ program \texttt{verify\_prefix.cpp} checks the depth-nine search.
+The Python program \texttt{verify\_blocks.py} computes the small-block
+spectra, permutation orbits and circulant permanents. The arithmetic
+used for pruning is one-sided, so the strict comparisons do not depend
+on floating-point evaluations of $\rho$.
+
+The Lean companion checks that every accepted integer pruning
+comparison implies \eqref{eq:prune} for the supplied counts of
+local matchings. It verifies the five representative matrices and
+permanents, the factorization over square blocks, and attainment
+of the stated values by degree-four matrices. Given a matrix
+decomposition with the classified small blocks and the strict local
+bounds on all other blocks, Lean derives the maximum and gap with
+their equality cases. The manuscript supplies the graph decomposition,
+the Br\'egman bound on completions, and the coverage of the finite
+search whose outcomes are checked by the programs.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{wanless}
+I. M. Wanless, \emph{A lower bound on the maximum permanent in
+$\Lambda_n^k$}, Linear Algebra Appl. \textbf{373} (2003), 153--167.
+\href{https://doi.org/10.1016/S0024-3795(02)00715-2}{doi:10.1016/S0024-3795(02)00715-2}.
+
+\bibitem{cheon-wanless}
+G.-S. Cheon and I. M. Wanless, \emph{An update on Minc's survey of open
+problems involving permanents}, Linear Algebra Appl. \textbf{403}
+(2005), 314--342.
+\href{https://doi.org/10.1016/j.laa.2005.02.030}{doi:10.1016/j.laa.2005.02.030}.
+
+\bibitem{radhakrishnan}
+J. Radhakrishnan, \emph{An entropy proof of Bregman's theorem},
+J. Combin. Theory Ser. A \textbf{77} (1997), 161--164.
+\href{https://doi.org/10.1006/jcta.1996.2727}{doi:10.1006/jcta.1996.2727}.
+\end{thebibliography}
+\end{document}
