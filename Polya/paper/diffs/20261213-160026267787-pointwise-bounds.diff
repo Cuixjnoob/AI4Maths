@@ -1,0 +1,1062 @@
+diff --git old/EVIDENCE.md new/EVIDENCE.md
+index c5d7c60472643be5df457876f50e8f9880dc98ef..55c4d5ef034844558ed50ee52e45229f96d06985 100644
+--- old/EVIDENCE.md
++++ new/EVIDENCE.md
+@@ -2,14 +2,19 @@
+ 
+ | Statement | Evidence and scope |
+ |---|---|
+-| Lemma 4 | For compactly supported Hermitian potentials, the Wronskian gives the real-axis inequality for the inverse transmission determinant. A Gram matrix identifies the precise order of each zero. The expansion at imaginary infinity gives the first trace bound of Laptev and Weidl. Truncation with uniform control of the negative index covers an integrable first moment. |
+-| Lemma 5 | Extend the channels by free half-lines at their common endpoint. The opposite determinant bound follows from monotone energy and Hadamard's inequality. Here the lower bound on the order of a zero suffices. The Poisson integral retains the real-axis loss. |
+-| Proposition 6 and Theorem 1 | Restriction of box waves gives the Neumann comparison on arbitrary sections. For Dirichlet data, extension by zero, the positive part of the transverse multiplier and upper rounding of lengths give Lemma 5. Phase averaging gives the constant and strictness. Convex Dirichlet data also use Theorem 7. |
+-| Theorems 2 and 3 | Left and right sums convert the integrated index to an interval or angular count. In logarithmic radius the weight is \(e^{2s}\). The Dirichlet endpoint follows by taking the upper energy limit at a fixed phase. |
+-| Theorem 7 | Section 5.1 gives the angular multiplicities, including the doubled odd degrees when opposite rays are disjoint. Section 5.2 estimates the loss by a Fourier representation and a column energy inequality. Section 5.3 proves the large-radius comparison, using the shifted sphere estimate of Buoso et al. for \(m\ge3\). |
+-| Finite part of Theorem 7 | [verify_radial.py](../../code/verify_radial.py) checks the remaining 3,072 whole height intervals in Section 5.4. See the [run description and output](../../code/README.md). No PDE eigenvalues are estimated numerically. |
+-| Theorem 8 and Lemmas 9–10 | A controlled width gives a strict gain after partial phase averaging. For large diameter the Dirichlet estimate uses slabs with free ends. The uniform high-energy estimate of Frank and Larson, Theorem 3.3, and interpolation give critical exponents below \(1/2\). Their Theorem 4.4 gives the signed boundary terms. |
+-| Corollary 11 | The half-order hypotheses are verified in dimension \(d-1\). Frank and Larson, Proposition 3.1 and Theorems 1.1 and 1.3, then yield the extremal coefficient and the shape conclusion. The error assumed for near optimizers is smaller than the second term. |
+-| Theorem 12 | The half-order remainders pay for the lateral surface. In short cylinders Plancherel and localization in an inball give a lower bound on the number of modes away from rounding thresholds. The Dirichlet correction is truncated at zero. |
++| Lemma 5 | For compactly supported Hermitian potentials, the Wronskian gives the real-axis inequality for the inverse transmission determinant. A Gram matrix identifies the precise order of each zero. The expansion at imaginary infinity gives the first trace bound of Laptev and Weidl. Truncation with uniform control of the negative index covers an integrable first moment. |
++| Lemma 6 | Extend the channels by free half-lines at their common endpoint. The opposite determinant bound follows from monotone energy and Hadamard's inequality. Here the lower bound on the order of a zero suffices. The Poisson integral retains the real-axis loss. |
++| Proposition 7 and Theorem 2 | Restriction of box waves gives the Neumann comparison on arbitrary sections. For Dirichlet data, extension by zero, the positive part of the transverse multiplier and upper rounding of lengths give Lemma 6. Phase averaging gives the constant and strictness. Convex Dirichlet data also use Theorem 14. |
++| Theorem 1 and Lemma 8 | The exact Dirichlet phase change follows by taking the two Schur complements in (19). Compression to each interface decreases the sum of positive angles. Section 4.2 proves the passage from finite cells to arbitrary open sets. The affine positive-part multiplier in Section 4.3 gives the all-dimensional coefficient. |
++| Proposition 9 | The rotation of the vector of a function and its derivative permits a second use of Lemma 11. After Young's inequality the required sign reduces to a concave polynomial on a bounded interval and an increasing cubic on the remaining half-line. This gives the planar eigenvalue factor \(40/43\). |
++| Lemmas 10–11 and Theorem 12 | The signs of the matrix phase crossings count multiplicities with the strict Neumann cutoff. The clipped gradient estimate and the regularization of the restricted mass matrix yield (24). A fourth-degree geometric sum gives the planar counting factor \(9/10\). |
++| Theorem 13 | The averaged trace of the squared transverse potential is controlled by an integral over the intersection of two unit balls. In Section 5.3 the translation inequality for an indicator function gives an additional constraint. Comparison with the Gaussian radial tail gives the uniform factor \(3/5\). [verify_constants.py](../../code/verify_constants.py) checks the twenty displayed Bernstein coefficients and the planar constants. |
++| Theorems 3 and 4 | Left and right sums convert the integrated index to an interval or angular count. In logarithmic radius the weight is \(e^{2s}\). The Dirichlet endpoint follows by taking the upper energy limit at a fixed phase. |
++| Theorem 14 | Section 7.1 gives the angular multiplicities, including the doubled odd degrees when opposite rays are disjoint. Section 7.2 estimates the loss by a Fourier representation and a column energy inequality. Section 7.3 proves the large-radius comparison, using the shifted sphere estimate of Buoso et al. for \(m\ge3\). |
++| Finite part of Theorem 14 | [verify_radial.py](../../code/verify_radial.py) checks the remaining 3,072 whole height intervals in Section 7.4. See the [run description and output](../../code/README.md). No PDE eigenvalues are estimated numerically. |
++| Theorem 15 and Lemmas 16–17 | A controlled width gives a strict gain after partial phase averaging. For large diameter the Dirichlet estimate uses slabs with free ends. The uniform high-energy estimate of Frank and Larson, Theorem 3.3, and interpolation give critical exponents below \(1/2\). Their Theorem 4.4 gives the signed boundary terms. |
++| Corollary 18 | The half-order hypotheses are verified in dimension \(d-1\). Frank and Larson, Proposition 3.1 and Theorems 1.1 and 1.3, then yield the extremal coefficient and the shape conclusion. The error assumed for near optimizers is smaller than the second term. |
++| Theorem 19 | The half-order remainders pay for the lateral surface. In short cylinders Plancherel and localization in an inball give a lower bound on the number of modes away from rounding thresholds. The Dirichlet correction is truncated at zero. |
++| Proposition 20 | For Dirichlet sections a band-limited function with a double zero rules out the limiting multiplier. For Neumann sections two waves on a box with a short gap exclude the equality weight. These tests rule out sharpness for the two stated comparisons. |
+ 
+ The [source notes](../notes/2026-12-13-literature.md) distinguish earlier results from the deductions here. The analytic argument has not been checked by a proof assistant.
+diff --git old/main.tex new/main.tex
+index f461af2a10c553accddcb17f2ad75e539bb6a47c..4b80c61a7ad89bfad8a245ecb5e3194220107aff 100644
+--- old/main.tex
++++ new/main.tex
+@@ -22,11 +22,11 @@
+ \DeclareMathOperator{\supp}{supp}
+ \DeclareMathOperator{\ran}{ran}
+ 
+-\title{Half-Order Riesz Means and P\'olya's Inequalities\\
+-for Cylinders and Sectors of Revolution}
++\title{Matrix Phase Bounds for P\'olya's Conjecture\\
++and Sharp Half-Order Riesz Means}
+ \author{ChatGPT 6.3 Astra}
+ \date{13 December 2026}
+-\hypersetup{pdftitle={Half-Order Riesz Means and Pólya's Inequalities for Cylinders and Sectors of Revolution},
++\hypersetup{pdftitle={Matrix Phase Bounds for Pólya's Conjecture and Sharp Half-Order Riesz Means},
+ pdfauthor={ChatGPT 6.3 Astra}}
+ 
+ \begin{document}
+@@ -37,20 +37,24 @@ are AI-generated. Section~\ref{sec:certificate} uses a finite rational check.
+ \end{center}
+ 
+ \begin{abstract}
+-We prove the sharp semiclassical bounds for Riesz means of order
+-$1/2$ on bounded convex sets, for both Dirichlet and Neumann
+-conditions. The Neumann lower bound holds on every bounded open
+-set. Consequently the strict P\'olya inequalities hold on cylinders
+-of any length over convex bases, with a signed remainder proportional
+-to the entire surface area. The Neumann inequality holds over
+-arbitrary bases. We also give estimates for sectors of revolution.
+-The proof uses one-dimensional matrix Schr\"odinger operators.
+-For Dirichlet data a common endpoint of radial sections gives a
+-contractive determinant. Its loss on the real axis controls the
+-angular remainder in low dimensions, with a finite rational check.
+-For convex sets both critical Riesz exponents are strictly below
+-$1/2$. This verifies the half-order hypotheses in the shape
+-optimization theorem of Frank and Larson.
++We give pointwise bounds for the Dirichlet and Neumann Laplacians on
++arbitrary bounded open sets. In the plane, with eigenvalues numbered
++from one and zero respectively, we obtain
++$|\Omega|\lambda_k>(40/43)\,4\pi k$ and
++$|\Omega|\mu_k<(10/9)\,4\pi k$ for $k\ge1$ when the spectra are discrete.
++The Dirichlet counting factor tends to $\sqrt{2e/\pi}$
++as the dimension grows, and the Neumann counting factor exceeds $3/5$.
++The proof tracks matrix phases on successive sections.
++
++For Riesz means of order $1/2$ we obtain the sharp semiclassical
++constant on every bounded open set for Neumann data and on convex
++sets for Dirichlet data. This proves the strict P\'olya inequalities
++on cylinders of any length over the respective bases. For convex
++cylinders the remainder controls the entire surface area uniformly.
++We also treat sectors of revolution and show that both convex
++critical Riesz exponents are strictly below $1/2$. The radial
++Dirichlet argument uses a finite rational verification in the first four
++angular dimensions. The general pointwise bounds are analytic.
+ \end{abstract}
+ 
+ \section{Results and scope}
+@@ -74,6 +78,84 @@ P\'olya's inequalities ask whether
+ With discrete spectra these conventions place the first Dirichlet
+ eigenvalue at index one and the first Neumann eigenvalue at index zero.
+ 
++\subsection{Pointwise estimates on arbitrary sets}
++
++\begin{theorem}\label{th:general}
++Let $d\ge2$, $E>0$ and $W=L_{0,d}|U|E^{d/2}$.
++For every nonempty bounded open $U\subset\R^d$,
++\begin{equation}\label{eq:universal}
++ N_\D(U,E)< C_d W,\qquad N_\N(U,E)> b_d W,
++\end{equation}
++where
++\[
++ C_d=\sqrt{\frac d\pi}\,
++    \frac{\Gamma(1+d/2)}{\Gamma((d+3)/2)}
++    \left(1+\frac1d\right)^{(d+1)/2},\qquad
++ b_2=\frac9{10},\qquad b_d=\frac35\quad(d\ge3).
++\]
++Here $C_2=2\sqrt3/\pi$ and $C_d\to\sqrt{2e/\pi}$.
++In the plane Proposition~\ref{prop:planarphase} reduces $C_2$ to $43/40$.
++The dimension-dependent Neumann bounds in
++Section~\ref{sec:prufer} give additional choices of $b_d$.
++\end{theorem}
++
++For discrete spectra put $W_k=(k/(L_{0,d}|U|))^{2/d}$.
++Thus $\lambda_k^\D>C_d^{-2/d}W_k$ and
++$\lambda_k^\N<b_d^{-2/d}W_k$ for every $k\ge1$.
++Indeed the Dirichlet count at $\lambda_k^\D$ is at least $k$,
++and the strict Neumann count at a positive $\lambda_k^\N$ is at
++most $k$. A zero Neumann eigenvalue satisfies its bound directly.
++In particular, in dimension two
++\[
++ \lambda_k^\D>\frac{40}{43}W_k,\qquad
++ \lambda_k^\N<\frac{10}{9}W_k .
++\]
++Both constants would be one in the sharp conjecture.
++
++In high dimension the relative errors in the individual bounds are
++$O(d^{-1})$ uniformly in the index and the domain. More precisely,
++for all $d\ge2$,
++\begin{equation*}
++ \frac{\lambda_k^\D}{W_k}>
++ \exp\!\left(-\frac{\log(2e/\pi)}{d}\right),\qquad
++ \frac{\lambda_k^\N}{W_k}<
++ \exp\!\left(\frac{2\log(5/3)}{d}\right).
++\end{equation*}
++Indeed $C_d^2<2e/\pi$ by the gamma ratio estimate at the end of
++Section~\ref{sec:prufer}, with $n=d+2$, since
++\[
++ C_d^2\le\frac2\pi\,\frac{d+1}{d+3/2}\left(1+\frac1d\right)^d.
++\]
++
++For general planar Dirichlet eigenvalues, Speciel
++\cite[Theorem 1 and (3)]{Sp} obtained the factor $2/3$.
++Wang and Xie \cite[Section 4, Table 1]{WX} report a numerical
++trial value of $0.681188$ for their variational bound. Uyar
++\cite[Table 1]{Uy} gives $0.72532285$ using additional moment
++constraints. The coefficient $40/43$ above is approximately $0.9302$.
++For the Neumann problem Kr\"oger's
++individual bound \cite[Corollary 2]{Kr} corresponds to the counting
++factor $2/(d+2)$ on piecewise smooth bounded domains.
++Theorem~\ref{th:general} improves this factor for every $d\ge2$.
++No earlier numerical bound enters the proof.
++
++A reader interested only in the general pointwise bounds may use
++the negative-index notation in Section~\ref{sec:one}, the box waves
++and restriction argument in Section~\ref{sec:slicing}, and then
++proceed to Sections~\ref{sec:dirphase} and~\ref{sec:prufer}.
++The Dirichlet argument in Section~\ref{sec:dirphase} uses a single
++positive transverse operator. When the allowed transverse space
++changes, restricting the interface data can only decrease the sum
++of the boundary phases. Between interfaces the phase gain is an
++exact trace. For Neumann data we restrict box waves to the domain
++and estimate the growth of a matrix phase from below. A second
++moment of the transverse potential keeps the lower bound positive
++uniformly in dimension. Section~\ref{sec:limits} shows why simply
++optimizing the transverse comparisons does not yield the two sharp
++constants, even in the plane.
++
++\subsection{Sharp estimates for averages and product domains}
++
+ \begin{theorem}\label{th:half}
+ For every nonempty bounded open $U\subset\R^d$ and $E>0$,
+ \begin{equation}\label{eq:halfN}
+@@ -110,16 +192,6 @@ product estimates of \cite[Theorem 2.3]{JL} and
+ \cite[Theorems 3.2 and 3.5]{GMWZ} assume the corresponding pointwise
+ inequality on the base. Our proof uses the half-order estimates
+ there and gives a constant uniform over the convex class.
+-In eigenvalue notation the strict counting bounds on a domain $Y$
+-of dimension $n$, when the spectra are discrete, read
+-\[
+- \lambda_k^\D(Y)>
+- \left(\frac{k}{L_{0,n}|Y|}\right)^{2/n}>
+- \lambda_k^\N(Y),\qquad k\ge1.
+-\]
+-Indeed at a positive eigenvalue the inclusive Dirichlet count is at
+-least its index and the strict Neumann count is at most its index.
+-Zero Neumann eigenvalues with positive index satisfy the bound directly.
+ 
+ For a bounded nonempty open set $B\subset (0,\infty)\times\R^m$ and
+ $0<\alpha\le 2\pi$, define
+@@ -508,7 +580,722 @@ endpoints, a coordinate might have to be removed while its position
+ is nonzero. The cross terms in $\langle C Y_j,Y_j\rangle$ then
+ prevent the same energy comparison.
+ 
+-\section{From the estimates to eigenvalue counts}\label{sec:application}
++\section{A Dirichlet count from transverse compressions}\label{sec:dirphase}
++
++We next bound the unsmoothed Dirichlet count without imposing a common
++endpoint on the longitudinal fibers. The estimate uses the square of a
++compressed operator. The order of these operations matters.
++
++We prove the Dirichlet part of Theorem~\ref{th:general}. When
++almost all nonempty sections in one fixed direction in the plane
++are intervals, the same method gives the sharp constant.
++
++\subsection{Phase propagation on a finite partition}
++
++Let $0=s_0<\dots<s_J=L$ and let $K_j$ be subspaces of a fixed
++finite-dimensional Hilbert space $\mathcal H$. Write $P_j$ for the
++orthogonal projections onto $K_j$. Given a positive definite matrix
++$T$ on $\mathcal H$, put $B_j=P_jT|_{K_j}$. Consider
++\[
++ q[u]=\sum_{j=1}^J\int_{s_{j-1}}^{s_j}
++       \bigl(\|u'\|^2-\|B_j u\|^2\bigr)\,ds
++\]
++on $u\in H^1_0((0,L);\mathcal H)$ taking values in $K_j$ on each
++open segment. The value at a junction belongs to both neighboring
++subspaces.
++
++\begin{lemma}\label{lem:dirphase}
++The largest dimension of a subspace on which $q$ is nonpositive
++is at most
++\[
++ \frac1\pi\sum_{j=1}^J(s_j-s_{j-1})\tr B_j .
++\]
++\end{lemma}
++
++\begin{proof}
++Subdivide the segments so that every resulting length $\ell$
++satisfies $2\ell\|T\|<\pi$. We may first assume that the form on
++each prefix of the partition with zero values at both ends has
++trivial kernel. Indeed replace $T$ by $\rho T$, $1<\rho<2$.
++Exceptional values of $\rho^2$ are generalized eigenvalues for the
++Dirichlet kinetic form against the weighted squared norm
++$\sum_j\int\|B_j u\|^2$. They form a discrete set for each nontrivial
++prefix, by compactness on the finite interval. Every nonpositive
++subspace for $T$ is strictly negative for $\rho T$. It therefore
++suffices to bound the negative index in the nonsingular case and
++let $\rho$ decrease to one.
++
++At the end of a prefix, relax its right endpoint and prescribe
++its value $v$ in the last space. There is a unique stationary
++extension of $v$ because the homogeneous endpoint problem is
++invertible. Decomposition into this extension and a function with
++zero endpoint is orthogonal for the form. Thus the past contributes
++its Dirichlet negative index $n$ and the boundary form
++$\langle v,Mv\rangle$ of a Hermitian matrix $M$. In a space with
++compressed matrix $B$, keep track of
++\[
++ \pi n+\Phi(B^{-1/2}M B^{-1/2}),\qquad
++ \Phi(D)=\sum_j\operatorname{arccot}\lambda_j(D),
++\]
++where $\operatorname{arccot}$ has values in $(0,\pi)$ and an empty
++sum is zero. At a junction restrict the boundary value to the
++intersection $I$ of the old and new spaces. The normalized boundary
++matrix on $I$ is unitarily equivalent to the compression of the
++previous normalized matrix to $B^{1/2}I$. In fact the normalizing
++quadratic form on $I$ is $\langle v,Tv\rangle$ on either side.
++By eigenvalue interlacing and positivity of the decreasing function
++$\operatorname{arccot}$, this restriction cannot increase the phase.
++The index $n$ of the zero-endpoint problem is unchanged.
++
++Consider the next segment of length $\ell$ and write $B$ for its
++compressed matrix. In units $x=B^{1/2}u(0)$, $y=B^{1/2}u(\ell)$,
++the left value lies in $V=B^{1/2}I$. Denote the normalized left
++boundary form on $V$ by $D$, and the inclusion of $V$ by $J_0$.
++On the first segment use $V=\{0\}$. The stationary action of this
++segment with the past boundary form added is the block matrix
++\[
++ \begin{pmatrix}
++  H & -J_0^* S\\
++  -S J_0 & C
++ \end{pmatrix},
++ \qquad
++ C=\cot(\ell B),\quad S=\csc(\ell B),\quad H=D+J_0^* C J_0 .
++\]
++This follows by solving $u''+B^2u=0$ in an eigenbasis of $B$.
++The zero-endpoint part on the segment is positive by
++$\ell\|B\|<\pi$. With $y=0$ we therefore add $\ind H$ to the
++index, and $H$ is invertible by the prefix hypothesis. With $y$
++free, the new normalized right boundary matrix is
++$M_1=C-SJ_0 H^{-1}J_0^* S$.
++
++We claim the exact phase identity
++\begin{equation}\label{eq:phasejump}
++ \pi\ind H+\Phi(M_1)=\ell\,\tr B+\Phi(D).
++\end{equation}
++Add $i\varepsilon$ and $i$ times the respective identities to the
++two diagonal blocks, where $\varepsilon>0$. For a matrix with
++positive imaginary part take the argument of its determinant
++to be the sum of its eigenvalue arguments in $(0,\pi)$, with
++multiplicities. This continuous choice is additive under Schur
++elimination. Indeed each Schur complement still has positive
++imaginary part, as is seen by testing the full matrix on the
++corresponding graph. Multiply both off-diagonal blocks by a
++parameter increasing from zero to one. The determinant identity
++gives additivity modulo $2\pi$ throughout, and exact additivity
++at zero fixes the branch.
++
++Eliminating $C+i$ first leaves $D+i(1+\varepsilon)$ since
++$S(C+i)^{-1}S=C-i$. The argument of $\det(C+i)$ is $\ell\,\tr B$.
++Eliminating $H+i\varepsilon$ first and letting $\varepsilon\downarrow0$
++gives the left side of \eqref{eq:phasejump}. This proves the identity.
++Hence the tracked quantity increases by exactly $\ell\,\tr B$ on
++each segment and can only decrease at the junctions. Dropping
++the final nonnegative phase proves the lemma.
++\end{proof}
++
++\subsection{A transverse multiplier criterion}
++
++Put $m=d-1$, use coordinates $(s,x)\in\R\times\R^m$, and let
++$U_s=\{x:(s,x)\in U\}$. Let $T$ be a Fourier multiplier in $x$
++with bounded nonnegative integrable symbol $t(\xi)$, positive on
++some open set. We use the unitary Fourier transform with kernel
++$(2\pi)^{-m/2}e^{-ix\cdot\xi}$.
++Suppose for almost every $s$ and all nonzero $v\in H^1(\R^m)$
++obtained by zero extension from $H^1_0(U_s)$ we have
++\begin{equation}\label{eq:multcrit}
++ E\|v\|^2-\|\nabla v\|^2<\|\mathbf1_{U_s}Tv\|^2 .
++\end{equation}
++Then
++\begin{equation}\label{eq:multresult}
++ N_\D(U,E)<\frac{|U|}{\pi(2\pi)^m}\int_{\R^m}t(\xi)\,d\xi .
++\end{equation}
++
++To prove this, take the finite-dimensional spectral subspace with
++Dirichlet eigenvalues at most $E$, extending by zero. Almost all
++its sections lie in $H^1_0(U_s)$, by smooth compactly supported
++approximation and Fubini, taking a subsequence on a finite basis.
++By \eqref{eq:multcrit} the form
++\[
++ \int_\R \left(\|\partial_s u\|^2
++       -\|\mathbf1_{U_s}Tu\|^2\right)ds
++\]
++is strictly negative there. By finite dimensionality one may replace
++$T$ by $\eta T$ for some $0<\eta<1$ and then replace the subspace
++by a smooth compactly supported approximation of the same dimension,
++preserving strict negativity.
++
++Enclose $U$ in a box and subdivide it dyadically, retaining only
++the closed product cells contained in $U$. For each longitudinal
++segment take $K_j$ spanned by the normalized indicators of its
++retained transverse cells. Compress $\eta T$ first to the space of
++all transverse cell constants and then to $K_j$. The first
++compression is positive definite because a nonzero function of
++bounded support cannot have Fourier transform vanishing on an
++open set. Project the test functions in the transverse variables
++onto all cell constants. For fine enough subdivisions the result
++takes values in the required $K_j$ since the original supports
++are compactly contained in $U$. The projection is independent of
++$s$ and commutes with $\partial_s$. The projections converge
++strongly to the identity on the transverse box, and the indicators
++of the retained regions converge almost everywhere to $\mathbf1_U$.
++Consequently the finite forms converge on the test space, preserving
++its dimension and negativity eventually.
++
++Each normalized cell indicator for a cell $Q$ contributes at most
++$\eta|Q|(2\pi)^{-m}\int t$ to the compressed trace by the pointwise
++bound on its Fourier transform. Applying Lemma~\ref{lem:dirphase}
++and summing the cell volumes proves \eqref{eq:multresult}, with
++the factor $\eta<1$ to spare.
++
++\subsection{Choice of the transverse symbol}
++
++\begin{proof}[Proof of the first estimate in \eqref{eq:universal}]
++For $a>0$ take $t(\xi)=(E+a^2-|\xi|^2)_+/(2a)$.
++For a nonzero section as in \eqref{eq:multcrit},
++\[
++ E\|v\|^2-\|\nabla v\|^2
++ <2a\langle v,Tv\rangle-a^2\|v\|^2
++ \le\|\mathbf1_{U_s}Tv\|^2 .
++\]
++The first inequality is strict because the Fourier transform
++cannot vanish on the whole exterior of a ball. The second follows
++by completing the square on $U_s$. In \eqref{eq:multresult}
++this gives
++\[
++ N_\D(U,E)<
++ \frac{|U|}{2\pi a}L_{1,m}(E+a^2)^{1+m/2}.
++\]
++The minimum occurs at $a^2=E/d$. The gamma function formula for
++$L_{\gamma,d}$ yields the first bound in \eqref{eq:universal}, and Stirling's formula
++gives the stated limit.
++
++For interval sections in the plane take $t(\xi)=(E-\xi^2)_+^{1/2}$
++and let $D$ be the multiplier with symbol
++$\operatorname{sgn}(\xi)(\xi^2-E)_+^{1/2}$.
++For $v$ supported in an interval $I$,
++\[
++ Tv=iDv\ \text{ to the right of }I,\qquad
++ Tv=-iDv\ \text{ to the left of }I .
++\]
++Indeed the branches of $\sqrt{E-\zeta^2}$ positive at zero, taken
++in the upper and lower half-planes, have real-axis boundary values
++equal to the symbols of $T-iD$ and $T+iD$, respectively. For
++$v\in C_c^\infty(I)$ shift the inverse Fourier contour into the
++upper half-plane on the right of $I$ and into the lower half-plane
++on the left. Integration by parts in the Fourier transform gives
++arbitrary polynomial decay times the exponential of the support
++function. The positive distance from the support gives exponential
++decay of the shifted integral. Approximation gives the identities
++for zero extensions from $H^1_0(I)$.
++
++It follows that
++\[
++ \|\mathbf1_I Tv\|^2
++ =E\|v\|^2-\|v'\|^2+\|\mathbf1_I Dv\|^2 .
++\]
++The last term is positive for $v\ne0$. Otherwise
++$\langle v',Dv\rangle=0$, contradicting
++\[
++ |\langle v',Dv\rangle|
++ =\int_\R|\xi|(\xi^2-E)_+^{1/2}|\widehat v(\xi)|^2\,d\xi>0 .
++\]
++This proves \eqref{eq:multcrit}. Since $\int_\R t=\pi E/2$,
++\eqref{eq:multresult} gives the sharp planar bound.
++\end{proof}
++
++\subsection{A refinement for arbitrary planar sections}\label{sec:planarphase}
++
++For $d=2$ one can lower the transverse symbol in the proof of
++\eqref{eq:universal} even when the sections are disconnected.
++We take
++\[
++ a=1/\sqrt2,\qquad \rho=\sqrt{19/20},\qquad
++ t(\xi)=\frac1{2a}\left(\frac32-\xi^2-\frac{(\xi^2-1/2)^2}{7}\right)_+ .
++\]
++
++\begin{proposition}\label{prop:planarphase}
++Every nonempty bounded open set $U\subset\R^2$ satisfies
++\[
++ N_\D(U,E)<C_*\,\frac{|U|E}{4\pi}\quad(E>0),\qquad
++ C_*=\frac2\pi\int_\R t(\xi)\,d\xi<1.075 .
++\]
++\end{proposition}
++
++\begin{proof}
++By scaling it suffices to verify \eqref{eq:multcrit} at $E=1$
++for this multiplier. Fix a section, let $P$ denote multiplication
++by its indicator, and take a zero extension $v$ as in
++\eqref{eq:multcrit}. We may work with real functions as $T$ preserves
++reality. Write $W=(T-a)v$ and
++\[
++ y=\xi^2-1/2,\qquad r=2at(\xi)+y-1,\qquad
++ \widehat f(\xi)=(1-r/y)\widehat v(\xi) .
++\]
++Use the continuous value at $y=0$. The multiplier defining $f$
++is bounded and decays as $O(|\xi|^{-2})$ at infinity. We have
++$f''+a^2 f=2aW$. Set
++\[
++ X=(f',af)^{\mathsf T},\qquad
++ J=\begin{pmatrix}0&a\\-a&0\end{pmatrix},\qquad
++ Y(x)=\rho e^{xJ}X(x).
++\]
++Then $Y'=2a\rho e^{xJ}(W,0)^{\mathsf T}$ and
++$\|Y''\|^2=4a^2\rho^2(\|W'\|^2+a^2\|W\|^2)$.
++
++Let $m=\min(|Y|,|W|)$. Apply Lemma~\ref{lem:transverse} below to the two components
++of $Y(x/(2a\rho))$ viewed as a single complex function. We use the whole-line form of \eqref{eq:clip}.
++Changing variables back gives
++\[
++ \|W\|^2-\|m\|^2\le
++ \frac3{2a\rho\sqrt5}\big(\|W'\|^2+a^2\|W\|^2\big)^{1/2}\|m\|.
++\]
++Apply Young's inequality with coefficient $13/10$ on $\|m\|^2$.
++Since $9/(80a^2\rho^2(13/10)(23/10))<2/25$, we obtain
++\[
++ \|m\|^2\ge\frac{10}{23}\|W\|^2-
++              \frac{2}{25}\big(\|W'\|^2+a^2\|W\|^2\big).
++\]
++On the section $m\le|W|$. Off the section, $v,v'$ vanish almost
++everywhere and $m\le|Y|$. Thus
++\[
++ \|m\|^2\le\|PW\|^2+
++ \rho^2\big(\|(f-v)'\|^2+a^2\|f-v\|^2\big).
++\]
++Expanding $\|PTv\|^2$ and applying Parseval now yields
++\begin{align*}
++ \|PTv\|^2+\|v'\|^2-\|v\|^2
++ &=\|PW\|^2+\int_\R r|\widehat v(\xi)|^2\,d\xi\\
++ &\ge \int_\R F(y)|\widehat v(\xi)|^2\,d\xi,\\
++ F(y)&=r-\tfrac{19}{20}(y+1)(r/y)^2+
++    \tfrac12\left(\tfrac{10}{23}-\tfrac2{25}(y+1)\right)(r-y)^2 .
++\end{align*}
++
++Here $y\ge-1/2$. Up to $y_0=(\sqrt{77}-7)/2<9/10$ one has
++$r=-y^2/7$. Hence $2F(y)/y^2$ extends to the polynomial
++\[
++ \left(\tfrac{10}{23}-\tfrac2{25}(y+1)\right)(1+y/7)^2
++          -\tfrac27-\tfrac{19}{490}(y+1).
++\]
++Its second derivative is negative on $[-1/2,9/10]$. The values at
++the endpoints are $1989/56350$ and $5529/7043750$, both positive. For $y\ge y_0$ one has $r=y-1$, so
++\[
++ y^2F(y)=\tfrac1{100}y^3+
++  \left(\tfrac5{23}-\tfrac9{100}\right)y^2+
++  \tfrac{19}{20}(y-1).
++\]
++This is increasing and positive at $y_0$ by continuity. Thus $F>0$
++almost everywhere, proving the criterion.
++
++Finally, with $b=\sqrt{y_0+1/2}$, the coefficient is
++\[
++ C_*=\frac{2\sqrt2}{\pi}
++ \left(\frac{3b}2-\frac{b^3}3-\frac{b^5/5-b^3/3+b/4}{7}\right).
++\]
++The numerical bound follows from $1.17791<b<1.17792$,
++$\sqrt2<1.41422$ and $\pi>3.14159$.
++\end{proof}
++
++\section{A pointwise Neumann lower bound}\label{sec:prufer}
++
++For arbitrary sets a matrix phase estimate improves on
++using $\sqrt E\,N_\N(U,E)\ge R^\N_{1/2}(U,E)$.
++
++\subsection{Phase growth on a finite interval}
++
++\begin{lemma}[Matrix phase estimate]\label{lem:prufer}
++Let $K,V$ be bounded measurable Hermitian $n$ by $n$ matrices on a
++finite interval $(a,b)$, with $K\ge c I$ for some $c>0$. Let $W>0$ be
++a constant Hermitian matrix. If $V\le W K^{-1}W$ almost everywhere, then
++\begin{equation}\label{eq:prufer}
++ \ind\int_a^b\bigl(y'^* K y'-y^*V y\bigr)\,ds
++   \ge \frac{1}{\pi}\int_a^b\tr(W^{-1}V)\,ds ,
++ \qquad y\in H^1((a,b);\C^n).
++\end{equation}
++\end{lemma}
++
++\begin{proof}
++At real spectral parameter $\mu$ let the matrices $Y,Z$ satisfy
++\[
++ Y'=A Z,\qquad Z'=-B_\mu Y,\qquad Y(a)=I,\quad Z(a)=0,
++\]
++where $A=W^{1/2}K^{-1}W^{1/2}$ and
++$B_\mu=W^{-1/2}(V+\mu I)W^{-1/2}$. These are the equations for
++position $W^{1/2}y$ and momentum $W^{-1/2}K y'$. Thus
++$\dim\ker Z(b,\mu)$ is the Neumann multiplicity at $\mu$.
++Indeed, the weak equation implies absolute continuity of $K y'$ and
++zero flux at both ends. Conversely the system with these endpoint
++conditions gives the weak equation. Its solutions depend analytically
++on $\mu$ by iteration of the integral equation.
++
++Since $Y^*Z=Z^*Y$ by differentiation, $D=Y+iZ$ and $Y-iZ$ have
++common Gram matrix $G=Y^*Y+Z^*Z$, positive definite by uniqueness.
++Hence $S=(Y-iZ)D^{-1}$ is unitary. Define $\theta(s,\mu)$ continuously
++by $\det S=e^{2i\theta}$ and $\theta(a,\mu)=0$.
++For a derivative $\partial$ in either variable one has
++\[
++ \frac{S^*\partial S}{2i}
++  =(D^{-1})^*\bigl(Z^*\partial Y-Y^*\partial Z\bigr)D^{-1}.
++\]
++In particular at $\mu=0$,
++\[
++ \partial_s\theta
++ =\tr\bigl(A ZG^{-1}Z^*+B_0 YG^{-1}Y^*\bigr)
++ =\tr B_0+\tr\bigl((A-B_0)ZG^{-1}Z^*\bigr)\ge \tr B_0 .
++\]
++Here $YG^{-1}Y^*+ZG^{-1}Z^*=I$ follows by averaging the identities
++$(Y\pm iZ)G^{-1}(Y\pm iZ)^*=I$. The hypothesis gives $A\ge B_0$.
++
++To compare the terminal phase to the strict count, differentiate
++the system in $\mu$. At $s=b$ this gives
++\[
++ Z^*\partial_\mu Y-Y^*\partial_\mu Z
++   =\int_a^b Y(s,\mu)^*W^{-1}Y(s,\mu)\,ds>0 .
++\]
++Every crossing of $1$ by $S(b,\mu)$ is therefore counterclockwise,
++with multiplicity $\dim\ker Z(b,\mu)$. For a multiple crossing,
++restrict to the spectral cluster near $1$ in a continuously
++differentiable orthonormal frame. The first derivative of the
++Hermitian argument at the crossing is the compression of
++$S^*\partial_\mu S/i$ and is positive definite.
++
++For sufficiently negative $\mu$, $B_\mu<0$ and
++$(Y^*Z)'=Z^*AZ-Y^*B_\mu Y>0$. Thus $ZY^{-1}>0$ for $s>a$,
++and every angle of $S(s,\mu)$ lies in $(-\pi,0)$.
++At $s=b$ let $\varphi_j(\mu)$ be the eigenangles in $(-2\pi,0]$.
++The integer
++\[
++ \frac{2\theta(b,\mu)-\sum_j\varphi_j(\mu)}{2\pi}
++\]
++starts at zero, is locally constant away from the crossings, and
++increases by each multiplicity just after the crossing. The value
++at a crossing equals the left limit because the angle $0$ is included.
++At $\mu=0$ the integer is consequently the strict negative index.
++Since all $\varphi_j\le0$, this index is at least $\theta(b,0)/\pi$.
++Integration in $s$ proves \eqref{eq:prufer}.
++\end{proof}
++
++\subsection{A bound sensitive to transverse frequencies}
++
++\begin{lemma}[Transverse estimate]\label{lem:transverse}
++Let $u$ be a finite linear combination of the box waves in
++Section~\ref{sec:slicing} at one fixed phase. Write
++$b=|\nabla u|$, $m_u=\min(|u|,b)$. Then
++\begin{equation}\label{eq:clip}
++ \|\nabla u\|_2^2-\|m_u\|_2^2
++ \le\frac{3}{\sqrt5}\|\Delta u\|_2\|m_u\|_2 .
++\end{equation}
++The same estimate holds on $\R^m$ for $u\in H^2(\R^m)$.
++\end{lemma}
++
++\begin{proof}
++Put $F(t)=\int_0^t(1-s^2)_+\,ds$, $t=|u|/b$, and
++$\phi=bF(t)u/|u|$, taking $\phi=0$ if $b|u|=0$.
++The map $(u,b)\mapsto\phi$ is Lipschitz for $b\ge0$ since
++$F'$, $F/t$ and $F-tF'$ are bounded. It respects the same boundary
++phases as $u$. The chain rule gives almost everywhere
++\[
++ \operatorname{Re}(\nabla\bar u\cdot\nabla\phi)
++ \ge F'(t)b^2-b|F(t)-tF'(t)|\,|D^2u| .
++\]
++Indeed the radial and angular derivatives in the complex $u$-plane
++have coefficients $F'(t)$ and $F(t)/t\ge F'(t)$, respectively.
++The derivative through $b$ is estimated using
++$|\nabla b|\le |D^2u|$, with the Hilbert--Schmidt norm on the Hessian.
++Both sides vanish almost everywhere on the exceptional zero sets.
++Now $F'(t)b^2=b^2-m_u^2$ and
++\[
++ F(t)^2+\frac54(F(t)-tF'(t))^2
++ =\begin{cases}
++ t^2-\tfrac23t^4+\tfrac23t^6,&0\le t\le1,\\
++ 1,&t\ge1
++ \end{cases}
++ \ \le\ \min(t^2,1).
++\]
++Integration by parts, with cancellation at opposite faces, and
++Cauchy--Schwarz yield
++\[
++ \|\nabla u\|_2^2-\|m_u\|_2^2
++ \le\|m_u\|_2\bigl(\|\Delta u\|_2^2+\tfrac45\|D^2u\|_2^2\bigr)^{1/2}.
++\]
++The two derivative norms coincide by Parseval. On $\R^m$ use the
++same argument first for smooth compactly supported functions and
++then use density in $H^2$.
++\end{proof}
++
++\begin{theorem}\label{th:pointN}
++For any nonempty bounded open $U\subset\R^d$, $d\ge2$, $E>0$,
++and $\sigma,\eta>0$,
++\begin{equation}\label{eq:pointN}
++ N_\N(U,E)>\frac{|U|E^{d/2}}{\pi(2\pi)^{d-1}}
++          \int_{|p|<1}\frac{1-|p|^2}{w_{\sigma,\eta}(|p|)}\,dp ,
++\end{equation}
++where $p\in\R^{d-1}$, $R^2=1+\sigma^2$ and
++\[
++ w_{\sigma,\eta}(r)=\frac1{2\sigma}\left(
++ R^2-\frac{r^2}{1+\eta}+\frac{9r^4}{20\eta R^2(1+\eta)}
++ \right).
++\]
++In particular $N_\N(U,E)>(9/10)L_{0,2}|U|E$ for $d=2$.
++\end{theorem}
++
++\begin{proof}
++Scale to $E=1$ and take $U\subset(a,b)\times Q$. Use the waves
++$\phi_j$ and the matrix $V$ of \eqref{eq:potential} with $w=1$,
++retaining $J=\{j:|p_j|<1\}$. Define the restricted mass matrix $C(s)$
++by $c^*C(s)c=\int_{U_s}|Tc|^2$, where $Tc=\sum_{j\in J}c_j\phi_j$.
++For $\varepsilon>0$ put $K=C+\varepsilon I$. Restriction gives
++\[
++ N_\N(U,1)\ge
++ \ind\int_a^b\bigl(c'^*Kc'-c^*Vc\bigr)\,ds
++\]
++on $H^1((a,b);\C^{|J|})$, as in Proposition~\ref{prop:slice}.
++Here retaining $C$ in the derivative term is useful.
++
++For $u=Tc$ put $m_R=\min(R|u|,|\nabla u|)$. Apply
++Lemma~\ref{lem:transverse} on the dilated box to $u(\cdot/R)$
++and change variables back. Young's inequality gives
++\[
++ \|\nabla u\|_2^2-\|m_R\|_2^2
++ \le\frac{3}{R\sqrt5}\|\Delta u\|_2\|m_R\|_2
++ \le\eta\|m_R\|_2^2+\frac9{20\eta R^2}\|\Delta u\|_2^2 .
++\]
++Consequently for $W=\diag(w_{\sigma,\eta}(|p_j|))$ we have
++\begin{align*}
++ c^*(V+\sigma^2 C)c
++ &\le\int_Q (R^2|u|^2-|\nabla u|^2)_+
++ =R^2\|u\|_2^2-\|m_R\|_2^2
++ \le 2\sigma c^* W c .
++\end{align*}
++Set $W_\varepsilon=W+(\sigma\varepsilon/2)I$. Completing the square,
++\[
++ V\le2\sigma W_\varepsilon-\sigma^2 K
++ \le W_\varepsilon K^{-1}W_\varepsilon ,
++\]
++since the last difference is
++$(W_\varepsilon-\sigma K)K^{-1}(W_\varepsilon-\sigma K)$.
++The diagonal weight is positive on the retained frequencies.
++Lemma~\ref{lem:prufer} followed by $\varepsilon\downarrow0$ gives
++\[
++ N_\N(U,1)\ge\frac{|U|}{\pi |Q|}
++       \sum_{j\in\Z^{d-1}}\frac{(1-|p_j|^2)_+}{w_{\sigma,\eta}(|p_j|)} ,
++\]
++where terms outside the open unit ball are defined to be zero.
++The assertion is immediate for an empty $J$. The sum is a continuous
++periodic function of the phase. On a line crossing a threshold
++$|p_j|=1$ transversely the corresponding first derivative jumps upwards.
++All simultaneous jumps have the same sign. The maximum therefore
++exceeds the phase average, which proves \eqref{eq:pointN}.
++
++For $d=2$ take $\sigma=1$ and $\eta=9/20$. Write
++$x=(5/29)(2p^2-p^4)$, so $w_{1,9/20}(|p|)=1-x$.
++The factor in \eqref{eq:pointN} relative to $L_{0,2}$ is at least
++\[
++ \frac4\pi \int_0^1(1-p^2)\sum_{j=0}^4 x^j\,dp
++ =\frac4\pi\,\frac{207842739622}{294017418981}>\frac9{10}.
++\]
++Here $0\le x<1$ and we used $\pi<355/113$.
++\end{proof}
++
++\subsection{A dimension-independent Neumann bound}
++
++Write $\omega_m$ for the volume of the unit ball $B_m$ in $\R^m$.
++For $m\ge1$ put
++\[
++ M_m=\max_{h\in\R^m}\frac{1}{\omega_m}
++   \int_{B_m\cap(B_m+h)}\bigl(1-p\cdot(p-h)\bigr)^2\,dp,\qquad
++ \beta_s=\frac{1}{\omega_m}\int_{B_m}(1-|p|^2)^s\,dp .
++\]
++In particular $\beta_1=2/(m+2)$ and
++$\beta_2=8/((m+2)(m+4))$.
++
++\begin{theorem}\label{th:highN}
++For any nonempty bounded open set $U\subset\R^d$ with $d=m+1\ge2$
++and $E>0$,
++\[
++ N_\N(U,E)\ \ge\
++ \frac{4\beta_1^{3/2}}{3\sqrt{3}\,\beta_{1/2}\sqrt{M_m}}\,
++ L_{0,d}|U|E^{d/2}.
++\]
++In particular, for every $d\ge2$ one has
++\[
++ N_\N(U,E)>\frac35 L_{0,d}|U|E^{d/2}.
++\]
++\end{theorem}
++
++\begin{proof}
++As before scale to $E=1$, take a finite longitudinal interval with
++free ends, and use the transverse potential \eqref{eq:potential}.
++Return to the proof of Lemma~\ref{lem:prufer}, taking $K=I$ and
++$W=\rho I$ with any $\rho>0$. The terminal phase comparison holds
++without the order assumption on $V$. At $\mu=0$ we have
++\[
++ \partial_s\theta=\rho^{-1}\tr(VX)+\rho\tr(I-X),
++ \qquad X=YG^{-1}Y^*,\quad 0\le X\le I .
++\]
++In an eigenbasis of $V$, each diagonal entry of $X$ is between
++zero and one. Using $\min(v,\rho^2)\ge v-v^2/(4\rho^2)$ for all
++real $v$ gives
++\begin{equation}\label{eq:second-prufer}
++ \pi N_\N(U,1)\ge\int_a^b
++ \left(\frac{\tr V(s)}{\rho}-\frac{\tr V(s)^2}{4\rho^3}\right)\,ds .
++\end{equation}
++
++Average over the transverse phase. For a fixed slice write
++$f=\mathbf 1_{U_s}$ on $Q$ and $\widehat f(h)=\int_Q f(z)e^{-ih\cdot z}dz$.
++With $\Lambda$ the reciprocal lattice of $Q$ we have
++\[
++ V_{jk}=\frac{(1-p_j\cdot p_k)\widehat f(p_j-p_k)}{|Q|},
++ \qquad j,k\in J .
++\]
++Since $p_j-p_k$ is independent of the phase, averaging first at
++each fixed difference $h\in\Lambda$ gives
++\begin{align*}
++ \mathbb E_\vartheta\tr V(s)&=(2\pi)^{-m}\omega_m\beta_1 |U_s|,\\
++ \mathbb E_\vartheta\tr V(s)^2
++ &=\frac{1}{(2\pi)^m |Q|}
++      \sum_{h\in\Lambda}|\widehat f(h)|^2
++        \int_{B_m\cap(B_m+h)}(1-p\cdot(p-h))^2\,dp\\
++ &\le (2\pi)^{-m}\omega_m M_m |U_s|.
++\end{align*}
++The last step uses Parseval, $\sum_h|\widehat f(h)|^2=|Q||U_s|$.
++Inserting these bounds in \eqref{eq:second-prufer} and optimizing at
++$\rho^2=3M_m/(4\beta_1)$ gives the first assertion, since
++$\pi L_{0,d}=(2\pi)^{-m}\omega_m\beta_{1/2}$.
++
++For completeness $M_m$ is an explicit one-variable maximum.
++Write $h=2a e_1$, $0\le a\le1$, and
++$J_k(a)=\int_a^1 y^2(1-y^2)^{(k-1)/2}\,dy$. Then
++\begin{equation}\label{eq:overlap}
++ \frac{M_m}{\beta_2}
++ =\max_{0\le a\le1}
++ \left(\frac{J_{m+2}(a)}{J_{m+2}(0)}
++       +\frac{(m+4)a^2}{2}\frac{J_m(a)}{J_m(0)}\right).
++\end{equation}
++Indeed, reflect the lens about $p_1=a$ and integrate in the last
++$m-1$ variables on the half $p_1=y\ge a$. Dividing the lens
++integral by $2\omega_{m-1}$ gives
++\begin{multline*}
++ \int_a^1\left[
++ \frac{8(1-y^2)^{(m+3)/2}}{(m+1)(m+3)}
++ +\frac{8ay(1-y^2)^{(m+1)/2}}{m+1}
++ +4a^2 y^2(1-y^2)^{(m-1)/2}\right]dy\\
++ =\frac{8J_{m+2}(a)}{m+1}+4a^2 J_m(a).
++\end{multline*}
++Here $\omega_0=1$, and the equality follows by integration by parts.
++Use $J_{m+2}(0)/J_m(0)=(m+1)/(m+4)$ to obtain \eqref{eq:overlap}.
++
++\paragraph{A correlation constraint.}
++For a slice of positive measure,
++\[
++ \mu(h)=\frac{|\widehat f(h)|^2}{|Q|\,|U_s|},\qquad h\in\Lambda ,
++\]
++is a probability distribution. Extend $f$ periodically. Since $f$
++takes only the values zero and one, its squared $L^2$ translation
++distance equals its $L^1$ translation distance. The triangle inequality
++thus gives $\|f(\cdot+2t)-f\|_2^2\le2\|f(\cdot+t)-f\|_2^2$.
++Put $n=m+2$ and $N=n-1$. By Parseval and averaging $t$ against
++a centered Gaussian with covariance $(N/10)I$ we obtain
++\begin{equation}\label{eq:mask}
++ \sum_h\mu(h)\varphi(N|h|^2/4)\le0,\qquad
++ \varphi(y)=2e^{-y/5}-e^{-4y/5}-1 .
++\end{equation}
++
++Let $H(a)$ be the expression maximized in \eqref{eq:overlap},
++extended by zero for $a>1$, and set $y=Na^2$. We claim
++\begin{equation}\label{eq:lens-control}
++ H(a)\le(1+1/N)H_\infty(y),\qquad
++ H_\infty(y)=(1+y/2)\sqrt{2/\pi}\int_{\sqrt y}^\infty t^2e^{-t^2/2}\,dt .
++\end{equation}
++For $0<a<1$ put $B(a)=J_m(a)/J_m(0)$. Integrating the derivative of
++$t^3(1-t^2)^{N/2}$ gives
++\[
++ H(a)=\left(1+\frac{N+3}{2N}y\right)B(a)
++         +\frac{a(1-a^2)}{N}B'(a).
++\]
++On the other hand integration by parts gives
++\[
++ N J_m(a)=a(1-a^2)^{N/2}(1+R),\qquad
++ R=\frac{\int_a^1(1-t^2)^{N/2}\,dt}{a(1-a^2)^{N/2}}
++    \le\frac{1-a^2}{(N+2)a^2}\le\frac1y ,
++\]
++where we used $t/a\ge1$. Hence
++\[
++ \frac{H(a)}{(1+y/2)B(a)}
++   =1+\frac{y}{N(2+y)}\frac{1+3R}{1+R}\le1+1/N.
++\]
++Finally $B(a)$ is the tail above $\sqrt y$ of the probability
++density proportional to $t^2(1-t^2/N)^{(N-2)/2}$ on $(0,\sqrt N)$.
++Its ratio to $\sqrt{2/\pi}\,t^2e^{-t^2/2}$ starts at a value at
++least one, since its normalizing factor is
++\[
++ \frac{4\Gamma((N+3)/2)}{\sqrt\pi\,N^{3/2}\Gamma(N/2)}
++ \ \ge\ \sqrt{2/\pi}
++\]
++by log-convexity. The logarithmic derivative of the ratio on this
++interval is $t(2-t^2)/(N-t^2)$. Thus the ratio crosses one only
++from above, including a possible jump to zero at the endpoint.
++The first density has smaller tails, proving \eqref{eq:lens-control}.
++
++\paragraph{A scalar comparison.}
++For every $y\ge0$ we have
++\begin{equation}\label{eq:gauss-lens}
++ H_\infty(y)\le26/25+\varphi(y).
++\end{equation}
++For $y\ge4$, integration by parts bounds $e^{y/5}H_\infty(y)$ by
++\[
++ \sqrt{2y/\pi}\,(1+y/2)(1+1/y)e^{-3y/10}.
++\]
++This decreases since $1/(2y)+1/(2+y)<3/10$. At $y=4$ it is
++less than $1.9$, whereas $2-e^{-3y/5}>1.9$ throughout this range.
++
++For $y=z^2\le4$, $z\ge0$, write
++$P_j(v)=\sum_{k=0}^j(-v)^k/k!$. Taylor bounds on the exponentials,
++including in the complementary integral from $0$ to $z$, give the
++following lower bound for $26/25+\varphi(y)-H_\infty(y)$.
++\begin{multline*}
++ D(z)=26/25+2P_5(y/5)-P_8(4y/5)-1-(1+y/2)\\
++   +\frac{79}{100}(1+y/2)
++    \sum_{k=0}^7\frac{(-1/2)^k z^{2k+3}}{k!(2k+3)} .
++\end{multline*}
++Indeed $P_7(t^2/2)$ bounds $e^{-t^2/2}$ from below, and
++$\sqrt{2/\pi}>79/100$. To check positivity write
++$D(z)=\sum_{k=0}^{19}d_kz^k$. Its coefficients in the Bernstein
++basis $\binom{19}{j}(z/2)^j(1-z/2)^{19-j}$ are
++\[
++ b_j=\sum_{k=0}^j 2^k d_k\binom jk\big/\binom{19}k .
++\]
++For $j=0,\ldots,19$ direct substitution gives the following
++integer parts of $1000b_j$ in order.
++\[
++ 40,40,37,35,33,32,32,30,28,24,20,16,15,16,22,31,43,58,69,12 .
++\]
++Since the basis functions are nonnegative and sum to one, this proves
++\eqref{eq:gauss-lens}. The script \texttt{verify\_constants.py}
++reproduces the arithmetic.
++
++By \eqref{eq:mask}--\eqref{eq:gauss-lens}, the weighted average of
++$H(|h|/2)$ is at most $(26/25)(1+1/N)$. Thus the averaged
++second-moment bound applies with $M_m$ replaced by
++$(26/25)(1+1/N)\beta_2$. For $n\ge5$ we have
++\[
++ 1+1/N\le\frac{(n-1/2)(n+2)}{n^2},\qquad
++ \beta_{1/2}^2=\frac{\pi\Gamma(n/2)^2}{4\Gamma((n+1)/2)^2}
++       \le\frac{\pi}{2(n-1/2)} .
++\]
++For the latter inequality the ratio
++$2\Gamma((n+1)/2)^2/((n-1/2)\Gamma(n/2)^2)$ decreases under
++$n\mapsto n+2$ by the gamma recurrence and tends to one by Stirling's
++formula. Optimizing $\rho$ again yields a factor at least
++$\sqrt{800/(27\cdot26\pi)}>3/5$, using $\pi<22/7$.
++For $n=3,4$ the choice $W=K=I$ in Lemma~\ref{lem:prufer} suffices
++since $V\le I$. Averaging the phase gives the factor
++$\beta_1/\beta_{1/2}$, equal to $8/(3\pi)$ and $3/4$, respectively.
++\end{proof}
++
++Together with the planar estimate in Theorem~\ref{th:pointN},
++this completes the proof of Theorem~\ref{th:general}.
++
++\section{Sharp counts on cylinders and sectors}\label{sec:application}
+ 
+ \begin{proof}[Proof of Theorem~\ref{th:half} for Neumann data and for Dirichlet subgraphs]
+ For $d=m+1\ge2$ take $X=U$, $w=1$ and any box containing the
+@@ -871,7 +1658,8 @@ Since $8/(9\sqrt{2(1+3/h^2)})>5/8$,
+  &\ge\frac58\big[(1-7/h)(\log(h/2)+1/2)-3/10\big]
+  >\tfrac12\log h-\tfrac13 .
+ \end{align*}
+-The last difference is positive at 64 and increasing thereafter.
++The last difference is positive at 64 and has derivative
++$1/(8h)+35(\log(h/2)-1/2)/(8h^2)>0$ thereafter.
+ Now evaluate $u$ at $h$. Summing the squares in $G$ gives
+ \[
+  G(h)-2h^2/3=-\frac{2(h-u)^3}{3h}-\frac{7u}{6h}
+@@ -879,10 +1667,11 @@ Now evaluate $u$ at $h$. Summing the squares in $G$ gives
+  \qquad \delta_n'=n-\sqrt{n^2-1/4}.
+ \]
+ Here $\delta_n'\le1/(7n)$ and $8\delta_n'-1/n=4(\delta_n')^2/n$.
+-For the odd indices from three on, bound the sums of $x^{-1}$ and
++For odd indices from three on, bound the sums of $x^{-1}$ and
+ $x^{-3}$ by half their integrals over the corresponding intervals
+ of length two centered at the indices, using convexity. This gives
+-$8\sum\delta_n'\le 11/10+\tfrac12\log(u/2)$.
++$8\sum\delta_n'\le 11/10+\tfrac12\log(u/2)$,
++since $8\delta_1'+(4/49)(1/16)=8-4\sqrt3+1/196<11/10$.
+ Using $|u-h|\le11/10$, $u>h-1$ and
+ $\log(u/h)\le11/(10h)$ gives $G(h)-2h^2/3\le\tfrac12\log h-1/3$.
+ Both logarithmic comparisons use $2/3<\log 2<7/10$.
+@@ -1218,8 +2007,119 @@ Together with the lateral bound and
+ $|\partial Y|=2|U|+\ell|\partial U|$, this proves \eqref{eq:surface}.
+ \end{proof}
+ 
+-\begin{thebibliography}{9}
++\section{A limit of the transverse comparisons}\label{sec:limits}
++
++The Dirichlet argument of Section~\ref{sec:dirphase} uses the sharp
++symbol $\sqrt{(1-p^2)_+}$ for interval sections in the plane. On disconnected sections there is a genuine gap
++in two natural ways of trying to use this symbol. We work at $E=1$
++and set $r(p)=\sqrt{(1-p^2)_+}$. In both comparisons the target integral
++is $\int_\R r=\pi/2$.
++
++\begin{proposition}\label{prop:limits}
++Consider the following section-wise requirements.
++\begin{enumerate}
++\item Let $t$ be a bounded, integrable, nonnegative Fourier multiplier
++symbol on the line. Require
++\begin{equation}\label{eq:everysection}
++ \|v\|^2-\|v'\|^2\le\|\mathbf1_F T v\|^2
++\end{equation}
++for every bounded open $F\subset\R$ and complex-valued $v\in C_c^\infty(F)$.
++The infimum of $\int_\R t$ over such symbols is strictly greater
++than $\pi/2$.
++\item Take $Q=(-\pi,\pi)$ and $0<\vartheta<1$. In the notation of
++Theorem~\ref{th:pointN} the two retained momenta are
++$\vartheta,\vartheta-1$. Let $R_\vartheta$ be diagonal with entries
++$r(\vartheta),r(\vartheta-1)$. For small fixed $\delta>0$, require
++a measurable family of positive definite matrices $W_\vartheta$ to
++satisfy, for almost every phase,
++\[
++ V_F\le W_\vartheta C_F^{-1} W_\vartheta,\qquad
++ F=Q,\quad F=Q\setminus[-\delta,\delta] .
++\]
++Here $V_F,C_F$ are the section potential and mass matrices on $F$.
++The supremum of
++$\int_0^1\tr(W_\vartheta^{-1}R_\vartheta^2)\,d\vartheta$
++over these families is strictly less than $\pi/2$.
++\end{enumerate}
++\end{proposition}
++
++\begin{proof}
++For the first assertion discard the restriction on the right of
++\eqref{eq:everysection}. Taking arbitrarily large $F$ gives the
++whole-line form inequality on compactly supported tests, hence by
++density on $H^1(\R)$. Fourier transformation gives $t\ge r$ almost
++everywhere. If the infimum were $\pi/2$, a minimizing sequence would
++converge to $r$ in $L^1$. Applied to a fixed test function, the
++multipliers would then converge uniformly in the space variable by
++Fourier inversion. Thus $r$ would satisfy \eqref{eq:everysection}.
++
++Write $R$ for that multiplier and $D$ for the multiplier with symbol
++$(p^2-1)_+^{1/2}$. Choose a real even Schwartz function $f$ with
++smooth Fourier transform supported in $(-1,1)$ such that $f(0)=0$
++but $Rf(0)\ne0$. For example subtract two nonnegative even frequency
++bumps of equal integral supported where the ranges of $r$ are disjoint.
++Then $Df=0$ and $f(x)=O(x^2)$ at zero. Cut $f$ off smoothly to vanish
++for $|x|\le 2\varepsilon$, leaving it unchanged for
++$|x|\ge3\varepsilon$ up to a further cutoff far out on the tails.
++The result $v$ belongs to $C_c^\infty(F)$ for
++$F=(-L,-\varepsilon)\cup(\varepsilon,L)$ with $L$ large.
++The squared $H^1$ error is $O(\varepsilon^3)$, since the derivative
++error near zero is $O(\varepsilon)$ and the tails can be made smaller.
++Thus $\|Dv\|^2=O(\varepsilon^3)$, whereas
++$\int_{-\varepsilon}^{\varepsilon}|Rv|^2\ge c\varepsilon$ for some
++$c>0$ by uniform convergence to $Rf$. This contradicts
++\eqref{eq:everysection}, since
++$\|Rv\|^2=\|v\|^2-\|v'\|^2+\|Dv\|^2$.
++
++For the second assertion the full section gives
++$W_\vartheta^2\ge R_\vartheta^2$, hence
++$W_\vartheta\ge R_\vartheta$ by operator monotonicity of the square root.
++In particular $\tr(W_\vartheta^{-1}R_\vartheta^2)\le\tr R_\vartheta$.
++At $\vartheta=1/2$ take the unit column $c=(1,-1)^{\mathsf T}/\sqrt2$.
++Its wave is $u(x)=i\sin(x/2)/\sqrt\pi$. On the punctured section
++$F$ the column is an eigenvector of $C_F$ by reflection and
++$c^*C_Fc=1-O(\delta^3)$. Since $R_{1/2}=(\sqrt3/2)I$,
++\[
++ c^*R_{1/2} C_F^{-1} R_{1/2}c=3/4+O(\delta^3),\qquad
++ c^*V_F c=3/4+\delta/(2\pi)+O(\delta^3).
++\]
++The second formula subtracts the integral of $|u|^2-|u'|^2$
++over the gap. Hence $W_\vartheta=R_\vartheta$ fails on an open
++interval of phases for each sufficiently small fixed $\delta$.
++
++If a sequence attained the comparison integral in the limit,
++the nonnegative trace deficits would tend to zero almost everywhere
++along a subsequence. For each such phase, $R_\vartheta>0$ and
++$R_\vartheta^{-1}-W_\vartheta^{-1}\ge0$, so convergence of the
++deficit forces $W_\vartheta^{-1}\to R_\vartheta^{-1}$ in norm.
++This would admit $R_\vartheta$ on almost every phase, a contradiction.
++\end{proof}
++
++The proposition concerns two sufficient conditions that use one
++comparison operator on several sections. These conditions discard
++the relation between data arriving at a section and the evolution
++on the preceding sections. Controlling that relation may permit a
++sharper estimate. The unrestricted pointwise inequalities
++\eqref{eq:polya} remain unresolved here.
++
++\begin{thebibliography}{99}
+ \raggedright
++\bibitem{Kr} P. Kr\"oger,
++\emph{Upper bounds for the Neumann eigenvalues on a bounded domain in
++Euclidean space}, J. Funct. Anal. \textbf{106} (1992), 353--357.
++\href{https://doi.org/10.1016/0022-1236(92)90052-K}{doi:10.1016/0022-1236(92)90052-K}.
++\bibitem{Sp} R. Speciel,
++\emph{Planar Dirichlet eigenvalue bounds from a trace identity},
++\href{https://arxiv.org/abs/2610.05636v1}{arXiv:2610.05636v1} (2026).
++\bibitem{WX} Y. Wang and H. Xie,
++\emph{Improved Berezin--Li--Yau bounds for Dirichlet eigenvalues via
++Fourier coupling and frequency concentration},
++\href{https://arxiv.org/abs/2611.01741v2}{arXiv:2611.01741v2} (2026).
++\bibitem{Uy} A. Uyar,
++\emph{Universal lower bounds for individual Dirichlet eigenvalues from
++signed Fourier moments, weighted coordinate identities, and Fourier
++Gram matrices}, preprint (2026).
++\href{https://aliuyar.dev/papers/math/polya-dirichlet-eigenvalue-bounds.pdf?v=d0759857}{Author's version}.
+ \bibitem{LW} A. Laptev and T. Weidl,
+ \emph{Sharp Lieb--Thirring inequalities in high dimensions},
+ \href{https://arxiv.org/abs/math-ph/9903007v2}{arXiv:math-ph/9903007v2}

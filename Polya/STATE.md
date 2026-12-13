@@ -1,7 +1,9 @@
 # Research status
 
-The [paper](paper/paper.pdf) gives the half-order Neumann inequality on arbitrary bounded open sets, both half-order inequalities on convex sets, and pointwise consequences on cylinders and sectors of revolution. For convex cylinders the remainder includes the lateral surface and both bases. The [finite certificate](code/README.md) has been run and its interval counts reproduced. The remaining proof is analytic.
+The [paper](paper/paper.pdf) studies the pointwise Dirichlet and Neumann conjectures simultaneously. Theorem 1 gives bounds for every index on unrestricted bounded open sets. In dimension two its factors relative to the individual Weyl benchmark are \(40/43\) for the Dirichlet lower bound and \(10/9\) for the Neumann upper bound. A complete proof with both factors equal to one has not been obtained.
 
-The two principal obstacles to an unrestricted pointwise conclusion are distinct. The Dirichlet argument uses the common endpoint of a family of sections. The Neumann half-order estimate requires no common endpoint, but it averages the counting function. An argument that simply differentiates this inequality would not preserve its sign.
+The sharp results concern half-order means, cylinders, sectors and the convex-class optimization problem. Theorem 19 includes both end faces in the cylinder correction. The [finite certificate](code/README.md) for Theorem 14 has been run and its interval counts reproduced.
 
-See the [proof map](paper/tex/EVIDENCE.md), [notes](paper/notes/INDEX.md) and the independently developed [square-frame project](../PolyaSquare/README.md).
+The two proofs in Sections 4 and 5 address pointwise counting directly. Neither requires the common endpoint used in the Dirichlet half-order argument. Section 10 identifies two strict limitations of applying a universal comparison separately to each transverse section. To go further one would have to use additional information, for example the evolution of the boundary data between successive sections. Inverting a half-order inequality by differentiation would also require an additional sign argument.
+
+See the [proof map](paper/tex/EVIDENCE.md), [notes](paper/notes/INDEX.md) and the [square-frame project](../PolyaSquare/README.md).

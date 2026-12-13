@@ -1,0 +1,188 @@
+diff --git old/EVIDENCE.md new/EVIDENCE.md
+index 55c4d5ef034844558ed50ee52e45229f96d06985..861ea4d4188127b25fc068445ff2d07de3f14eba 100644
+--- old/EVIDENCE.md
++++ new/EVIDENCE.md
+@@ -16,5 +16,7 @@
+ | Corollary 18 | The half-order hypotheses are verified in dimension \(d-1\). Frank and Larson, Proposition 3.1 and Theorems 1.1 and 1.3, then yield the extremal coefficient and the shape conclusion. The error assumed for near optimizers is smaller than the second term. |
+ | Theorem 19 | The half-order remainders pay for the lateral surface. In short cylinders Plancherel and localization in an inball give a lower bound on the number of modes away from rounding thresholds. The Dirichlet correction is truncated at zero. |
+ | Proposition 20 | For Dirichlet sections a band-limited function with a double zero rules out the limiting multiplier. For Neumann sections two waves on a box with a short gap exclude the equality weight. These tests rule out sharpness for the two stated comparisons. |
++| Proposition 21 | A compact cutoff of a periodic test passes to a shifted Fourier series at Lebesgue points. Integrating over disjoint frequency intervals shows that the cost of a single universal Dirichlet multiplier exceeds the target by a factor greater than \(1.005\). |
++| Proposition 22 | The two-wave calculation on a fixed gap gives a positive lower bound on the loss throughout an interval of phases. The arithmetic for Propositions 21 and 22 is reproduced in [verify_constants.py](../../code/verify_constants.py). |
+ 
+ The [source notes](../notes/2026-12-13-literature.md) distinguish earlier results from the deductions here. The analytic argument has not been checked by a proof assistant.
+diff --git old/main.tex new/main.tex
+index 4b80c61a7ad89bfad8a245ecb5e3194220107aff..47c7aeae9693b8dae4ed37cf250cdad083c184c9 100644
+--- old/main.tex
++++ new/main.tex
+@@ -112,9 +112,9 @@ In particular, in dimension two
+ \]
+ Both constants would be one in the sharp conjecture.
+ 
+-In high dimension the relative errors in the individual bounds are
+-$O(d^{-1})$ uniformly in the index and the domain. More precisely,
+-for all $d\ge2$,
++The multiplicative constants in these one-sided bounds differ
++from one by $O(d^{-1})$, uniformly in the index and domain.
++More precisely, for all $d\ge2$,
+ \begin{equation*}
+  \frac{\lambda_k^\D}{W_k}>
+  \exp\!\left(-\frac{\log(2e/\pi)}{d}\right),\qquad
+@@ -2095,8 +2095,156 @@ deficit forces $W_\vartheta^{-1}\to R_\vartheta^{-1}$ in norm.
+ This would admit $R_\vartheta$ on almost every phase, a contradiction.
+ \end{proof}
+ 
+-The proposition concerns two sufficient conditions that use one
+-comparison operator on several sections. These conditions discard
++\subsection{A quantitative obstruction on Dirichlet sections}
++
++The double zero in the proof of Proposition~\ref{prop:limits} explains
++the source of the loss. An explicit periodic test bounds its size
++from below.
++
++\begin{proposition}\label{prop:quantgap}
++Under the first hypothesis of Proposition~\ref{prop:limits},
++\[
++ \int_\R t(p)\,dp>\frac{201}{200}\,\frac{\pi}{2}.
++\]
++Thus the planar factor obtained from \eqref{eq:multresult} by imposing
++\eqref{eq:everysection} on every section must exceed $1.005$.
++\end{proposition}
++
++\begin{proof}
++As above write $t=r+b$ with $b\ge0$. Take $\alpha=\pi/4$,
++$g(x)=(\cos\alpha-\cos x)_+$ and $S=\{x:g(x)>0\}$.
++Use normalized measure $dx/(2\pi)$ on one period. With Fourier
++coefficients $g_n$ put
++\[
++ T_p g=\sum_{n\in\Z}t(p+n)g_n e^{inx},
++ \qquad R_p g=\sum_{n\in\Z}r(p+n)g_n e^{inx}.
++\]
++For almost every $p\in[-1/10,1/10]$ we claim that
++\begin{equation}\label{eq:periodic}
++ E_p:=\|g\|^2-\|g'+ipg\|^2\le\|\mathbf1_S T_p g\|^2 .
++\end{equation}
++
++Choose nonzero $\chi\in C_c^\infty(-1,1)$ and apply
++\eqref{eq:everysection} by density to
++$\chi(x/L)e^{ipx}g(x)$ on $S\cap(-L,L)$. This function has zero
++trace at the endpoints of every interval in the finite union.
++Enlarge the restriction on the right to $S$, divide by
++$L\|\chi\|_{L^2(\R)}^2$ and let $L\to\infty$. Periodic averaging
++gives the left side of \eqref{eq:periodic}, since differentiating
++the cutoff gives a vanishing error after normalization.
++
++For almost every $p$ all $\xi=p+n$ are Lebesgue points of $t$.
++At each such $\xi$, Plancherel gives
++\[
++ \frac1L\|(T-t(\xi))(\chi(x/L)e^{i\xi x})\|_{L^2(\R)}^2
++ =\int_\R|\widehat\chi(q)|^2|t(\xi+q/L)-t(\xi)|^2\,dq
++ \longrightarrow 0 .
++\]
++On bounded sets of $q$ use the Lebesgue point property and boundedness
++of $t$. On the tails use the decay of $\widehat\chi$. Since $g$ belongs
++to $H^1$ on the circle, its Fourier coefficients are absolutely
++summable. The triangle inequality and dominated convergence therefore
++allow summation of the rescaled errors. Periodic averaging of the
++remaining expression proves \eqref{eq:periodic}.
++
++The relative measure of $S$ is $m=3/4$. Direct integration gives
++\[
++ A=\|g\|^2=\frac34+\frac3{4\pi},\qquad
++ B=\|g'\|^2=-g_1=-g_{-1}=\frac38+\frac1{4\pi},\qquad
++ c=g_0=\frac{3\sqrt2}8+\frac{\sqrt2}{2\pi}.
++\]
++Thus $E_p=(1-p^2)A-B$. For $0\le p\le1/10$ only the frequencies
++$0,-1$ can contribute to $R_p g$. With
++$a_p=c\sqrt{1-p^2}$ and $d_p=B\sqrt{2p-p^2}$ we have
++\[
++ R_p g=a_p-d_p e^{-ix},\qquad
++ \|\mathbf1_S R_p g\|^2=m(a_p^2+d_p^2)
++                 +\frac{2\sin\alpha}{\pi}a_p d_p .
++\]
++The norm is even in $p$. Using $3.14159<\pi<3.14160$ and
++$1.41421<\sqrt2<1.41422$, we obtain for $0\le p\le1/10$
++\begin{align*}
++ E_p-\|\mathbf1_S R_p g\|^2
++ &\ge A-B-mc^2-2mB^2p\\
++ &\quad -(A-m(c^2+B^2))p^2-\frac{\sqrt2 c B}{\pi}\sqrt{2p}\\
++ &\ge D(p):=0.106-0.310p-0.406p^2-0.155\sqrt{2p}>0 .
++\end{align*}
++The last expression decreases and is still positive at $1/10$
++since $\sqrt{1/5}<0.448$.
++
++As $g\ge0$ we have $|g_n|\le c$. By \eqref{eq:periodic},
++\[
++ \sqrt m\,c\sum_{n\in\Z} b(p+n)
++ \ge\|\mathbf1_S(T_p-R_p)g\|
++ \ge\sqrt{E_p}-\|\mathbf1_S R_p g\|
++ \ge\frac{D(|p|)}{2\sqrt{A-B}}
++\]
++for almost every $|p|\le1/10$. The intervals $n+[-1/10,1/10]$
++are disjoint. Thus integration gives
++\[
++ \int_\R b\ge
++ \frac{\int_0^{1/10}D(p)\,dp}{\sqrt{m}\,c\sqrt{A-B}}
++ >\frac{0.0042}{0.867\cdot0.756\cdot0.731}>\frac{\pi}{400}.
++\]
++Here the integral of $\sqrt{2p}$ on this range is $\sqrt{1/5}/15$.
++Adding $\int_\R r=\pi/2$ completes the proof.
++\end{proof}
++
++\subsection{A quantitative obstruction on Neumann sections}
++
++\begin{proposition}\label{prop:quantN}
++In the second comparison of Proposition~\ref{prop:limits}, take the
++two sections $Q=(-\pi,\pi)$ and $F=Q\setminus[-1/2,1/2]$.
++Every admissible family satisfies
++\[
++ \int_0^1\tr(W_\vartheta^{-1}R_\vartheta^2)\,d\vartheta
++ \le \frac{\pi}{2}-\frac1{100}
++ <\frac{199}{200}\,\frac{\pi}{2}.
++\]
++\end{proposition}
++
++\begin{proof}
++For a fixed phase drop the subscript $\vartheta$ and write
++$R=\diag(r_1,r_2)$. The full section gives
++$D=R^{-1}-W^{-1}\ge0$. The deficit is
++$\Delta=\tr(R-W^{-1}R^2)=\tr(RDR)\ge0$.
++Assume $1/4\le\vartheta\le3/4$. Let $J$ interchange the coordinates
++and put $s=\sin(1/2)$. Integration on the gap gives
++\[
++ C_F=I-\frac{I/2+sJ}{\pi},\qquad
++ V_F=\left(1-\frac1{2\pi}\right)R^2-\omega J,\qquad
++ \omega=\frac{(1+\vartheta(1-\vartheta))s}{\pi}.
++\]
++Here $r_i\ge\sqrt7/4>0.66$ and $0<\omega<0.2$, giving $V_F>0$.
++For $c=(1,-1)^{\mathsf T}/\sqrt2$ we have
++\[
++ c^*(V_F-R^2)c
++ =\frac{5s/4-3/8+(\vartheta-1/2)^2(1/2-s)}{\pi}>0.071
++\]
++by $0.479<s<1/2$. On the symmetric and antisymmetric directions
++$C_F^{-1}-I$ has eigenvalues $\lambda_\pm/(1-\lambda_\pm)$ with
++$\lambda_\pm=(1/2\pm s)/\pi$. These eigenvalues are below $0.48$
++and $0.008$, respectively. Since
++$|r_1-r_2|\le(\sqrt{15}-\sqrt7)/4<0.31$ and $\|Rc\|^2\le3/4$,
++\[
++ c^*(V_F-RC_F^{-1}R)c
++ >0.071-0.48(0.31)^2/4-0.008(3/4)>1/20 .
++\]
++On the other hand $C_F^{-1}\ge W^{-1}V_FW^{-1}$. Test on $Rc$,
++use $W^{-1}Rc=c-DRc$ and discard the nonnegative quadratic
++term in $DRc$. This yields
++\[
++ c^*(V_F-RC_F^{-1}R)c
++ \le 2\operatorname{Re}\langle R^{-1}V_Fc,RDRc\rangle
++ \le 2\|R^{-1}V_Fc\|\Delta .
++\]
++The norm is at most $\sqrt3/2+0.2/0.66<6/5$.
++Thus $\Delta>1/48>1/50$ on an interval of length $1/2$ up
++to a null set. Integration proves the claim.
++\end{proof}
++
++The two quantitative obstructions concern sufficient conditions that
++use one comparison operator on several sections. The conditions discard
+ the relation between data arriving at a section and the evolution
+ on the preceding sections. Controlling that relation may permit a
+ sharper estimate. The unrestricted pointwise inequalities
