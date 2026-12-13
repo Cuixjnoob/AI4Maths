@@ -1,0 +1,40 @@
+diff --git old/EVIDENCE.md new/EVIDENCE.md
+index 23d6867c60040f22bb7c4eebe35ed683aea48ce1..3fd45966c3029109127f350f19ea2646466e3a50 100644
+--- old/EVIDENCE.md
++++ new/EVIDENCE.md
+@@ -6,7 +6,7 @@
+ | Lemma 4 and the large-square regime | Section 3.1 derives a lattice bound by a smoothed disk indicator and an explicit estimate for its Fourier transform. The axis terms distinguish open and closed disks. | [verify_square.cpp](../../code/verify_square.cpp) checks 85,766,122 squared-radius intervals. [verify_ritz.py](../../code/verify_ritz.py) checks the initial Bessel bounds and the enclosure of \(\pi\). |
+ | Thin-wall regime | Section 3.2 estimates the strips by a concave quarter-circle sum and the corner counts by midpoint rounding. | No computation is needed in this regime beyond the elementary inequalities given in the text. |
+ | Lemma 5 | Section 4.1 imposes eleven orthogonality constraints and uses the two interchange symmetries at square level 20 to bound the remaining Rayleigh quotients. | [verify_ritz.py](../../code/verify_ritz.py) checks the sine-integral inequalities by rational Taylor bounds. |
+-| Neumann trial spaces | Section 4.2 restricts low-degree polynomials to the frame and compares their mass and energy to fixed forms. The freely placed case uses four outer-square modes. | [Ritz.lean](../../lean/PolyaSquare/Ritz.lean) proves the Schur-complement identity and checks the five pivot counts with exact rational elimination. The Python program independently checks the counts. |
++| Neumann trial spaces | Section 4.2 restricts low-degree polynomials to the frame and compares their mass and energy to fixed forms. The freely placed case uses four outer-square modes. | [FrameMoments.lean](../../lean/PolyaSquare/FrameMoments.lean) identifies the entries with the mass and stiffness integrals. [RitzInertia.lean](../../lean/PolyaSquare/RitzInertia.lean) identifies the positive pivots with the positive inertia, and [RitzTrialSpace.lean](../../lean/PolyaSquare/RitzTrialSpace.lean) constructs the five spaces. [NeumannVariational.lean](../../lean/PolyaSquare/NeumannVariational.lean) verifies their weak gradients and strict energy bounds in the Neumann variational formulation. The Python program independently checks the pivot counts. |
+ | Continuous parameter coverage | Section 5 justifies enclosure, rounding direction and monotonicity for every box. | [verify_square.cpp](../../code/verify_square.cpp) certifies 914,452 aligned leaves and 169,081 free leaves. The run uses no sampled PDE eigenvalues. |
+ | Theorem 3, Dirichlet | Section 6.1 uses subtraction, quarter-ellipse cells for rectangles, and a sharper bound on the square deficit for square holes. | [verify_square.cpp](../../code/verify_square.cpp) checks the additional ratio estimates in Lemma 4. |
+ | Theorem 3, Neumann | Section 6.2 uses a finite-dimensional positive subspace, a trace integral and a frequency-dependent split of hole sizes. Section 6.4 proves compactness for the example with infinitely many holes. | [Ritz.lean](../../lean/PolyaSquare/Ritz.lean) proves all 38 strict inequalities in Section 6.3 with an upper enclosure of \(\pi\). [verify_ritz.py](../../code/verify_ritz.py) independently repeats the rational calculation. |
+diff --git old/main.tex new/main.tex
+index 883823c23607c07fdf5e8564a9ad235bd9c5a4e9..4cacf473e0d3b70ae16e2ba5deb59953bbe5a541 100644
+--- old/main.tex
++++ new/main.tex
+@@ -788,13 +788,15 @@ compact embedding there and restricting to $\Omega$.
+ 
+ \section*{Lean verification}
+ 
+-The Lean companion checks the Schur-complement identity for symmetric
+-elimination, the five rational pivot counts in Section~4, and the strict
+-inequalities for Neumann mode indices 2 through 39 in Section~6.3.
+-Lean's compiled evaluator checks the pivot counts. The lattice
+-ranges and parameter boxes are reproduced by
+-\texttt{code/verify\_square.cpp}. The comparison with the variational
+-counts is supplied by the paper.
++The Lean companion identifies the Ritz matrices with the mass and
++stiffness integrals in Section~4. It proves the change of coordinates
++for Schur elimination and verifies that the five polynomial trial spaces
++have weak gradients and satisfy the strict Rayleigh bounds at the stated
++energies. Lean's compiled evaluator checks the rational pivot counts.
++Lean also verifies the strict inequalities for Neumann mode indices 2
++through 39 in Section~6.3. The paper identifies the variational count
++with the eigenvalue count under compact embedding. The lattice ranges and
++parameter boxes are reproduced by \texttt{code/verify\_square.cpp}.
+ 
+ \begin{thebibliography}{9}
+ \raggedright

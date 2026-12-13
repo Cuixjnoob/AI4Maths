@@ -27,3 +27,10 @@
 - 改动 补记柱体计数的舍入及全长度等价，并记录 Bernstein 多项式的形式化下界。
 - 源码 SHA-256 183bc6e41ce62857b0812793e98129d44c58f138682b4555a630476c99300998 → baafce05baf29930ec2ec98d6f4b2e6281e95002ba398843c60d9a175cb6d31d
 - PDF paper.pdf · SHA-256 24ca5bf999f2424d54de8def7e1877a14f0c1645394e7cdfa35b6b05ca3f7d39
+
+## 2026-12-13T21:57:35+08:00 · interval-spectral-steps
+
+- [20261213-215735038446-interval-spectral-steps.diff](20261213-215735038446-interval-spectral-steps.diff)
+- 改动 核对区间的经典本征模和半阶 Riesz 界，记录柱体在有限支撑系数空间中的变分指标及其与论文谱计数的关系。
+- 源码 SHA-256 baafce05baf29930ec2ec98d6f4b2e6281e95002ba398843c60d9a175cb6d31d → 073d96fbd591d56f5e5a7f106e7775376b437ad5422077d7801e8fc4e7cf1bf8
+- PDF paper.pdf · SHA-256 c1ac775be744ddd3a8991d75b8ab446fdd4fcb4ea419eb9e1c605f3a3e0a07bb

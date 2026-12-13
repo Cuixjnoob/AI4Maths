@@ -12,31 +12,31 @@ public section
 namespace PolyaSquare
 
 /-- One fourth of the integral of a monomial over the centered square frame. -/
-def moment (r : ℚ) (a b : ℕ) : ℚ :=
+@[expose] def moment (r : ℚ) (a b : ℕ) : ℚ :=
   if a % 2 = 1 ∨ b % 2 = 1 then 0
   else (1 - r ^ (a + b + 2)) / ((a + 1) * (b + 1) : ℕ)
 
-def monomials (degree : ℕ) : List (ℕ × ℕ) :=
+@[expose] def monomials (degree : ℕ) : List (ℕ × ℕ) :=
   (List.range (degree + 1)).flatMap fun a ↦ (List.range (degree + 1 - a)).map (a, ·)
 
-def ritzEntry (r threshold : ℚ) (row col : ℕ × ℕ) : ℚ :=
+@[expose] def ritzEntry (r threshold : ℚ) (row col : ℕ × ℕ) : ℚ :=
   let (a, b) := row
   let (c, d) := col
   threshold * moment r (a + c) (b + d) -
     (a * c : ℕ) * moment 0 (a + c - 2) (b + d) -
     (b * d : ℕ) * moment 0 (a + c) (b + d - 2)
 
-def ritzMatrix (r threshold : ℚ) (degree : ℕ) :
+@[expose] def ritzMatrix (r threshold : ℚ) (degree : ℕ) :
     Matrix (Fin (monomials degree).length) (Fin (monomials degree).length) ℚ :=
   fun i j ↦ ritzEntry r threshold ((monomials degree).get i) ((monomials degree).get j)
 
-def schurComplement {K : Type*} [Field K] {n : ℕ}
+@[expose] def schurComplement {K : Type*} [Field K] {n : ℕ}
     (M : Matrix (Fin (n + 1)) (Fin (n + 1)) K) : Matrix (Fin n) (Fin n) K :=
   fun i j ↦ M i.succ j.succ - M i.succ 0 * M 0 j.succ / M 0 0
 
 /-- Symmetric elimination without row exchanges. A zero pivot invalidates
 the certificate. Each Schur complement is stored before continuing. -/
-def pivots : (n : ℕ) → Matrix (Fin n) (Fin n) ℚ → Option (List ℚ)
+@[expose] def pivots : (n : ℕ) → Matrix (Fin n) (Fin n) ℚ → Option (List ℚ)
   | 0, _ => some []
   | n + 1, M =>
       let p := M 0 0
@@ -47,7 +47,7 @@ def pivots : (n : ℕ) → Matrix (Fin n) (Fin n) ℚ → Option (List ℚ)
           Vector.ofFn fun j ↦ S i j
         (pivots n (fun i j ↦ (entries.get i).get j)).map (p :: ·)
 
-def positivePivots (r threshold : ℚ) (degree : ℕ) : Option ℕ :=
+@[expose] def positivePivots (r threshold : ℚ) (degree : ℕ) : Option ℕ :=
   (pivots _ (ritzMatrix r threshold degree)).map fun ps ↦ (ps.filter (0 < ·)).length
 
 /-- The five rational elimination certificates in the order of the Ritz table.
@@ -121,7 +121,7 @@ theorem low_neumann_gap_pi (i : Fin 38) :
   low_neumann_gap i Real.pi (le_trans Real.pi_lt_d20.le (by norm_num))
 
 /-- Quadratic form in the monomial coordinates. -/
-def quadratic {n : ℕ} (M : Matrix (Fin n) (Fin n) ℝ) (x : Fin n → ℝ) : ℝ :=
+@[expose] def quadratic {n : ℕ} (M : Matrix (Fin n) (Fin n) ℝ) (x : Fin n → ℝ) : ℝ :=
   ∑ i, x i * ∑ j, M i j * x j
 
 /-- The elimination step is a real congruence: it separates a single

@@ -43,10 +43,10 @@ multiplicity encoded by `ι`. Square roots of nonpositive gaps are zero. -/
 noncomputable def halfOrder (eigenvalues : ι → ℝ) (E : ℝ) : ℝ :=
   ∑ i, Real.sqrt (E - eigenvalues i)
 
-noncomputable def dirichletCount (eigenvalues : ι → ℝ) (E a : ℝ) : ℕ :=
+@[expose] noncomputable def dirichletCount (eigenvalues : ι → ℝ) (E a : ℝ) : ℕ :=
   ∑ i, (dirichletModes a (E - eigenvalues i)).card
 
-noncomputable def neumannCount (eigenvalues : ι → ℝ) (E a : ℝ) : ℕ :=
+@[expose] noncomputable def neumannCount (eigenvalues : ι → ℝ) (E a : ℝ) : ℕ :=
   ∑ i, (neumannModes a (E - eigenvalues i)).card
 
 /-- Both rounding errors are less than or equal to the number of transverse

@@ -27,3 +27,10 @@
 - 改动 补记五组有理主元、Schur 补恒等式与第 2 至 39 个 Neumann 模态的不等式。
 - 源码 SHA-256 aa81a7cd61d2daf41433c1accf33382908e1fe5a5749d1691252423680d4cbbe → aaef78b80221f199a7d3970bcc9326c228af715781b7b9c27e9567becc674d3f
 - PDF paper.pdf · SHA-256 219e6b235a9a644333daf04cf0381c89d0cf05e00a502edff1830f001db359d6
+
+## 2026-12-13T21:57:35+08:00 · neumann-variational-count
+
+- [20261213-215735038449-neumann-variational-count.diff](20261213-215735038449-neumann-variational-count.diff)
+- 改动 记录 Ritz 矩阵的积分解释、五个多项式试探空间及由弱梯度得到的变分计数下界。
+- 源码 SHA-256 aaef78b80221f199a7d3970bcc9326c228af715781b7b9c27e9567becc674d3f → 0866e060d603f6d0c6577feba9f26bca2b14b468e38d925dc0f479aa0c22783d
+- PDF paper.pdf · SHA-256 4a6b9aea5eddb92734cea988b6e1276b2597ae12eb71f8c032a7d3f3ba1e7871

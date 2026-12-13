@@ -788,13 +788,15 @@ compact embedding there and restricting to $\Omega$.
 
 \section*{Lean verification}
 
-The Lean companion checks the Schur-complement identity for symmetric
-elimination, the five rational pivot counts in Section~4, and the strict
-inequalities for Neumann mode indices 2 through 39 in Section~6.3.
-Lean's compiled evaluator checks the pivot counts. The lattice
-ranges and parameter boxes are reproduced by
-\texttt{code/verify\_square.cpp}. The comparison with the variational
-counts is supplied by the paper.
+The Lean companion identifies the Ritz matrices with the mass and
+stiffness integrals in Section~4. It proves the change of coordinates
+for Schur elimination and verifies that the five polynomial trial spaces
+have weak gradients and satisfy the strict Rayleigh bounds at the stated
+energies. Lean's compiled evaluator checks the rational pivot counts.
+Lean also verifies the strict inequalities for Neumann mode indices 2
+through 39 in Section~6.3. The paper identifies the variational count
+with the eigenvalue count under compact embedding. The lattice ranges and
+parameter boxes are reproduced by \texttt{code/verify\_square.cpp}.
 
 \begin{thebibliography}{9}
 \raggedright
