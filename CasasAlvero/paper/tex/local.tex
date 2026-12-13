@@ -1,0 +1,200 @@
+\section{A distance bound for two prime powers}\label{sec:distance}
+
+In this section $r$ denotes a fixed prime power. The following
+result concerns the degrees $p^s+r$. Its extra hypothesis involves
+the local field containing the roots. For comparison, the case
+$p+1$ with unramified splitting is treated in
+\cite[Proposition~19 and following remark]{clo}. Yu~\cite{yu}
+gives a five-difference bound in degree $p^s+1$ for $p\ge13$.
+Here a second prime controls the number of differences, and our
+splitting criterion involves both residue degree and ramification.
+
+Let $v$ be a valuation on $\overline{\mathbb Q}_p$ with $v(p)=1$.
+We write $\mathcal O$ for its valuation ring and use a bar for reduction
+modulo the maximal ideal. A monic polynomial with at least two distinct
+roots can be normalized by an affine change so that its roots are in
+$\mathcal O$ and at least two of them have different residues.
+
+\begin{theorem}\label{thm:gap}
+Fix $r=\ell^a$, where $\ell$ is prime and $a\geq 1$. Put
+\[
+ B_\ell=\begin{cases}
+ 1&\ell=2,\\
+ 2&\ell=3,\\
+ 3&\ell=7,\\
+ 4&\ell=5,11,\\
+ 5&\ell\geq13.
+ \end{cases}
+ \qquad N=B_\ell r.
+\]
+For all sufficiently large primes $p$ depending only on $r$, let
+$q=p^s$ with $s\geq1$. Suppose a normalized monic polynomial $P$ of degree $q+r$
+over $\overline{\mathbb Q}_p$ shares a root with every proper positive
+derivative. If a residue class contains at least $q$ roots, it contains
+exactly $q$, counted with multiplicity. For any $z$ in that class,
+arrange the valuations of the differences from $z$ to those $q$ roots as
+$d_1\leq\cdots\leq d_q$, including $+\infty$ for a zero difference.
+Then
+\[
+                 d_1+\cdots+d_N\leq s.
+\]
+Such a class necessarily exists if the reduced roots lie in
+$\mathbb F_{p^f}$ for some $f\leq s$.
+In particular a counterexample cannot split over a finite extension
+of $\mathbb Q_p$ of residue degree $f\leq s$ and absolute ramification
+index $e$ with $es<N$.
+\end{theorem}
+
+For example, in degree $p^s+3$ the threshold is $6$, so splitting
+over $\Q_p$ is impossible for $1\le s\le5$ and sufficiently
+large $p$. The theorem does not assert a bound on the splitting
+field of a general polynomial.
+
+We use the normalized derivatives
+\[
+ P_j(X)=\frac{j!}{n!}\,P^{(n-j)}(X)
+       =\sum_{h=0}^j\binom jh a_h X^{j-h},\qquad
+ n=q+r,\quad a_0=1 .
+\]
+All $a_j$ are integral. Indeed, each $P_j$ for $1\leq j\leq n$
+has an integral root, so induction in $j$ gives the assertion.
+We will also use the following transfer principle. If a fixed
+finite system of polynomial equations with rational coefficients has
+no solution over $\overline{\mathbb Q}$, it has none over
+$\overline{\mathbb F}_p$ for all but finitely many primes $p$.
+This follows by clearing denominators in a Nullstellensatz identity
+for $1$. Inequations may be enforced by adjoining inverse variables.
+
+\begin{lemma}\label{lem:balance}
+Write $L=N-1$ and $H_j=\sum_{m=1}^j1/m$, with $H_0=0$.
+Define $\mathcal H(X^j)=H_jX^j$ by linearity.
+Over $\overline{\mathbb Q}$ there are no polynomials
+\[
+ A_j(X)=\sum_{h=0}^j \binom jh u_h X^{j-h}
+ \quad (0\leq j\leq r+L),\qquad u_0=1,\qquad g=A_r,
+\]
+and $b\ne0$ satisfying all of the following conditions.
+\begin{enumerate}
+\item $g(b)=0$.
+\item Each $A_j$ for $1\leq j\leq r+L$ has a zero at $0$ or at
+a root of $g$.
+\item The identity
+\begin{equation}\label{eq:balance}
+ (\mathcal H g)(b)=
+ \sum_{i=1}^{L}\frac{(-1)^{i-1}u_{r+i}}{i\binom{r+i}i b^i}
+\end{equation}
+holds.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Choose an $\ell$-adic valuation. By homogeneity we can scale all
+roots so that the roots of $g$ are integral and one is a unit,
+replacing $A_j(X)$ by $t^{-j}A_j(tX)$ and $b$ by $b/t$ for a root
+$t$ of least valuation. The second condition then gives integral $u_j$
+by induction. Since $r=\ell^a$, reduction gives
+$\bar g=X^r+\bar u_r$. Its roots have a single nonzero residue, equal
+to $\bar b$. Thus $b$ is a unit.
+
+Multiply \eqref{eq:balance} by $r/b^r$. On the left the reduction
+is $1$, as the only term of denominator divisible by $\ell^a$
+in any $H_j$ with $j\leq r$ is $1/r$.
+Put $K=B_\ell-1$. For $i=kr+t$, $0\leq t<r$ and $1\leq i\leq L$,
+Lucas's congruence gives $\binom{r+i}i\equiv k+1\pmod\ell$.
+Here $k\leq K\leq\ell-2$.
+Only the terms with $t=0$ survive, and $K=0$ is already impossible.
+For odd $\ell$, set $\beta_j=\overline{u_{jr}/b^{jr}}$.
+Evaluating $A_{jr}$ at its prescribed root and applying the same
+binomial congruence yields
+\[
+ \beta_0=1,\qquad \beta_1=-1,\qquad
+ \beta_j\in\left\{0,-\sum_{h=0}^{j-1}\binom jh\beta_h\right\}
+ \quad(2\leq j\leq K+1).
+\]
+The reduced identity is
+\[
+               1=\sum_{k=1}^K
+               \frac{(-1)^{k-1}\beta_{k+1}}{k(k+1)} .
+\]
+The following table evaluates one minus the right-hand side over
+the rationals. The same values occur in the four-step calculation
+of Yu~\cite[Section~4, equation~(1)]{yu} in degree $p^s+1$. The four bits select the branches for $j=2,3,4,5$
+in order, with zero selecting the zero branch. Use trailing zeros
+when $K<4$.
+\[
+\begin{array}{c|rrrrrrrr}
+ &0000&0001&0010&0011&0100&0101&0110&0111\\ \hline
+ &1&6/5&3/4&1/5&4/3&8/15&7/4&11/5\\[2pt]
+ &1000&1001&1010&1011&1100&1101&1110&1111\\ \hline
+ &1/2&1/5&3/4&6/5&1/3&8/15&1/4&1/5
+\end{array}
+\]
+For the indicated values of $K$, every applicable entry is an
+$\ell$-adic unit, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gap}]
+Take $p>r+N$ and exclude the finitely many primes from the transfer
+of Lemma~\ref{lem:balance}. Also exclude the finitely many primes
+for which a nontrivial degree-$r$ Casas--Alvero polynomial exists
+in characteristic $p$. The latter exclusion is justified directly.
+In characteristic zero, translate a root to zero and scale the other
+roots to have maximum $\ell$-adic absolute value one. Integrality
+of the normalized coefficients then forces reduction to $X^r$,
+a contradiction. For transfer, normalize two distinct roots to $0,1$
+and introduce the derivative witnesses as variables.
+
+By the binomial digits of $q+r$ we have
+\[
+                   \bar P=X^q R+S,\qquad
+       R=\bar P_r\text{ monic of degree }r,\quad \deg S\leq r.
+\]
+If all roots reduce to $\mathbb F_{p^f}$ with $f\leq s$, write
+$R=DU$ and $S=DV$ with $D$ their monic greatest common divisor
+and let $k=\deg U$. If $k>0$, every root of $T=X^qU+V$ is a
+root of $X^{p^t}U+V$, where $t$ is the remainder of $s$ modulo $f$.
+There are at most $p^t+k$ distinct such roots. A root of multiplicity
+$m$ in $T$ contributes at least $m-1$ to the zero divisor of
+$UT'-U'T=UV'-U'V$. This polynomial is nonzero since $U,V$ are
+coprime and $0<k<p$, and its degree is at most $2k-2$.
+Consequently $q+k\leq p^t+3k-2$, impossible since $p^t\leq q/p$
+and $p>2r$. Hence $k=0$, which gives a root of multiplicity at
+least $q$ in $\bar P$.
+
+Now translate the stated $z$ to zero. The coefficient argument
+still applies. The divisibility of $\bar P$ by $X^q$ forces $S=0$.
+Put $g=R$. For $1\leq j<r$, the polynomial $\bar P_j$ is the
+normalized degree-$j$ derivative of $g$ and has a root in
+$\{0\}\cup Z(g)$. If $g(0)=0$, the good-prime condition in
+degree $r$ gives $g=X^r$, contrary to normalization.
+Thus $g(0)\ne0$ and the specified class has exactly $q$ roots.
+Choose a common root $w$ of $P_r$ and $P$. It is a unit since
+$\bar P_r=g$ and $g(0)\ne0$. Put $b=\bar w$. Suppose
+$d_1+\cdots+d_N>s$. For $N\le i\le q$ the coefficient at
+$X^{q-i}$ in $P$ has valuation greater than $s$, since every product
+of $r+i$ roots involves at least $i$ roots of the distinguished class.
+
+Now expand $(w^{-q}P(w)-P_r(w))/q=0$. For $0\le j\le r$, the
+coefficient at $X^{q+j}$ in $P$ differs from the coefficient at
+$X^j$ in $P_r$ by the multiplicative factor
+\[
+ \frac{\binom{q+r}{r-j}}{\binom r{r-j}}
+ =\prod_{m=j+1}^r(1+q/m)
+ \equiv 1+q(H_r-H_j)\pmod{q^2\mathcal O}.
+\]
+After subtraction and division by $q$ these terms contribute
+$-(\mathcal H g)(b)$ in the residue field since $g(b)=0$.
+For $1\le i\le L$ we have
+\[
+ \overline{q^{-1}\binom{q+r}{r+i}}
+       =\frac{(-1)^{i-1}}{i\binom{r+i}i}
+\]
+by cancelling the factor $q$ in the numerator of the binomial
+coefficient before reduction. The terms of degree $q-i$ for $i\ge N$
+contribute zero. We thus obtain \eqref{eq:balance} with
+$A_j=\bar P_j$, $u_j=\bar a_j$. All witnesses reduce to zero
+or to roots of $g$, giving the excluded system. This proves the
+distance bound.
+Over a splitting field with the stated indices, choose $z$ to be a
+root in the class. Each $d_i\geq 1/e$, so $N\leq es$.
+\end{proof}

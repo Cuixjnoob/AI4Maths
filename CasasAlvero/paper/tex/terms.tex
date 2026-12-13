@@ -1,0 +1,53 @@
+\subsection{Growth of the number of terms away from the roots}
+
+We prove the quantitative part of Theorem~\ref{thm:terms}.
+After translating the chosen point to zero, write
+\[
+  f(X)=\sum_{i\in S}d_i X^{n-i},
+ \qquad 0,n\in S,\quad d_i\ne0,\quad |S|=s.
+\]
+Work in a complex embedding. For each prefix $S\cap[0,j]$ consider
+the maximum of $|d_i|R^{-i}$ over that prefix as $R$ varies over
+the positive real numbers. Let $\mathcal B$ be the union over the
+prefixes of all radii where two or more maximizing terms tie.
+Then $|\mathcal B|\le s-1$. Indeed the first term gives no tie.
+At each insertion the new exponent $i$ is larger than all previous
+ones. The ratio of the new term to the old maximum is the minimum
+of finitely many strictly decreasing positive powers of $1/R$,
+times positive constants. It decreases from infinity to zero,
+so exactly one radius can be added.
+
+For any nonzero root $y$ of $f$, some $R\in\mathcal B$ satisfies
+$|y|/3\le R\le3|y|$. Otherwise the same index $a$ maximizes
+the full expression at both ends of this interval. Comparison at
+the ends shows that, at $|y|$, the ratio of term $i$ to term $a$
+in modulus is at most $3^{-|i-a|}$. The sum of these bounds for
+$i\ne a$ is strictly less than $2\sum_{h\ge1}3^{-h}=1$,
+since the set of indices is finite. This precludes cancellation.
+
+Consider the powers of two $1\le j<n$. Call $j$ exceptional if
+some $i\in S$ satisfies $j/2<i\le j$. These intervals are disjoint,
+so there are at most $s-1$ exceptional indices. For any other $j$,
+take $y=w_j$, necessarily nonzero. Set $\rho=n|y|/j$.
+The magnitudes of the terms of $F_j(y)/y^j$ are
+\[
+ |d_i|\rho^{-i} b_i,\qquad
+ b_i=\prod_{h=0}^{i-1}\frac{1-h/j}{1-h/n},\qquad i\in S,\ i\le j .
+\]
+Each factor of $b_i$ lies in $[1/2,1]$, since $i\le j/2$.
+Some radius $T\in\mathcal B$ for this prefix lies in
+$[\rho/3,6\rho]$. Indeed if the maximizer $a$ were constant
+on this interval, comparison at $\rho/3$ would bound the ratios
+for $i>a$ by $3^{-(i-a)}$ after including the $b_i$.
+For $i<a$ comparison at $6\rho$ gives $6^{-(a-i)}$ before
+multiplication by $b_i/b_a\le2^{a-i}$. The same strict sum bound
+would contradict $F_j(y)=0$.
+
+Combining the two radii gives
+\[
+    \frac{T}{18R}\le\frac nj\le\frac{9T}{R}.
+\]
+The endpoints have ratio $162<2^8$, so at most eight powers
+of two $j$ can use any ordered pair $(T,R)$. Counting all pairs
+and the exceptional indices proves the asserted bound.
+\hfill$\square$

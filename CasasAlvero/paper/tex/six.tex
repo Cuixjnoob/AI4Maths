@@ -1,0 +1,134 @@
+\section{What six distinct roots would require}\label{sec:six}
+
+\begin{proposition}\label{prop:six}
+Suppose a counterexample has exactly six distinct roots. Put $M=\max m_i$
+and $N=n-M$. No three of the roots can supply all witnesses for
+$F_1,\ldots,F_{\min(11,N)}$.
+\end{proposition}
+
+All these witnesses are interior by the supporting-line argument of
+Section~\ref{sec:five}. Six noncollinear points have at most three
+interior points, so the proposition completes Theorem~\ref{thm:five}.
+In the collinear case each of the four interior roots must be the
+unique common root for at least one of the indicated derivatives.
+Otherwise the other three could cover them all.
+
+\begin{proof}[Proof of Proposition~\ref{prop:six}]
+The program \texttt{verify\_six.py} implements both checks.
+
+\smallskip
+\noindent\emph{Small $N$.}
+For $5\le N\le10$ translate a root of multiplicity $M$ to zero.
+Keep the degrees with $n\ge N+2$ satisfying both
+Lemma~\ref{lem:defect} and \eqref{eq:ndigits} for all
+applicable prime powers.
+
+For each remaining $n$ suppose that at most three labels suffice
+for $w_1,\ldots,w_N$. At least one label is nonzero, since
+$a_N\ne0$. Work over a number field and divide by a witness of
+largest absolute value at the prime $1\,000\,000\,007$. Reduce,
+merging labels that coincide and retaining zero as a distinguished
+value whether or not used. At least one nonzero label remains.
+By \eqref{eq:rec}, all coefficients needed below are integral.
+After rescaling, label the nonzero elements in order of first
+appearance by $1,v,w$, omitting those not needed. The words use
+at most three different values including zero if it occurs.
+For every nonzero label $u$ we must have
+\[
+ R(u)=0,\qquad R(X)=\sum_{j=0}^N\binom nj a_j X^{N-j},
+\]
+since $f=X^M R$. For a word with one nonzero label, the check is
+$R(1)\ne0$. With two, the polynomials $R(1),R(v)$ in $v$ are
+coprime. With three, the two polynomials
+\[
+ \operatorname{Res}_v(R(v),R(1)),\qquad
+ \operatorname{Res}_v(R(v),R(w))
+\]
+are coprime in $w$. All these checks are over the prime field and
+exclude common zeros over its algebraic closure. Here are the
+numbers of words tested for \emph{each} retained degree:
+\[
+\begin{array}{c|r|rrr}
+ N&\text{degrees}&1\text{ nonzero}&2\text{ nonzero}&3\text{ nonzero}\\\hline
+ 5&2&31&90&25\\
+ 6&2&63&301&90\\
+ 7&3&127&966&301\\
+ 8&5&255&3025&966\\
+ 9&7&511&9330&3025\\
+ 10&15&1023&28501&9330
+\end{array}
+\]
+
+\smallskip
+\noindent\emph{Large $N$.}
+For $N\ge11$ we have $n\ge13$. The proof of
+Lemma~\ref{lem:four} now rules out five consecutive copies of a
+label, with $\deg D=5$. Normalize the labels in order of first
+appearance to $0,1,u$. If only two occur, take $u$ to be any
+third distinct root. There are $27\,710$ words of length eleven
+on at most three such labels, excluding five consecutive copies.
+As before, form
+\[
+ q_i=p_{i+2}-(1+u)p_{i+1}+u p_i,\qquad
+ V_i=(q_i,q_{i+1},q_{i+2},q_{i+3})\quad(1\le i\le6).
+\]
+The sequence has three nonzero bases. Its leading three-by-three
+minor $\Delta$ from rows $1,2,3$ is nonzero, and every four-row
+determinant is zero. Two further nonzero determinants are
+\[
+ D_c=\det(p_{a+b+2}-c p_{a+b+1})_{0\le a,b\le3}
+ \qquad(c=1,u).
+\]
+Indeed the filter $p_{i+1}-c p_i$, $i\ge1$, leaves the four
+nonzero roots different from $c$.
+
+Use the four-row determinants on rows $1234,2345,3456$,
+adjoining $1235,1236,1256$ if needed. As in
+Section~\ref{sec:five}, remove factors shared with
+$U=u(u-1)\Delta$, using also $D_1D_u$ in $U$ on the extended
+pass. If a determinant required to be nonzero vanishes identically,
+we can already discard the word. Among the equations required to
+vanish, discard identities and clear denominators
+to obtain integer polynomials $A_i(n,u)$. Any equation independent
+of $u$ gives a finite list of integer candidates. Otherwise one
+can take a nonzero pairwise resultant in $u$ and list its
+integer roots $n\ge13$. At every candidate with $U(n,u)$ not
+identically zero, take the gcd of the specialized equations and
+remove all factors shared with $U(n,u)$. A nonzero constant
+excludes every admissible $u$.
+
+We detail an acceleration used in place of expanding most
+resultants. Let $R_{ab}(n)=\operatorname{Res}_u(A_a,A_b)$ for
+two equations of positive $u$-degree. At a solution,
+$n+i\mid R_{ab}(-i)$ for any integer $i$ with $n+i>0$.
+Evaluate the Sylvester determinant at $-i$ with its original
+degrees. For each of nine distinct shifts $i\ge-11$, let $G_i$
+be the nonzero gcd of any selection of such values. Remove all
+powers of the first eight primes from $G_i$ to obtain $H_i$.
+For at least one of the nine shifts,
+\[
+              n+i\mid H_i\lcm_{j\ne i}|i-j|.
+\]
+Indeed each of the eight primes can have a strictly largest
+valuation among the $n+i$ at at most one shift. At a shift left
+over, the valuation for each of the eight primes is attained
+or exceeded elsewhere and so is bounded by that of a difference.
+All other factors divide $H_i$. The program enumerates the
+resulting divisors for every shift and retains only candidates
+passing every divisibility test. If it cannot find nine convenient
+shifts, it uses polynomial elimination directly. The choices of
+shifts and the sizes of intermediate integers only affect which
+calculation is used. The first successful tests were as follows:
+\[
+\begin{array}{l|r}
+ \text{Reason for exclusion}&\text{Words}\\\hline
+ \text{Required nonzero minor vanishes identically}&30\\
+ \text{Univariate equation}&225\\
+ \text{Nine shifts, consecutive minors}&27\,130\\
+ \text{Nine shifts, extended set of minors}&284\\
+ \text{Symbolic resultant}&41\\ \hline
+ \text{Total}&27\,710
+\end{array}
+\]
+This excludes all words.
+\end{proof}

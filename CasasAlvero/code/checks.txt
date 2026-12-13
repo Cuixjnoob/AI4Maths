@@ -1,0 +1,31 @@
+13 December 2026
+CPython 3.12.13, python-flint 0.9.0, macOS 15.6.1 arm64
+
+SHA-256
+3f15509332a917013f81f129e6c2c67645771e70c33e229e38d903ddbabaacb6  check_sparse.py
+701fd2cc5a17100780b02ec90ee7e9b3153ccaa4376b124f960c2333283a5e84  verify_five.py
+34b7a6953368263d3832fd9e6fb40b2be7a7ac13c01df4a9ad103f1cfea61651  verify_six.py
+
+$ python verify_five.py
+Binary words by candidate degrees {(): 145, (54,): 4}
+Ternary words by candidate degrees {(): 52, (15,): 4}
+Defect <= 8, multiplicity lists, full-rank matrices 185 73625
+
+$ python verify_six.py -j 5
+Small 5 2 [((5, 1), 31), ((5, 2), 90), ((5, 3), 25)]
+Small 6 2 [((6, 1), 63), ((6, 2), 301), ((6, 3), 90)]
+Small 7 3 [((7, 1), 127), ((7, 2), 966), ((7, 3), 301)]
+Small 8 5 [((8, 1), 255), ((8, 2), 3025), ((8, 3), 966)]
+Small 9 7 [((9, 1), 511), ((9, 2), 9330), ((9, 3), 3025)]
+Small 10 15 [((10, 1), 1023), ((10, 2), 28501), ((10, 3), 9330)]
+Checked 5000 large words
+Checked 10000 large words
+Checked 15000 large words
+Checked 20000 large words
+Checked 25000 large words
+Large [('extra shifts', 284), ('rank', 30), ('shifts', 27130), ('symbolic', 41), ('univariate', 225)]
+
+$ python check_sparse.py
+Middle cases after Lucas screening: [5831]
+Pairs (n,a): 1440704 final triples tested: 137393
+All finite checks passed.

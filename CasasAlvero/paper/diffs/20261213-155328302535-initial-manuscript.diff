@@ -1,0 +1,2267 @@
+diff --git new/EVIDENCE.md new/EVIDENCE.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..c81ebe71e0e191ef75ad9b5c052ffce8b603b0bf
+--- /dev/null
++++ new/EVIDENCE.md
+@@ -0,0 +1,17 @@
++# Claims and verification
++
++All theorem numbers refer to the [current PDF](../paper.pdf). Sections 2–4 give two separate arguments for finiteness and a strengthening along prime-power progressions. The numerical checks enter only in the root and term exclusions.
++
++| ID | Statement | Evidence and limits |
++|---|---|---|
++| C0 | Full characteristic-zero conjecture | Unproved here. A simultaneous nonzero coefficient must occur by $n-M$ for the actual translates. Theorem 5 gives a different cutoff. See [argument](../notes/argument.md). |
++| C1 | Theorem 1 and Corollary 8 | [Proposition 4](main.tex) uses constructibility and specialization at integral total weight. [Theorem 5 and Lemmas 6–7](recurrence.tex) give the effective estimate. The reduction at each prime dividing $n$ can use a different subset. |
++| C2 | Theorem 9, Corollary 10, Proposition 11 | [Moments](moments.tex). Equations (9)–(12) control the loss in grouping roots. The bound depends on both $m$ and $p$. The ramification estimate concerns normalized polynomials over a local field. |
++| C3 | Theorem 2 and Proposition 14 | [Five-root argument](five.tex) with [verify_five.py](../../code/verify_five.py) and [six-root argument](six.tex) with [verify_six.py](../../code/verify_six.py). The two matrix sizes in the small five-root calculation are 46 rows and 36 columns. In the six-root case the check only assumes three witnesses in the indicated range. |
++| C4 | Theorem 3 | [Sparse case](sparse.tex), Lemmas 16–21 and Theorem 22, with [check_sparse.py](../../code/check_sparse.py) for Proposition 18. The nonroot growth estimate in [terms.tex](terms.tex) uses disjoint dyadic intervals and a bound on changes of the maximal term. |
++| C5 | Proposition 23 | [Auxiliary degrees](arithmetic.tex). Integer determinant, Newton identities and interpolation of an indicator divided by the auxiliary polynomial. |
++| C6 | Theorem 26 | [Two prime powers](local.tex). Lemma 27 and the sixteen rational values calculated by its displayed recurrence. The large-prime threshold from transfer is qualitative. |
++
++[Program outputs and checksums](../../code/checks.txt) · [Environment and reproduction](../../code/README.md) · [Primary sources and locations](../notes/2026-12-13-literature.md)
++
++The proofs and checks are AI-generated. The programs certify only the indicated finite steps. No formal proof or determination of publication priority is claimed.
+diff --git new/arithmetic.tex new/arithmetic.tex
+new file mode 100644
+index 0000000000000000000000000000000000000000..3285588b4dd233746dde9d697f43b159fdce9843
+--- /dev/null
++++ new/arithmetic.tex
+@@ -0,0 +1,162 @@
++\section{Divisibility of sums of multiplicities}\label{sec:arith}
++
++Write $m_i$ for the multiplicities of the distinct roots
++$x_1,\ldots,x_r$ of $f$. Define
++\[
++ W=\lcm\left\{\sum_{i\in I}m_i:
++       \varnothing\ne I\subsetneq\{1,\ldots,r\}\right\}.
++\]
++For different primes we may have to use different subsets $I$.
++The use of $W$ will allow us to combine these choices.
++
++\begin{proposition}\label{prop:div}
++Let $\ell<n$ be a prime power and put $K=r+\ell-1$.
++Suppose a set of $t\ge2$ distinct roots supplies the witnesses
++$w_1,\ldots,w_\ell$ in \eqref{eq:rec}. There is a positive integer
++$D_\ell$, depending only on the labels of these witnesses in the set,
++such that
++\begin{equation}\label{eq:div}
++ n-\ell\mid L_K D_\ell^{\,r} W,\qquad
++ D_\ell\le(2^{\ell+1}\ell!)^{\binom{(t-1)\ell}{t-2}} .
++\end{equation}
++\end{proposition}
++
++The proof uses the degree-$\ell$ polynomial $h=F_\ell$.
++When $p^a\mid n-\ell$, its leading coefficients agree to high
++$p$-adic precision with those of $f$. The determinant $D_\ell$
++measures how close all of the prescribed witnesses can come to
++being roots of $h$.
++
++\subsection{A determinant for the auxiliary degree}
++
++Translate $w_\ell$ to zero. Introduce variables
++$Y_1,\ldots,Y_{t-1}$ for the other members of the witness set.
++Use their prescribed labels and zero in \eqref{eq:rec} to construct
++the formal coefficients $a_j(Y)$ for $j\le\ell$. Each is an
++integer polynomial homogeneous of degree $j$, and $a_\ell=0$.
++Write
++\[
++ R_i(Y)=\sum_{j=0}^\ell\binom\ell j a_j(Y)Y_i^{\ell-j},
++ \qquad 1\le i\le t-1 .
++\]
++If $\ell$ is a power of the prime $q$, then $R_i\equiv Y_i^\ell$
++modulo $q$.
++
++Set $d=(t-1)(\ell-1)+1$. For each monomial $M$ of degree $d$,
++choose the first $i$ with $Y_i^\ell\mid M$ and put the coefficient
++vector of $(M/Y_i^\ell)R_i$ in the row indexed by $M$.
++With the same monomial order on columns, the square matrix is
++the identity modulo $q$. Let $D_\ell$ be the absolute value of
++its nonzero determinant. The adjugate identity gives
++\begin{equation}\label{eq:adj}
++ D_\ell M\in(R_1,\ldots,R_{t-1})\subset\Z[Y_1,\ldots,Y_{t-1}]
++ \quad(\deg M=d).
++\end{equation}
++Let $\|\cdot\|_1$ denote the sum of absolute coefficients. By
++\eqref{eq:rec}, induction gives $\|a_j\|_1\le 2^j j!$, using
++$\sum_{i\ge1}2^{-i}/i!<1$. Hence $\|R_i\|_1\le 2^{\ell+1}\ell!$.
++The matrix has $\binom{d+t-2}{t-2}=\binom{(t-1)\ell}{t-2}$ rows,
++so Hadamard's determinant inequality gives the size bound in
++\eqref{eq:div}.
++
++Fix a prime $p\mid n-\ell$ and use the $p$-adic normalization
++with $w_\ell=0$. If a member of the witness set is a unit, apply
++\eqref{eq:adj} to its $d$th power. All the specialized $R_i$
++are values of $h$ at roots of $f$, and at least one has valuation
++at most $v_p(D_\ell)$. If all members are nonunits, then
++$\bar h=X^\ell$ by \eqref{eq:rec}, so $h$ takes a unit value at
++any unit root of $f$. In either case there is a root $\alpha$ of
++$f$ with
++\begin{equation}\label{eq:b}
++ 0\le b:=v_p(h(\alpha))\le v_p(D_\ell).
++\end{equation}
++
++\subsection{From power sums to a subset of roots}
++
++For a monic polynomial $g$ write $s_k(g)$ for the $k$th power sum
++of its roots, with multiplicity, and set $s_0(g)=\deg g$.
++
++\begin{lemma}\label{lem:compare}
++With the preceding normalization,
++\[
++ v_p\big(s_k(f)-s_k(h)\big)\ge E:=
++ v_p(n-\ell)-\lfloor\log_p K\rfloor
++ \qquad (0\le k\le K).
++\]
++\end{lemma}
++
++\begin{proof}
++The case $k=0$ follows from the degrees. For $1\le i\le K$,
++\[
++ \binom ni-\binom\ell i
++ =\sum_{d=1}^{\min(i,n-\ell)}\binom{n-\ell}d\binom\ell{i-d}.
++\]
++Each summand has valuation at least $E$ by
++$d\binom{n-\ell}d=(n-\ell)\binom{n-\ell-1}{d-1}$.
++For $i\le n$ multiply by $a_i$, which is integral. For $i>n$
++both coefficients are zero. This compares the coefficients at
++distance $i$ from the leading term, using zeros past the constant
++term. Newton's identities express $s_k$ as an integer polynomial
++in the first $k$ such coefficients, so the same estimate holds
++for the power sums.
++\end{proof}
++
++\begin{lemma}\label{lem:cluster}
++Let $I=\{i:v_p(x_i-\alpha)>b\}$, with $b$ as in \eqref{eq:b}.
++Then $I$ is nonempty and proper, and
++\[
++             v_p\left(\sum_{i\in I}m_i\right)\ge E-rb .
++\]
++\end{lemma}
++
++\begin{proof}
++The set contains the index of $\alpha$. Since $h$ has integral
++coefficients, $v_p(h(x_i))=b$ for $i\in I$.
++The root $w_\ell=0$ of $f$ is also a root of $h$, so it is
++outside the set.
++
++We construct a polynomial $B$ of degree at most $r-1$ which
++takes the value $1/h(x_i)$ for $i\in I$ and zero elsewhere
++among the $x_i$. Order the nodes in $I$ first. For any consecutive
++list of $k+1$ nodes the divided difference of these values has
++valuation at least $-(k+1)b$. Here are the details. The bound holds
++at order zero. On a mixed list the endpoint difference has
++valuation at most $b$, so the usual difference quotient and
++induction give the bound. A list lying entirely outside $I$ gives
++zero. For a list $u_0,\ldots,u_k$ in $I$ and $k>0$, use the
++divided-difference product rule on $hB=1$ at these nodes:
++\[
++  h(u_0)B[u_0,\ldots,u_k]=
++      -\sum_{j=1}^k h[u_0,\ldots,u_j]B[u_j,\ldots,u_k].
++\]
++The divided differences of an integral polynomial at integral
++nodes are integral, as follows by successive monic division by
++$X-u_j$. Since $v_p(h(u_0))=b$, induction proves the claim.
++Newton interpolation now gives a coefficient bound of $-rb$ for
++$B$ and hence for $hB$.
++
++The polynomial $hB$ has degree at most $K$. Its sum over the roots
++of $h$ is zero and its sum over the roots of $f$ is
++$\sum_{i\in I}m_i$, with multiplicity in each sum. Apply
++Lemma~\ref{lem:compare} term by term.
++\end{proof}
++
++\begin{proof}[Proof of Proposition~\ref{prop:div}]
++By Lemma~\ref{lem:cluster} and \eqref{eq:b},
++\[
++ v_p(n-\ell)\le v_p(W)+\lfloor\log_p K\rfloor+r v_p(D_\ell).
++\]
++The middle term is $v_p(L_K)$. This proves the divisibility
++simultaneously at every prime. The determinant bound was proved
++above.
++\end{proof}
++
++
++For example, let $J<n$ and take $\mathcal P$ to be the prime powers
++$\ell\le J$ with $\ell\ge2$. Proposition~\ref{prop:div} gives
++\[
++ \lcm_{\ell\in\mathcal P}(n-\ell)
++      \mid W L_{r+J}\prod_{\ell\in\mathcal P}D_\ell^r .
++\]
++Only one copy of $W$ occurs, even if the subsets in
++Lemma~\ref{lem:cluster} vary with the shift and the prime.
+diff --git new/five.tex new/five.tex
+new file mode 100644
+index 0000000000000000000000000000000000000000..6dadeffa65b7c220f1a9285d5c48301c6acf46fa
+--- /dev/null
++++ new/five.tex
+@@ -0,0 +1,200 @@
++\section{Excluding five distinct roots}\label{sec:five}
++
++Write $M=\max_i m_i$ and $N=n-M$. We have $M\ge2$ by the
++condition on $f'$. We first give the reduction for at most four
++roots, following the alternating-witness argument of
++\cite[Theorem~13]{clo}. We then combine a finite rank test
++and a moment calculation to exclude five.
++
++\begin{lemma}\label{lem:defect}
++For any counterexample and any root of multiplicity $n-N$, one has
++$n\mid L_N$.
++\end{lemma}
++\begin{proof}
++Put that root at zero and normalize at $p$ as in
++Section~1. Then $a_k=0$ for $k>N$. If $p^e\mid n$ and $p^e>N$,
++then $p\mid\binom nk$ for $1\le k\le N$, by
++$k\binom nk=n\binom{n-1}{k-1}$. Integrality of the $a_k$
++would give $\bar f=X^n$, which is impossible.
++\end{proof}
++
++\subsection{At most four distinct roots}
++
++For $k\le N$ the order $n-k$
++is at least $M$, so $w_k$ lies in the relative interior of the convex
++hull of the roots. To see this, a zero of the derivative which
++is not inherited from a zero of its parent polynomial is a strictly
++positive weighted average of the distinct parent roots. This follows
++by conjugating the logarithmic derivative equation, with weights
++proportional to the multiplicities divided by squared distances.
++At a boundary point a supporting line therefore allows only the
++inherited zeros until its multiplicity is exhausted. Indeed all
++successive root sets stay in the hull and have the same mean in
++its relative interior, so no such set lies on a supporting line.
++
++If $N\le4$, the conditions $N+2\le n$ and $n\mid L_N$ leave
++only $(N,n)=(3,6),(4,6),(4,12)$. To remove the first two cases,
++we record one further restriction. If $q=p^e\Vert n$ and $2q>N$,
++then
++\begin{equation}\label{eq:ndigits}
++ n/q\equiv1\pmod p .
++\end{equation}
++Indeed, in the normalization of Lemma~\ref{lem:defect},
++$\bar f=X^n+\overline{(n/q)}\,\bar a_q X^{n-q}$ since
++$\binom nq\equiv n/q\pmod p$, by the expansion of
++$(1+T^q)^{n/q}$ in characteristic $p$. A unit root forces
++$\bar a_q\ne0$. A witness for $\bar F_q=X^q+\bar a_q$ is then
++a unit. Substitution in $\bar f$ proves \eqref{eq:ndigits}.
++Take $q=3$ to exclude $n=6$ in this range.
++
++Suppose there are at most four roots. If only one point $b$
++serves as witness for $F_1,\ldots,F_N$, then $F_N=(X-b)^N$.
++A root $a$ of multiplicity $M$ differs from $b$, since
++$f^{(M)}(a)\ne0$. Scale $a,b$ to $0,1$. Integrating $M$ times
++from zero gives $f(1)$ proportional by a nonzero constant to
++$\int_0^1 (1-x)^{M-1}(x-1)^N\,dx\ne0$, a contradiction.
++Thus there must be two distinct interior roots. This requires
++four collinear points.
++
++After an affine change the roots are real. For a real-rooted
++polynomial, Rolle's theorem and degree counting give exactly one
++simple critical point in each gap between distinct roots, and all
++multiple critical points are inherited. Thus every derivative of
++order at least $M$ has simple roots. Consecutive witnesses among
++$w_1,\ldots,w_N$ must differ. Normalize $w_1=0,w_2=1$.
++If $N\ge5$ the forced prefix $01010$ gives
++$F_5=X(X^2-5)^2$ by \eqref{eq:rec}, an impossibility.
++
++For $(N,n)=(4,12)$ we have $F_4=X^4-6X^2+5$. If $a$ is the root
++of multiplicity eight, $f(0)=f(1)=0$ rules out $a=0,1$ since
++$F_4>0$ on $(0,1)$ and the eight integrations start at $a$.
++At $b=0,1$ the integral
++$\int_0^1 t^7 F_4(b+(a-b)t)\,dt$ must vanish. Clearing
++denominators and dividing the second equation by $a-1$ gives
++\[
++ 10a^4-72a^2+75=0,\qquad
++ 33(a-1)^3+144(a-1)^2-352=0 .
++\]
++The resultant is $2\,600\,943\,253\ne0$.
++
++\subsection{Five roots with \texorpdfstring{$N\le8$}{N at most eight}}
++
++Suppose now that there are exactly five distinct roots, so $N\ge4$.
++Take the other four multiplicities in nondecreasing order,
++$1\le b_1\le\cdots\le b_4$, with $N=\sum b_i\le8$.
++For each divisor $n$ of $L_N$ with $n\ge N+b_4$, append $M=n-N$.
++There are 185 lists. For each possible multiplicity of the mean
++root, choose one representative among roots of that multiplicity
++and put it at zero. The equation $\sum m_i x_i=0$ eliminates
++one of the four remaining coordinates, leaving three variables.
++
++Choose the witnesses for $F_2,F_3,F_4$ independently from all five
++labels, allowing repetitions. Put $e_j=[X^{n-j}]f(X)$, with $e_0=1$,
++and $p_j=\sum_i m_i x_i^j$. The three required forms have degrees
++$k=2,3,4$ and are
++\[
++  G_k=\sum_{j=0}^k\binom{n-j}{k-j} e_j w_k^{k-j},
++  \qquad j e_j=-\sum_{a=1}^j e_{j-a}p_a \quad(j\ge1).
++\]
++These are coefficients of $f(w_k+X)$ at degree $n-k$. Form a
++matrix with columns the 36 monomials of degree seven and rows
++the coefficients of all monomial multiples of the $G_k$ of degree
++seven. There are $21+15+10=46$ rows.
++
++For all $73\,625$ choices the matrix has rank 36 modulo
++$1\,000\,000\,007$. The denominators in the elimination and
++Newton identities are units there since $n\le L_8=840$.
++A nonzero maximal minor after reduction is nonzero over $\Q$.
++Thus the three forms generate all monomials of degree seven in
++characteristic zero and have no common zero except the origin.
++The five distinct roots cannot occur.
++
++\subsection{Witnesses for the highest derivatives}
++
++Now $N\ge9$, and hence $n\ge11$. If the five points are noncollinear, at most two roots are interior.
++They must supply at least two labels in $w_1,\ldots,w_9$, by
++the following observation.
++
++\begin{lemma}\label{lem:four}
++No four consecutive witnesses among $w_1,\ldots,w_N$ are equal.
++\end{lemma}
++\begin{proof}
++At a root $b$ of multiplicity $m$, write
++$f(b+X)=X^m H(X)$. Put $D(X)=\prod_{x_i\ne b}(X+b-x_i)$.
++Then $D(0)\ne0$, $\deg D=4$, and $DH'=GH$ for a polynomial $G$
++of degree at most three. Comparing coefficients of $X^j$ expresses
++$(j+1)D(0)[X^{j+1}]H$ through the coefficients of $H$ at
++$j,j-1,j-2,j-3$. Four consecutive zeros among the coefficients
++through degree $\deg H$ would force the leading coefficient to
++vanish. Each witness at $b$ in the stated range gives such a
++coefficient zero at index $n-k-m\ge0$.
++\end{proof}
++
++Normalize the two labels to $0,1$ with $w_1=0$.
++We must test binary words of length nine starting in zero without
++four identical consecutive letters.
++
++If the five points are collinear, take them to be real. The
++three interior roots suffice as an alphabet. As above,
++consecutive witnesses differ. Normalize $w_1=0,w_2=1$ and call
++the third interior point $u$. The same $F_5$ calculation forbids
++the prefix $01010$. We test all remaining words of
++length eight on $0,1,u$, including those omitting $u$.
++
++\subsection{Eliminating the unobserved roots}
++
++For each word of length $l$, compute $a_k$ by \eqref{eq:rec},
++$e_k=\binom nk a_k$, and
++\[
++ p_k=-k e_k-\sum_{j=1}^{k-1} e_j p_{k-j}\quad(1\le k\le l).
++\]
++Use the following filtered sums at $i\ge1$:
++\[
++\begin{array}{c|c|c|c}
++ \text{alphabet}&l&q_i&h\\ \hline
++ 0,1&9&p_{i+1}-p_i&3\\
++ 0,1,u&8&p_{i+2}-(1+u)p_{i+1}+u p_i&2
++\end{array}
++\]
++In each case $q_i$ is a sum $\sum_{b} c_b b^i$ over the $h$
++roots outside the alphabet. All $b$ are distinct and nonzero,
++and $c_b$ is the multiplicity at $b$ times $b-1$ in the first
++case and times $(b-1)(b-u)$ in the second. In particular
++$c_b\ne0$.
++
++Set $V_i=(q_i,\ldots,q_{i+h})$. Let $\Delta$ be the determinant
++of the first $h$ columns of $V_1,\ldots,V_h$, and $A,B$ the
++determinants obtained by appending to these full rows $V_{h+1}$
++and $V_{h+2}$, respectively. The necessary conditions are
++\begin{equation}\label{eq:hankel}
++ \Delta\ne0,\qquad A=B=0 .
++\end{equation}
++Indeed $\Delta$ is a squared Vandermonde determinant times
++$\prod_b c_b b$, and the full rows lie in the span of the $h$
++vectors $(1,b,\ldots,b^h)$. The largest moment needed is $p_l$.
++The computation scales all moments by $l!$ to work over $\Z$.
++
++For the binary words, take the integer roots $n\ge11$ of
++$\gcd(A,B)$ in $\Q[n]$. For the ternary words put
++$U=u(u-1)\Delta$ and divide $A,B$ separately by their gcd
++with $U$ repeatedly until the gcd is constant. Call the results
++$A_*,B_*$. Any solution with $U\ne0$ persists. Take the integer
++roots $n\ge11$ of $\operatorname{Res}_u(A_*,B_*)$. The polynomials
++used to select integer roots are all nonzero. The complete counts
++are
++\[
++\begin{array}{c|r|r|r|r}
++ &\text{words}&\text{no candidate}&
++     \text{only } n=54&\text{only }n=15\\ \hline
++ \text{binary}&149&145&4&0\\
++ \text{ternary}&56&52&0&4
++\end{array}
++\]
++All four binary exceptions have $\Delta(54)=0$.
++In the four ternary exceptions, take the gcd of
++$A_*(15,u)$ and $B_*(15,u)$ and again remove all factors shared
++with $U(15,u)$. In each case only a nonzero constant remains.
++Thus no word satisfies \eqref{eq:hankel} at an admissible point.
++Together with the small-$N$ computation this proves
++the five-root exclusion in Theorem~\ref{thm:five}. Both computations are implemented in
++\texttt{verify\_five.py}.
+diff --git new/local.tex new/local.tex
+new file mode 100644
+index 0000000000000000000000000000000000000000..fd2769a56ffd79cf2607dd0b3a4f0f36e6f82e61
+--- /dev/null
++++ new/local.tex
+@@ -0,0 +1,200 @@
++\section{A distance bound for two prime powers}\label{sec:distance}
++
++In this section $r$ denotes a fixed prime power. The following
++result concerns the degrees $p^s+r$. Its extra hypothesis involves
++the local field containing the roots. For comparison, the case
++$p+1$ with unramified splitting is treated in
++\cite[Proposition~19 and following remark]{clo}. Yu~\cite{yu}
++gives a five-difference bound in degree $p^s+1$ for $p\ge13$.
++Here a second prime controls the number of differences, and our
++splitting criterion involves both residue degree and ramification.
++
++Let $v$ be a valuation on $\overline{\mathbb Q}_p$ with $v(p)=1$.
++We write $\mathcal O$ for its valuation ring and use a bar for reduction
++modulo the maximal ideal. A monic polynomial with at least two distinct
++roots can be normalized by an affine change so that its roots are in
++$\mathcal O$ and at least two of them have different residues.
++
++\begin{theorem}\label{thm:gap}
++Fix $r=\ell^a$, where $\ell$ is prime and $a\geq 1$. Put
++\[
++ B_\ell=\begin{cases}
++ 1&\ell=2,\\
++ 2&\ell=3,\\
++ 3&\ell=7,\\
++ 4&\ell=5,11,\\
++ 5&\ell\geq13.
++ \end{cases}
++ \qquad N=B_\ell r.
++\]
++For all sufficiently large primes $p$ depending only on $r$, let
++$q=p^s$ with $s\geq1$. Suppose a normalized monic polynomial $P$ of degree $q+r$
++over $\overline{\mathbb Q}_p$ shares a root with every proper positive
++derivative. If a residue class contains at least $q$ roots, it contains
++exactly $q$, counted with multiplicity. For any $z$ in that class,
++arrange the valuations of the differences from $z$ to those $q$ roots as
++$d_1\leq\cdots\leq d_q$, including $+\infty$ for a zero difference.
++Then
++\[
++                 d_1+\cdots+d_N\leq s.
++\]
++Such a class necessarily exists if the reduced roots lie in
++$\mathbb F_{p^f}$ for some $f\leq s$.
++In particular a counterexample cannot split over a finite extension
++of $\mathbb Q_p$ of residue degree $f\leq s$ and absolute ramification
++index $e$ with $es<N$.
++\end{theorem}
++
++For example, in degree $p^s+3$ the threshold is $6$, so splitting
++over $\Q_p$ is impossible for $1\le s\le5$ and sufficiently
++large $p$. The theorem does not assert a bound on the splitting
++field of a general polynomial.
++
++We use the normalized derivatives
++\[
++ P_j(X)=\frac{j!}{n!}\,P^{(n-j)}(X)
++       =\sum_{h=0}^j\binom jh a_h X^{j-h},\qquad
++ n=q+r,\quad a_0=1 .
++\]
++All $a_j$ are integral. Indeed, each $P_j$ for $1\leq j\leq n$
++has an integral root, so induction in $j$ gives the assertion.
++We will also use the following transfer principle. If a fixed
++finite system of polynomial equations with rational coefficients has
++no solution over $\overline{\mathbb Q}$, it has none over
++$\overline{\mathbb F}_p$ for all but finitely many primes $p$.
++This follows by clearing denominators in a Nullstellensatz identity
++for $1$. Inequations may be enforced by adjoining inverse variables.
++
++\begin{lemma}\label{lem:balance}
++Write $L=N-1$ and $H_j=\sum_{m=1}^j1/m$, with $H_0=0$.
++Define $\mathcal H(X^j)=H_jX^j$ by linearity.
++Over $\overline{\mathbb Q}$ there are no polynomials
++\[
++ A_j(X)=\sum_{h=0}^j \binom jh u_h X^{j-h}
++ \quad (0\leq j\leq r+L),\qquad u_0=1,\qquad g=A_r,
++\]
++and $b\ne0$ satisfying all of the following conditions.
++\begin{enumerate}
++\item $g(b)=0$.
++\item Each $A_j$ for $1\leq j\leq r+L$ has a zero at $0$ or at
++a root of $g$.
++\item The identity
++\begin{equation}\label{eq:balance}
++ (\mathcal H g)(b)=
++ \sum_{i=1}^{L}\frac{(-1)^{i-1}u_{r+i}}{i\binom{r+i}i b^i}
++\end{equation}
++holds.
++\end{enumerate}
++\end{lemma}
++
++\begin{proof}
++Choose an $\ell$-adic valuation. By homogeneity we can scale all
++roots so that the roots of $g$ are integral and one is a unit,
++replacing $A_j(X)$ by $t^{-j}A_j(tX)$ and $b$ by $b/t$ for a root
++$t$ of least valuation. The second condition then gives integral $u_j$
++by induction. Since $r=\ell^a$, reduction gives
++$\bar g=X^r+\bar u_r$. Its roots have a single nonzero residue, equal
++to $\bar b$. Thus $b$ is a unit.
++
++Multiply \eqref{eq:balance} by $r/b^r$. On the left the reduction
++is $1$, as the only term of denominator divisible by $\ell^a$
++in any $H_j$ with $j\leq r$ is $1/r$.
++Put $K=B_\ell-1$. For $i=kr+t$, $0\leq t<r$ and $1\leq i\leq L$,
++Lucas's congruence gives $\binom{r+i}i\equiv k+1\pmod\ell$.
++Here $k\leq K\leq\ell-2$.
++Only the terms with $t=0$ survive, and $K=0$ is already impossible.
++For odd $\ell$, set $\beta_j=\overline{u_{jr}/b^{jr}}$.
++Evaluating $A_{jr}$ at its prescribed root and applying the same
++binomial congruence yields
++\[
++ \beta_0=1,\qquad \beta_1=-1,\qquad
++ \beta_j\in\left\{0,-\sum_{h=0}^{j-1}\binom jh\beta_h\right\}
++ \quad(2\leq j\leq K+1).
++\]
++The reduced identity is
++\[
++               1=\sum_{k=1}^K
++               \frac{(-1)^{k-1}\beta_{k+1}}{k(k+1)} .
++\]
++The following table evaluates one minus the right-hand side over
++the rationals. The same values occur in the four-step calculation
++of Yu~\cite[Section~4, equation~(1)]{yu} in degree $p^s+1$. The four bits select the branches for $j=2,3,4,5$
++in order, with zero selecting the zero branch. Use trailing zeros
++when $K<4$.
++\[
++\begin{array}{c|rrrrrrrr}
++ &0000&0001&0010&0011&0100&0101&0110&0111\\ \hline
++ &1&6/5&3/4&1/5&4/3&8/15&7/4&11/5\\[2pt]
++ &1000&1001&1010&1011&1100&1101&1110&1111\\ \hline
++ &1/2&1/5&3/4&6/5&1/3&8/15&1/4&1/5
++\end{array}
++\]
++For the indicated values of $K$, every applicable entry is an
++$\ell$-adic unit, a contradiction.
++\end{proof}
++
++\begin{proof}[Proof of Theorem~\ref{thm:gap}]
++Take $p>r+N$ and exclude the finitely many primes from the transfer
++of Lemma~\ref{lem:balance}. Also exclude the finitely many primes
++for which a nontrivial degree-$r$ Casas--Alvero polynomial exists
++in characteristic $p$. The latter exclusion is justified directly.
++In characteristic zero, translate a root to zero and scale the other
++roots to have maximum $\ell$-adic absolute value one. Integrality
++of the normalized coefficients then forces reduction to $X^r$,
++a contradiction. For transfer, normalize two distinct roots to $0,1$
++and introduce the derivative witnesses as variables.
++
++By the binomial digits of $q+r$ we have
++\[
++                   \bar P=X^q R+S,\qquad
++       R=\bar P_r\text{ monic of degree }r,\quad \deg S\leq r.
++\]
++If all roots reduce to $\mathbb F_{p^f}$ with $f\leq s$, write
++$R=DU$ and $S=DV$ with $D$ their monic greatest common divisor
++and let $k=\deg U$. If $k>0$, every root of $T=X^qU+V$ is a
++root of $X^{p^t}U+V$, where $t$ is the remainder of $s$ modulo $f$.
++There are at most $p^t+k$ distinct such roots. A root of multiplicity
++$m$ in $T$ contributes at least $m-1$ to the zero divisor of
++$UT'-U'T=UV'-U'V$. This polynomial is nonzero since $U,V$ are
++coprime and $0<k<p$, and its degree is at most $2k-2$.
++Consequently $q+k\leq p^t+3k-2$, impossible since $p^t\leq q/p$
++and $p>2r$. Hence $k=0$, which gives a root of multiplicity at
++least $q$ in $\bar P$.
++
++Now translate the stated $z$ to zero. The coefficient argument
++still applies. The divisibility of $\bar P$ by $X^q$ forces $S=0$.
++Put $g=R$. For $1\leq j<r$, the polynomial $\bar P_j$ is the
++normalized degree-$j$ derivative of $g$ and has a root in
++$\{0\}\cup Z(g)$. If $g(0)=0$, the good-prime condition in
++degree $r$ gives $g=X^r$, contrary to normalization.
++Thus $g(0)\ne0$ and the specified class has exactly $q$ roots.
++Choose a common root $w$ of $P_r$ and $P$. It is a unit since
++$\bar P_r=g$ and $g(0)\ne0$. Put $b=\bar w$. Suppose
++$d_1+\cdots+d_N>s$. For $N\le i\le q$ the coefficient at
++$X^{q-i}$ in $P$ has valuation greater than $s$, since every product
++of $r+i$ roots involves at least $i$ roots of the distinguished class.
++
++Now expand $(w^{-q}P(w)-P_r(w))/q=0$. For $0\le j\le r$, the
++coefficient at $X^{q+j}$ in $P$ differs from the coefficient at
++$X^j$ in $P_r$ by the multiplicative factor
++\[
++ \frac{\binom{q+r}{r-j}}{\binom r{r-j}}
++ =\prod_{m=j+1}^r(1+q/m)
++ \equiv 1+q(H_r-H_j)\pmod{q^2\mathcal O}.
++\]
++After subtraction and division by $q$ these terms contribute
++$-(\mathcal H g)(b)$ in the residue field since $g(b)=0$.
++For $1\le i\le L$ we have
++\[
++ \overline{q^{-1}\binom{q+r}{r+i}}
++       =\frac{(-1)^{i-1}}{i\binom{r+i}i}
++\]
++by cancelling the factor $q$ in the numerator of the binomial
++coefficient before reduction. The terms of degree $q-i$ for $i\ge N$
++contribute zero. We thus obtain \eqref{eq:balance} with
++$A_j=\bar P_j$, $u_j=\bar a_j$. All witnesses reduce to zero
++or to roots of $g$, giving the excluded system. This proves the
++distance bound.
++Over a splitting field with the stated indices, choose $z$ to be a
++root in the class. Each $d_i\geq 1/e$, so $N\leq es$.
++\end{proof}
+diff --git new/main.tex new/main.tex
+new file mode 100644
+index 0000000000000000000000000000000000000000..63085f85a200760700aa81c480e585eaacb5d180
+--- /dev/null
++++ new/main.tex
+@@ -0,0 +1,231 @@
++\documentclass[11pt]{article}
++\usepackage[T1]{fontenc}
++\usepackage[a4paper,margin=28mm]{geometry}
++\usepackage{amsmath,amssymb,amsthm}
++\usepackage[hidelinks]{hyperref}
++\usepackage{microtype}
++
++\newtheorem{theorem}{Theorem}
++\newtheorem{proposition}[theorem]{Proposition}
++\newtheorem{lemma}[theorem]{Lemma}
++\newtheorem{corollary}[theorem]{Corollary}
++\DeclareMathOperator{\lcm}{lcm}
++\newcommand{\C}{\mathbb C}
++\newcommand{\Z}{\mathbb Z}
++\newcommand{\Q}{\mathbb Q}
++
++\title{Distinct Roots and Sparse Expansions\\
++       in the Casas--Alvero Problem}
++\author{AI-generated mathematical results by ChatGPT 6.3 Astra}
++\date{13 December 2026}
++\hypersetup{pdftitle={Distinct Roots and Sparse Expansions in the Casas-Alvero Problem},
++  pdfauthor={ChatGPT 6.3 Astra (AI-generated mathematical results)}}
++
++\begin{document}
++\maketitle
++\begin{center}
++\small The manuscript and accompanying exact-arithmetic programs
++are AI-generated.
++\end{center}
++
++\begin{abstract}
++Let $f$ be a monic polynomial of degree $n$ in characteristic zero
++sharing a root with each derivative of order $1,\ldots,n-1$.
++If $f$ has $r\ge2$ distinct roots and largest multiplicity $M$, we prove
++\[
++ \log(n-M)=O(r^2\log r),\qquad \log_2\log n\le r+O(\log r).
++\]
++In particular, for any fixed number of distinct roots, only finitely
++many degrees can occur. The first bound follows from a simultaneous
++nonvanishing theorem for Taylor coefficients. Reduction modulo primes
++then constrains the total degree by subset sums of the multiplicities.
++For fixed $m$ and prime $p$ with $p\nmid m$, in degrees $mp^e$
++we obtain the linear bound $r\gg_{m,p} n$ by grouping nearby roots
++and comparing their moments.
++We prove that $r\ge6$, with equality possible only for collinear
++roots. Every Taylor expansion has at least five nonzero terms.
++Away from the roots, their number is at least of order
++$\sqrt{\log n}$. The exclusions for small numbers of roots and
++terms use finite computations in exact arithmetic.
++\end{abstract}
++
++\section{Results and scope}
++
++Let $f$ be a monic polynomial of degree $n>1$ in characteristic zero.
++The Casas--Alvero conjecture asserts that if
++\begin{equation}\label{eq:ca}
++  \deg\gcd(f,f^{(i)})>0 \qquad (1\le i<n),
++\end{equation}
++then $f=(X-a)^n$. Call a polynomial satisfying \eqref{eq:ca}
++with at least two distinct roots a \emph{counterexample}.
++We count roots over an algebraic closure. A \emph{witness} for a
++derivative is a root shared with $f$. The witnesses for different
++derivatives may differ.
++
++\begin{theorem}\label{thm:growth}
++Suppose a counterexample of degree $n$ has $r$ distinct roots and
++largest multiplicity $M$. If $t$ roots supply witnesses for the
++derivatives of orders $M,\ldots,n-1$, then
++\begin{equation}\label{eq:growth}
++ n-M<C(r-1,t),\qquad n\le(n-M)^{2^{r-1}-1},
++\end{equation}
++where $C$ is explicit in Theorem~\ref{thm:common}. In particular,
++\[
++  \log(n-M)=O(rt\log r),\qquad
++  \log_2\log n\le r+O(\log r)
++\]
++with absolute implied constants and $\log$ the natural logarithm.
++\end{theorem}
++
++Along any sequence of counterexamples whose degrees tend to infinity,
++the number of distinct roots must therefore tend to infinity. If
++$M\le n/2$, the first estimate gives the stronger lower bound
++$r\gg\sqrt{\log n/\log\log n}$. When the roots are collinear we also obtain
++$\log(n-M)=O(r\log(t+1))$ by Corollary~\ref{cor:real}.
++In degrees $n=mp^e$ with $p\nmid m$, $m\ge2$ and $p$ prime,
++Theorem~\ref{thm:linear} gives an explicit $c(m,p)>0$ such that
++$r\ge c(m,p)n$ for every $e\ge1$.
++
++\begin{theorem}\label{thm:five}
++Every counterexample has at least six distinct roots. If it has
++exactly six, they are collinear in every complex realization.
++\end{theorem}
++
++\begin{theorem}\label{thm:terms}
++For every counterexample $f$ and every $c$ in an algebraic closure,
++the expansion of $f(c+X)$ has at least five nonzero terms, including
++the leading term. If $f(c)\ne0$ and the expansion has $s$ nonzero
++terms, then
++\[
++ \lfloor\log_2(n-1)\rfloor+1\le(s-1)+8(s-1)^2.
++\]
++\end{theorem}
++
++Graf von Bothmer, Labs, Schicho and van de Woestijne
++\cite{bothmer} proved the conjecture in degrees $p^a$ and $2p^a$
++by reduction to positive characteristic. Castryck, Laterveer and
++Ouna\"ies \cite[Theorem~13]{clo} proved the lower bound of five
++distinct roots. Their article also gives a computation in degree 12.
++Marashdeh \cite[Theorem~5.9]{marashdeh} excluded expansions at the
++mean with at most three nonzero terms. Theorem~\ref{thm:five}
++raises the root bound by one. Theorem~\ref{thm:terms} raises the term
++bound by one and allows an arbitrary centre.
++
++Section~\ref{sec:weights} gives a short proof of finiteness by allowing
++complex multiplicities. Section~\ref{sec:simultaneous} proves the
++quantitative result. Section~\ref{sec:linear} proves the linear
++bound in degrees $mp^e$. Sections~\ref{sec:five}--\ref{sec:six} treat five and six distinct roots.
++Section~\ref{sec:sparse} concerns sparse expansions. The appendix gives
++additional divisibility and root-distance conditions. These results
++leave the conjecture open when both the degree and the number of
++distinct roots are unrestricted.
++
++\subsection{Normalization}
++
++Write
++\begin{equation}\label{eq:appell}
++ f(X)=\sum_{k=0}^n\binom nk a_k X^{n-k},\qquad
++ F_j(X)=\frac{j!}{n!} f^{(n-j)}(X)
++       =\sum_{k=0}^j\binom jk a_k X^{j-k},\qquad a_0=1 .
++\end{equation}
++Thus $F_n=f$ and $F_j'=jF_{j-1}$. We number a witness $w_j$ by
++the \emph{degree} $j$ of $F_j$. For $1\le j<n$ we have
++$f(w_j)=F_j(w_j)=0$. In particular $w_1$ is the mean of the roots with multiplicity. With $w_n$ any
++root of $f$, the equations give the recursion
++\begin{equation}\label{eq:rec}
++ a_j=-\sum_{k=0}^{j-1}\binom jk a_k w_j^{j-k},\qquad 1\le j\le n.
++\end{equation}
++Affine changes of variable, with the leading coefficient restored
++to one, preserve the conditions. A single witness for all derivatives in
++\eqref{eq:ca} would give a pure power by Taylor expansion.
++
++For arguments over $\C$ one may embed the field generated over $\Q$
++by the roots into $\C$. For the arithmetic arguments one can also
++replace a configuration by one over a number field with the same
++multiplicities and witness labels. Write the polynomial as a product
++with the prescribed multiplicities, impose the witness equations, and
++invert the product of all pairwise differences of the distinct roots.
++The weak Nullstellensatz supplies an algebraic point. Any required
++coefficient zeros and nonzeros can be preserved in the same way.
++
++Write $L_a=\lcm(1,\ldots,a)$ for $a\ge1$.
++At a prime $p$ we extend $v_p$, with $v_p(p)=1$, to a splitting
++field. Translate a chosen root to zero and divide the roots by a
++nonzero root of least valuation. All roots are then integral and
++at least one is a unit. By \eqref{eq:rec} all $a_j$ are integral.
++In particular, if $n$ is a power of $p$, reduction gives $\bar f=X^n$,
++contradicting the unit root. We shall use the same argument at
++auxiliary degrees while keeping the original polynomial fixed.
++
++\section{Finitely many degrees for a fixed number of roots}
++\label{sec:weights}
++
++We give a qualitative proof first. The point is to express the
++conditions for all degrees in one fixed affine space.
++
++\begin{proposition}\label{prop:weights}
++Fix $r\ge2$. For distinct $z_1,\ldots,z_r\in\C$ and nonzero
++$m_1,\ldots,m_r\in\C$, consider the equations
++\begin{equation}\label{eq:weight}
++  \prod_{i=1}^r\left([T^k]\prod_{h=1}^r
++        (1+(z_i-z_h)T)^{m_h}\right)=0 \qquad(k=1,2,\ldots).
++\end{equation}
++Powers are expanded at zero by the binomial series.
++The set of values of $S=\sum_h m_h$ on this locus is finite.
++Its positive integers are exactly the degrees of counterexamples
++with $r$ distinct roots.
++\end{proposition}
++
++\begin{proof}
++Every equation is polynomial in the $2r$ variables. Their common
++zero set, intersected with the indicated open conditions, is locally
++closed. Chevalley's constructibility theorem makes its image under
++$S$ a constructible subset of $\C$, hence finite or cofinite.
++
++For positive integral $m_h$ put $f(X)=\prod_h(X-z_h)^{m_h}$.
++The $i$th series is $T^S f(z_i+1/T)$. For $1\le k<S$ its
++coefficient of $T^k$ vanishes precisely when $z_i$ is a witness
++for $F_k$. For $k\ge S$ the coefficient vanishes at every node.
++Thus counterexamples give points of \eqref{eq:weight}.
++
++Conversely, suppose only that $S=n$ is a positive integer.
++Translate the nodes so all $z_i\ne0$, and write
++\[
++  A(T)=\prod_h(1-z_hT)^{m_h}=\sum_{j\ge0}b_jT^j .
++\]
++The $i$th series in \eqref{eq:weight} equals
++$(1+z_iT)^n A(T/(1+z_iT))$. For $k>n$ its coefficient is
++\[
++  \sum_{j=0}^k b_j\binom{n-j}{k-j} z_i^{k-j}.
++\]
++Every summand with $j\le n$ is zero. Inductively, those with
++$n<j<k$ also vanish, leaving $b_k$ for every $i$. Thus $b_k^r=0$
++by \eqref{eq:weight}. This proves that $A$ is a polynomial.
++Its logarithmic derivative
++\[
++  \frac{A'(T)}{A(T)}=\sum_h\frac{m_h}{T-1/z_h}
++\]
++has residue $m_h$ at each of the distinct poles. Each residue is a
++positive integer, the multiplicity of a zero of $A$. We are therefore
++in the integral case already considered. Prime degrees are impossible
++by the preceding normalization argument, so the image misses
++infinitely many positive integers and cannot be cofinite.
++\end{proof}
++
++The conditions on the individual weights are essential. For example,
++the nodes $(0,1,\sqrt2)$ with weights $(\sqrt2-1,1,1)$ satisfy
++\eqref{eq:weight}. The coefficient of $T$ vanishes at $1$, the
++coefficient of $T^2$ vanishes at $\sqrt2$, and the series at $0$
++has degree two. Thus the equations admit positive nonintegral weights.
++
++\input{recurrence}
++\input{moments}
++\input{five}
++\input{six}
++\input{sparse}
++\input{terms}
++\appendix
++\input{arithmetic}
++\input{local}
++\input{references}
++\end{document}
+diff --git new/moments.tex new/moments.tex
+new file mode 100644
+index 0000000000000000000000000000000000000000..f2605fd1c8a9ecec9b1f5df3f3d3c0801d73aba0
+--- /dev/null
++++ new/moments.tex
+@@ -0,0 +1,235 @@
++\section{A linear bound along a prime-power progression}\label{sec:linear}
++
++Fix a prime $p$ and an integer $m\ge2$ prime to $p$. In degrees
++$n=mp^e$ the previous estimates can be strengthened. We do not
++assume that the degree-$m$ problem has a positive answer in
++characteristic $p$. All valuations below have $v(p)=1$.
++
++\begin{theorem}\label{thm:linear}
++Put
++\[
++ J=(m-1)^m,\qquad K=1+m\lfloor\log_p(m-1)\rfloor,\qquad
++ A=4Kp^K,\qquad g=\lceil\log_p(4mJA)\rceil.
++\]
++For a counterexample with $r$ distinct roots in degree $n=mq$,
++where $q=p^e$ and $e\ge1$, we have
++\begin{equation}\label{eq:tower}
++       q < J A p^{K+1+(m-2)g} r .
++\end{equation}
++\end{theorem}
++
++Thus if the degree is multiplied repeatedly by the same prime,
++any counterexamples must retain a positive fraction of the degree
++as distinct roots. The fraction can be very small. The point of
++the proof is that we may choose the scale at which to group the
++roots. We use at most $m$ groups even when many roots have the
++same residue and their pairwise valuations are arbitrarily small.
++
++\subsection{Moments and groups of roots}
++
++Use the normalization of Section~1. Denote the distinct roots by
++$x_i$, their multiplicities by $b_i$, and put
++\[
++   L(P)=\frac{1}{n}\sum_i b_i P(x_i).
++\]
++Then $L(P)$ is integral for every polynomial $P$ with integral
++coefficients. Indeed $f'/n=F_{n-1}$ has integral coefficients,
++so the expansion of $f'/(nf)$ at infinity has integral
++coefficients $L(X^j)$ at $X^{-1-j}$, for all $j\ge0$.
++
++If $1\le j\le q/p^K$ and $w$ is a witness for $F_j$, then
++\begin{equation}\label{eq:smallmoment}
++       v\big(L((X-w)^j)\big)\ge K .
++\end{equation}
++In fact, for $i=1,\ldots,j$ the coefficient $d_i$ of $X^{n-i}$
++in $f(w+X)$ is $\binom ni F_i(w)$ and has valuation at least
++$e-v(i)\ge K$. Also $d_j=0$. Newton's identity, divided by $n$,
++gives
++\[
++ L((X-w)^j)=-\sum_{i=1}^{j-1} d_i L((X-w)^{j-i})-j d_j/n ,
++\]
++which proves \eqref{eq:smallmoment}.
++
++Partition the roots into groups by the equivalence relation
++$v(x_i-x_k)>D$ for some $0\le D<1/r$. For a group $C$ let
++$\mathbf 1_C$ denote its indicator on the roots. Its polynomial
++interpolant of degree at most $r-1$ has coefficients of valuation
++at least $-(r-1)D$. To see this, order the nodes of $C$ first.
++Divided differences of order $k$ on consecutive nodes have valuation
++at least $-kD$ by induction. On a list contained in one part of the
++indicator the positive-order differences vanish. On a mixed list the
++endpoints differ by an element of valuation at most $D$. Newton
++interpolation proves the coefficient estimate.
++
++Consequently $v(L(\mathbf 1_C))\ge-(r-1)D>-1$. Since the value
++is rational it is $p$-integral. In particular
++\begin{equation}\label{eq:groupmass}
++       \sum_{x_i\in C} b_i=q h_C,\qquad
++       h_C\in\Z_{>0},\qquad\sum_C h_C=m .
++\end{equation}
++At $D=0$ there are at least two groups. Every distinct valuation
++of a pairwise difference in $(0,1/r)$ increases the number of
++groups when $D$ reaches that value. There are therefore at most
++$m-2$ such valuations.
++
++We also need the moments inside each group. Choose a representative
++$z_C$ from $C$ and assume all differences within $C$ have valuation
++at least $B>0$. If $t$ is the number of distinct roots in $C$, then
++\begin{equation}\label{eq:insidemoment}
++ v\big(L(\mathbf 1_C(X-z_C)^l)\big)
++ \ge -(r-1)D+\max(0,l-t+1)B\qquad(l\ge0).
++\end{equation}
++The interpolant gives this bound through $l=t-1$. For later
++indices the moments obey the recurrence with characteristic
++polynomial $\prod_{x_i\in C}(Z-(x_i-z_C))$, each distinct root
++taken once. The coefficient at distance $a$ from the leading
++term has valuation at least $aB$, proving the bound by induction.
++
++\subsection{Choosing a scale and returning to index zero}
++
++\begin{proof}[Proof of Theorem~\ref{thm:linear}]
++Suppose that \eqref{eq:tower} fails. For
++$H_0=p^{\lceil\log_p(Ar)\rceil}$ consider the $m-1$ choices
++$H=H_0p^{ag}$, $0\le a\le m-2$. They all satisfy
++\[
++            Ar\le H,\qquad JH\le q/p^K.
++\]
++The intervals
++\[
++   \left(\frac{1}{4mJH},\frac{A}{H}\right)
++\]
++are disjoint and lie in $(0,1/r)$. By the count following
++\eqref{eq:groupmass}, at least one interval contains no valuation
++of a pairwise difference. Fix this $H$ and take
++$D=1/(4mJH)$ and $B=A/H$. The resulting $d$ groups have
++$2\le d\le m$, with valuations at least $B$ inside and at most
++$D$ across groups.
++
++For $1\le u\le J$ put $j=Hu$. If a witness $w$ for $F_j$ lies
++in group $C$, we claim that
++\begin{equation}\label{eq:groupvanish}
++  v\left(\sum_{E\ne C}\frac{h_E}{m}(z_E-z_C)^{Hu}\right)\ge K .
++\end{equation}
++First replace $w$ by $z_C$ in \eqref{eq:smallmoment}, expanding
++the difference by the binomial theorem. Then expand $(X-z_C)^j$
++in powers of $X-z_E$ in each group $E$. In either expansion
++all positive-order terms have valuation at least $K$ after
++applying $L$. Indeed, for $1\le l<H/p^K$,
++\[
++ v\binom jl\ge v(j)-v(l)\ge K+1
++\]
++absorbs the possible loss $(r-1)D<1$ in
++\eqref{eq:insidemoment}. For $l\ge H/p^K$ we have
++$(l-r+1)B\ge 4K-1$, since $rB\le1$. Thus the powers of $w-z_C$
++in the first expansion and the moment estimate
++\eqref{eq:insidemoment} in the second give the required precision.
++The constant terms now give \eqref{eq:groupvanish} by
++\eqref{eq:groupmass}.
++
++For $u\ge0$ put
++\[
++ P_u=\prod_C\left(\sum_{E\ne C}\frac{h_E}{m}
++                         \big((z_E-z_C)^H\big)^u\right).
++\]
++Each factor is integral and for $1\le u\le J$ some factor has
++valuation at least $K$. Expanding gives at most $(d-1)^d\le J$
++exponentials. Their bases are nonzero, of valuations between
++zero and $dHD\le1/(4J)$. Form the monic polynomial with these
++bases as roots, keeping repetitions. Its coefficients are integral
++and its constant term has valuation at most $1/4$. The associated
++recurrence at index zero therefore gives $v(P_0)\ge K-1/4$.
++But
++\[
++ P_0=\prod_C\frac{m-h_C}{m},\qquad
++ v(P_0)\le d\lfloor\log_p(m-1)\rfloor\le K-1,
++\]
++a contradiction. Excluding $E=C$ in \eqref{eq:groupvanish} is
++what makes this last value nonzero.
++\end{proof}
++
++\subsection{Reduction in one step and ramification}
++
++For ordinary residue classes two further conclusions follow. We
++keep the notation of Theorem~\ref{thm:linear}. A normalized
++polynomial over $\overline{\Q}_p$ has integral roots and at least
++two distinct residues.
++
++\begin{corollary}\label{cor:short}
++If $3\le m<p$, then every counterexample in degree $mq$ satisfies
++\[
++                 r>\frac{q}{p(m-2)^{m-1}} .
++\]
++\end{corollary}
++
++\begin{proof}
++Group by residue, so $D=0$. By \eqref{eq:groupmass} we have
++$\bar f=G^q$, with $G$ monic of degree $m$ and $d$ distinct
++roots. Since $\binom{mq}q\equiv m\pmod p$, comparing the
++coefficient of $T^q$ in $f(X+T)$ gives
++$\bar F_{(m-1)q}=(G'/m)^q$. A witness for this derivative
++forces a multiple root of $G$, so $d\le m-1$.
++
++Take the least power $H$ of $p$ with $H\ge r$, and put
++$J_0=(m-2)^{m-1}$. Suppose $HJ_0<q$. For $j=Hu$,
++$1\le u\le J_0$, the proof of \eqref{eq:smallmoment} gives
++positive valuation, since $i<q$ for all $i\le j$. In the two
++binomial expansions leading to \eqref{eq:groupvanish}, only
++indices divisible by $H$ can survive reduction, by Frobenius.
++For every such positive index the corresponding powers of
++$w-z_C$ and the moments in \eqref{eq:insidemoment} have positive
++valuation, since the index is at least $r$. Thus $P_1,\ldots,P_{J_0}$
++all reduce to zero. There are at most $(d-1)^d\le J_0$ bases, all
++units. The same recurrence forces $\bar P_0=0$, impossible
++since $0<m-h_C<p$. Hence $q\le HJ_0<prJ_0$.
++\end{proof}
++
++\begin{proposition}\label{prop:ram}
++Write $a=\lceil\log_p J\rceil$ and $C_*=2(2K+a)p^{2K+a}$.
++If $e\ge K+a$, any normalized counterexample of degree $mq$ over
++$\overline{\Q}_p$ has two roots whose difference has valuation
++strictly between $0$ and $C_*/q$. Consequently the absolute
++ramification index of any finite splitting field over $\Q_p$ is
++greater than $q/C_*$.
++\end{proposition}
++
++\begin{proof}
++Suppose all differences within ordinary residue classes have
++valuation at least $\delta=C_*/q$. For each such class $E$, put
++\[
++ G(X)=\prod_{x_i\in E}(X-x_i)^{b_i},\qquad
++ W=\deg G=q h_E,\qquad U=f/G .
++\]
++Then $G'/n$ is integral. In fact $f'/n=F_{n-1}$ is integral
++and $U$ is invertible modulo $G$ over the valuation ring since
++their resultant is a unit. Reducing $f'=G'U+GU'$ modulo $G$
++proves the assertion, as $\deg G'<W$.
++
++Write $R(T)=T^W G(z_E+1/T)=1+\sum_{i=1}^W d_i T^i$.
++For $1\le i<q$ we have $v(d_i)\ge i\delta$ and
++$v(d_i)\ge e-v(i)\ge1$ by integrality of $G'/n$ and
++$v(W-i)=v(i)$. Hence for $1\le l<q$,
++\[
++ v\big(L(\mathbf 1_E(X-z_E)^l)\big)
++ =v\left(-\frac{l}{n}[T^l]\log R(T)\right)
++ \ge v(l)-e+l\delta/2 .
++\]
++Indeed each product contributing to $[T^l](R-1)^k$ has valuation
++at least $\max(k,l\delta)$, and division by $k$ costs at most
++$k/2$ in valuation.
++
++Set $h=e-K-a$ and $H=p^h$, so $HJ\le q/p^K$. Repeat the
++proof of \eqref{eq:groupvanish} at $D=0$ with $j=Hu$ for
++$1\le u\le J$. The terms with $1\le l<H/p^K$ are controlled
++as before. For $l\ge H/p^K$ the change of centre costs no
++precision because $l\delta\ge2(2K+a)$. In the expansion over
++each class the preceding logarithm estimate, including the
++binomial coefficient, gives a lower bound
++\[
++            h-e+l\delta/2\ge K .
++\]
++Thus $v(P_u)\ge K$ for $1\le u\le J$. All bases are units and
++the recurrence again contradicts $v(P_0)\le K-1$. This proves
++the assertion about differences. In a field of absolute
++ramification index $b$ every positive valuation is at least
++$1/b$, giving the last conclusion.
++\end{proof}
+diff --git new/recurrence.tex new/recurrence.tex
+new file mode 100644
+index 0000000000000000000000000000000000000000..dd0586d3eb5f0c274fb4f31e26eee9576d2bdc6d
+--- /dev/null
++++ new/recurrence.tex
+@@ -0,0 +1,276 @@
++\section{A common nonzero coefficient near the leading end}
++\label{sec:simultaneous}
++
++Consider $t$ complex polynomials, each with constant term one
++and $d$ distinct zeros. We prove that, if their degrees are large
++enough, some positive index near zero has a nonzero coefficient
++in all of them. Only the number of distinct zeros enters the bound,
++not their multiplicities.
++
++\begin{theorem}\label{thm:common}
++Let $d,t\ge1$ and put
++\[
++ L=d^t,\qquad B=(2t)^{dt/2},\qquad
++ C(d,t)=BL+t d B^2 L^{d+1}.
++\]
++For $1\le i\le t$ let
++\[
++ P_i(T)=\prod_{a=1}^d (1-\lambda_{ia}T)^{m_{ia}}
++       =\sum_{k\ge0} c_{ik}T^k ,
++\]
++where $m_{ia}$ are positive integers and the $\lambda_{ia}$
++are nonzero and distinct within each row $i$.
++If $\min_i\deg P_i\ge C(d,t)$, there is an integer
++$1\le k\le C(d,t)$ with $\prod_i c_{ik}\ne0$.
++\end{theorem}
++
++The coefficients obey recurrences with rational functions of the
++index as coefficients. At infinity these recurrences have constant
++coefficients. We first choose a step $H$ so that products of
++exponential sums from the limiting recurrences cannot vanish
++identically. Taking every $H$th term may merge several eigenvalues.
++We keep track of the actual dimension of the sampled recurrence
++before using its limit.
++
++\subsection{A step separating products}
++
++\begin{lemma}\label{lem:step}
++For the array in Theorem~\ref{thm:common} there is an integer
++$1\le H\le B$ and a real number $w_{ia}$ attached to each entry
++with the following two properties.
++\begin{enumerate}
++\item Within row $i$, the weights of two entries are equal if
++and only if their $H$th powers are equal.
++\item If $\prod_i\lambda_{ia_i}^H=\prod_i\lambda_{ib_i}^H$, then
++$\sum_i w_{ia_i}=\sum_i w_{ib_i}$.
++\end{enumerate}
++\end{lemma}
++
++\begin{proof}
++Let $e_{ia}$ be the standard basis of $\Z^{dt}$, and let
++$\chi:\Z^{dt}\to\C^*$ send $e_{ia}$ to $\lambda_{ia}$.
++Let $\mathcal V$ consist of all differences
++$\sum_i(e_{ia_i}-e_{ib_i})$, including differences in a single
++row. Their Euclidean lengths are at most $\sqrt{2t}$.
++
++Start with the zero lattice $D$ and $H=1$. Maintain
++$D=\Z^{dt}\cap\operatorname{span}_{\Q}D$ and $\chi^H=1$ on $D$.
++If some $v\in\mathcal V\setminus D$ satisfies $\chi(v)^H=1$, put
++\[
++ D'=\Z^{dt}\cap\operatorname{span}_{\Q}(D,v),\qquad
++ h=[D':D+\Z v].
++\]
++Replace $D,H$ by $D',hH$. The new character is trivial on $D'$
++because $hD'\subseteq D+\Z v$. Each step increases the rank.
++After selecting vectors $v_1,\ldots,v_s$, the current $H$ equals
++$[D:\sum_j\Z v_j]$ by multiplicativity of indices, since each
++new vector is independent of the previous ones. This index is at
++most the Euclidean volume of their parallelepiped. Indeed the
++covolume of $D$ in its span is at least one by the integer minors
++of any basis matrix. Hence $H\le(2t)^{s/2}\le B$.
++
++At termination, for $v\in\mathcal V$ the condition $\chi(v)^H=1$
++is equivalent to $v\in D$. Choose a linear functional on
++$\mathbb R^{dt}$ vanishing on $D$ and nonzero on every vector of
++$\mathcal V\setminus D$. This is possible by avoiding finitely
++many proper hyperplanes, since an integral vector in the real span
++of $D$ lies in $D$. The values on the $e_{ia}$ are the required
++weights.
++\end{proof}
++
++In particular, suppose $E_i(s)$ are nonzero exponential polynomials
++in $s\ge0$ with bases among $\lambda_{ia}^H$. Combine equal bases
++in each row and discard zero polynomial coefficients. In each row
++there is a unique remaining base of maximum weight. Their product
++has a nonzero polynomial coefficient in $\prod_i E_i(s)$, since
++any other choice has strictly smaller total weight. Distinct
++nonzero bases with polynomial coefficients are linearly independent
++as sequences. For example, powers of the shift minus each unwanted
++base kill its summand and act invertibly on the other summands
++of bounded polynomial degree. Thus $\prod_i E_i$ is not identically
++zero.
++
++\subsection{Sampling a recurrence}
++
++Suppress the row index $i$ and write $D=\deg P$ in this subsection.
++Set
++\[
++ A(T)=\prod_a(1-\lambda_aT)=\sum_{j=0}^d A_jT^j,\qquad
++ G(T)=A(T)P'(T)/P(T)=\sum_{j=0}^{d-1}G_jT^j .
++\]
++Put $c_j=0$ for $j<0$. Comparing coefficients in $AP'=GP$ gives
++\begin{equation}\label{eq:coeff-rec}
++ k c_k=\sum_{j=1}^d(G_{j-1}-(k-j)A_j)c_{k-j}\qquad(k\ge1).
++\end{equation}
++For $Y(k)=(c_k,\ldots,c_{k-d+1})^{\mathsf T}$ let
++$T(X)$ be the rational matrix defined by
++$Y(k+1)=T(k)Y(k)$ via \eqref{eq:coeff-rec}.
++Its first row has denominator $X+1$ and linear numerators.
++The other rows shift the coordinates.
++Since $G_{d-1}=DA_d$, the coefficient of $c_{k-d}$ on the
++right of \eqref{eq:coeff-rec} is $A_d(D+d-k)$.
++In particular all transitions from $Y(0)$ up to $Y(D)$ are
++invertible. The limit $T(\infty)$ has characteristic polynomial
++$Z^d A(1/Z)=\prod_a(Z-\lambda_a)$.
++
++Let $K=\C(X)$, set $T_H(X)=T(X+H-1)\cdots T(X)$, and define
++on row vectors
++\[
++ \Phi(v)(X)=v(X+H)T_H(X),\qquad U_s=\Phi^s(1,0,\ldots,0).
++\]
++The map is invertible and semilinear for the shift of $K$, so $U_s$
++is defined for all integers $s$. For nonnegative $s$,
++$U_s(k)Y(k)=c_{k+Hs}$. The same identity holds for negative $s$
++when $0\le k+Hs\le k\le D$, by the invertibility just proved.
++The space $V=\operatorname{span}_K\{U_s:s\ge0\}$ contains all
++negative rows as well. Indeed $\Phi(V)\subseteq V$ and the two
++spaces have the same dimension.
++
++\begin{lemma}\label{lem:limit}
++If the rows indexed by $S\subseteq\{0,\ldots,L-1\}$ do not span
++$V$ over $K$, there is a nonzero sequence $E(s)$ vanishing on $S$
++of the form $\ell_0(M^s u)$, where $M$ is an invertible complex
++matrix of size at most $d$ with eigenvalues among $\lambda_a^H$,
++$u$ is a column vector and $\ell_0$ is a linear functional.
++\end{lemma}
++
++\begin{proof}
++Let $\mathcal O\subset K$ be the ring of rational functions regular
++at infinity, with uniformizer $z=1/X$. The shift $X\mapsto X+H$
++preserves this ring and acts trivially on the residue field.
++All $U_s$ for $s\ge0$ are regular at infinity. Their
++$\mathcal O$-span $\Lambda\subseteq\mathcal O^d$ is free of
++rank $b=\dim_K V$, since $\mathcal O$ is a discrete valuation ring.
++The map $\Phi$ preserves $\Lambda$ and induces a complex linear
++operator $M$ on $\Lambda/z\Lambda$. This vector space has
++dimension $b$ and is spanned by the orbit of the class $u$ of $U_0$.
++
++To check the spectrum, let $Q$ be the characteristic polynomial
++of $T(\infty)^H$. On each quotient
++$z^j\mathcal O^d/z^{j+1}\mathcal O^d$, $j\ge0$, the action of
++$\Phi$ is right multiplication by $T(\infty)^H$, since
++$(X+H)^{-j}=z^j+O(z^{j+1})$. Thus $Q(\Phi)$ raises the order
++of vanishing by at least one. For sufficiently large $a$,
++\[
++ Q(\Phi)^a\Lambda\subseteq\Lambda\cap z^a\mathcal O^d
++                 \subseteq z\Lambda .
++\]
++For the last inclusion, solve for the coordinates in a lattice
++basis using any nonzero $b$-rowed minor of its basis matrix.
++Its inverse has a fixed finite pole order at infinity. It follows
++that $Q(M)^a=0$. All eigenvalues of $M$ are therefore among the
++nonzero $\lambda_a^H$.
++
++If the indicated classes spanned the quotient, $b$ of them would
++have a unit determinant in the lattice basis, so the corresponding
++rows would span $V$. Choose a nonzero functional $\ell_0$ killing
++those classes. It does not kill the entire orbit of $u$, proving
++the assertion.
++\end{proof}
++
++\subsection{A simultaneous index}
++
++\begin{proof}[Proof of Theorem~\ref{thm:common}]
++Choose $H$ from Lemma~\ref{lem:step}. For each row $i$ use the
++construction above, with spaces $V_i$ of dimensions $b_i\le d$.
++For any partition of $0,\ldots,L-1$ into labelled sets
++$S_1,\ldots,S_t$, at least one $S_i$ spans $V_i$ through its
++corresponding rows. Otherwise Lemma~\ref{lem:limit} gives
++sequences $E_i(s)$ with product zero on that whole interval.
++Each sequence is an exponential polynomial by Jordan normal
++form. Their product is a matrix coefficient of the tensor product
++of the $M_i$, of size at most $d^t=L$. By Cayley--Hamilton its
++first $L$ zeros force it to vanish identically, contradicting
++the maximum-weight argument after Lemma~\ref{lem:step}.
++
++We now specialize the rational rows at an integer $k$. For each
++$i$ and each choice of $b_i$ rows among the first $L$ spanning
++$V_i$, choose one nonzero $b_i$-rowed minor. Clearing each row by
++$\prod_{j=1}^{HL}(X+j)$ gives polynomial entries of degree at most
++$HL$, by the transition formula. Thus the chosen minors together
++exclude at most
++\[
++ \sum_i \binom L{b_i} b_i HL\le t d H L^{d+1}
++\]
++nonnegative integer values of $k$. Take a positive multiple of $H$
++outside this exceptional set with
++$k\le H(1+t d H L^{d+1})$. Then
++$k+H(L-1)\le C(d,t)$.
++
++If the theorem fails, assign each $s=0,\ldots,L-1$ to a row $i$
++with $c_{i,k+Hs}=0$. Some $S_i$ spans $V_i$. The corresponding
++specialized basis rows kill $Y_i(k)$. Since $H\mid k$, the row
++$U_{-k/H}$ belongs to $V_i$ and is regular at $k$, as
++$k\le\deg P_i$. It remains in the span of the basis after
++specialization, by solving with the chosen nonvanishing minor.
++Hence it too kills $Y_i(k)$. This gives $c_{i0}=0$, contradicting
++$P_i(0)=1$.
++\end{proof}
++
++\subsection{The degree and the largest multiplicity}
++
++\begin{proof}[Proof of Theorem~\ref{thm:growth}]
++Let $M$ be the largest multiplicity and $N=n-M$. At each of the
++$t$ witness roots $x_i$ take
++\[
++ P_i(T)=T^n f(x_i+1/T)=\prod_{a\ne i}(1+(x_i-x_a)T)^{m_a}.
++\]
++Here $d=r-1$ and $\deg P_i=n-m_i\ge N$. The coefficient of $T^k$
++is $f^{(n-k)}(x_i)/(n-k)!$. At every index $1\le k\le N$
++one polynomial has this coefficient zero. Thus
++$N<C(r-1,t)$ by Theorem~\ref{thm:common}.
++
++Number the root of multiplicity $M$ last. For each prime power
++$p^e\Vert n$, put that root at zero and normalize $p$-adically.
++Since $p\mid\binom nk$ whenever $p^e\nmid k$, the reduction of
++$f$ is a polynomial in $X^{p^e}$. Every root in the residue field
++has multiplicity divisible by $p^e$. At least one nonzero residue
++occurs, and the multiplicity there is the sum of the multiplicities
++of some nonempty subset of the other $r-1$ roots. Consequently
++\begin{equation}\label{eq:subset-degree}
++ n\ \bigm|\ \lcm_{\varnothing\ne I\subseteq\{1,\ldots,r-1\}}
++                   \left(\sum_{i\in I}m_i\right),
++ \qquad n\le N^{\,2^{r-1}-1}.
++\end{equation}
++Now $\log C(r-1,t)=O(rt\log r)$ since $t\le r$.
++Taking logarithms in \eqref{eq:subset-degree} proves the bound.
++\end{proof}
++
++The number of distinct subset sums in \eqref{eq:subset-degree}
++can matter more than their sizes. For example, if the remaining
++$r-1$ roots have $u$ different multiplicities occurring
++$b_1,\ldots,b_u$ times, there are at most
++$\prod_i(1+b_i)-1$ nonempty sums. For fixed $u$ this gives
++$\log n=O_u(r^{u+2}\log r)$. If all $r-1$ multiplicities are
++equal to $m$, the lcm is exactly $mL_{r-1}$ and
++$\log n=O(r^2\log r)$.
++
++\begin{corollary}\label{cor:real}
++In the setting of Theorem~\ref{thm:growth}, if the roots are
++collinear in a complex embedding, then
++$\log(n-M)=O(r\log(t+1))$.
++\end{corollary}
++
++\begin{proof}
++Make the roots real by an affine transformation. In the proof of
++Theorem~\ref{thm:common} use $H=2$ and $L=t(d-1)+1$, where
++$d=r-1$. We verify that every partition still gives a spanning
++set of rows for some $i$.
++
++All the bases of the sequences in Lemma~\ref{lem:limit} are now
++positive. Each nonzero sequence has at most $d-1$ distinct zeros
++on the nonnegative integers. Indeed its expression from Jordan
++normal form extends to a sum of $e^{a x}P_a(x)$ with distinct
++real $a$ and $\sum_a(1+\deg P_a)\le d$, summing only over nonzero
++terms. Take a nonzero real or imaginary part. Divide by one
++exponential and differentiate. The sum of the degree counts drops
++by at least one. Rolle's theorem and induction give the bound,
++with the constant case immediate. Thus $t$ such zero sets cannot
++cover $L$ indices.
++
++The specialization argument now excludes at most
++$2tdL\max_{1\le b\le d}\binom Lb$ starting indices. Since
++$d\le L\le td$, we have $\binom Lb\le(eL/b)^b\le(et)^d$.
++The same choice of an even starting index gives
++$N=n-M<2L+4tdL(et)^d$, as required.
++\end{proof}
+diff --git new/references.tex new/references.tex
+new file mode 100644
+index 0000000000000000000000000000000000000000..333209793d526d3129ad38fc69374080be7bbd3c
+--- /dev/null
++++ new/references.tex
+@@ -0,0 +1,39 @@
++\begin{thebibliography}{9}
++\raggedright
++\bibitem{bothmer}
++H.-C. Graf von Bothmer, O. Labs, J. Schicho and C. van de Woestijne,
++\emph{The Casas-Alvero conjecture for infinitely many degrees},
++J. Algebra \textbf{316} (2007), 224--230.
++\href{https://arxiv.org/abs/math/0605090v2}{arXiv:math/0605090v2}.
++
++\bibitem{clo}
++W. Castryck, R. Laterveer and M. Ouna\"ies,
++\emph{Constraints on counterexamples to the Casas-Alvero conjecture,
++and a verification in degree 12},
++Math. Comp. \textbf{83} (2014), 3017--3037.
++\href{https://arxiv.org/abs/1208.5404v1}{arXiv:1208.5404v1}.
++
++\bibitem{marashdeh}
++M. F. Marashdeh,
++\emph{A descent-set obstruction for the Casas-Alvero conjecture},
++preprint (2026).
++\href{https://arxiv.org/abs/2608.14726v1}{arXiv:2608.14726v1}.
++
++\bibitem{sparse-schoenfeld}
++L. Schoenfeld, \emph{Sharper bounds for the Chebyshev functions
++$\theta(x)$ and $\psi(x)$. II}, Math. Comp. \textbf{30}
++(1976), 337--360.
++\href{https://doi.org/10.1090/S0025-5718-1976-0457374-X}{doi:10.1090/S0025-5718-1976-0457374-X}.
++
++\bibitem{vdrocca}
++W. Van Doorn and S. Rocca,
++\emph{Partial progress on Erd\H{o}s Problem \#699},
++\href{https://www.overleaf.com/read/ywsndhgyrzsx}{public manuscript}
++(2026).
++
++\bibitem{yu}
++Y. Yu, \emph{The Casas--Alvero conjecture in degree $p^s+1$:
++valuation-sum bounds and low-ramification exclusions},
++preprint (4 December 2026).
++\href{https://doi.org/10.5281/zenodo.24812966}{doi:10.5281/zenodo.24812966}.
++\end{thebibliography}
+diff --git new/six.tex new/six.tex
+new file mode 100644
+index 0000000000000000000000000000000000000000..8bac0fc0e756a7094c936bc9fdeb68ba118c870a
+--- /dev/null
++++ new/six.tex
+@@ -0,0 +1,134 @@
++\section{What six distinct roots would require}\label{sec:six}
++
++\begin{proposition}\label{prop:six}
++Suppose a counterexample has exactly six distinct roots. Put $M=\max m_i$
++and $N=n-M$. No three of the roots can supply all witnesses for
++$F_1,\ldots,F_{\min(11,N)}$.
++\end{proposition}
++
++All these witnesses are interior by the supporting-line argument of
++Section~\ref{sec:five}. Six noncollinear points have at most three
++interior points, so the proposition completes Theorem~\ref{thm:five}.
++In the collinear case each of the four interior roots must be the
++unique common root for at least one of the indicated derivatives.
++Otherwise the other three could cover them all.
++
++\begin{proof}[Proof of Proposition~\ref{prop:six}]
++The program \texttt{verify\_six.py} implements both checks.
++
++\smallskip
++\noindent\emph{Small $N$.}
++For $5\le N\le10$ translate a root of multiplicity $M$ to zero.
++Keep the degrees with $n\ge N+2$ satisfying both
++Lemma~\ref{lem:defect} and \eqref{eq:ndigits} for all
++applicable prime powers.
++
++For each remaining $n$ suppose that at most three labels suffice
++for $w_1,\ldots,w_N$. At least one label is nonzero, since
++$a_N\ne0$. Work over a number field and divide by a witness of
++largest absolute value at the prime $1\,000\,000\,007$. Reduce,
++merging labels that coincide and retaining zero as a distinguished
++value whether or not used. At least one nonzero label remains.
++By \eqref{eq:rec}, all coefficients needed below are integral.
++After rescaling, label the nonzero elements in order of first
++appearance by $1,v,w$, omitting those not needed. The words use
++at most three different values including zero if it occurs.
++For every nonzero label $u$ we must have
++\[
++ R(u)=0,\qquad R(X)=\sum_{j=0}^N\binom nj a_j X^{N-j},
++\]
++since $f=X^M R$. For a word with one nonzero label, the check is
++$R(1)\ne0$. With two, the polynomials $R(1),R(v)$ in $v$ are
++coprime. With three, the two polynomials
++\[
++ \operatorname{Res}_v(R(v),R(1)),\qquad
++ \operatorname{Res}_v(R(v),R(w))
++\]
++are coprime in $w$. All these checks are over the prime field and
++exclude common zeros over its algebraic closure. Here are the
++numbers of words tested for \emph{each} retained degree:
++\[
++\begin{array}{c|r|rrr}
++ N&\text{degrees}&1\text{ nonzero}&2\text{ nonzero}&3\text{ nonzero}\\\hline
++ 5&2&31&90&25\\
++ 6&2&63&301&90\\
++ 7&3&127&966&301\\
++ 8&5&255&3025&966\\
++ 9&7&511&9330&3025\\
++ 10&15&1023&28501&9330
++\end{array}
++\]
++
++\smallskip
++\noindent\emph{Large $N$.}
++For $N\ge11$ we have $n\ge13$. The proof of
++Lemma~\ref{lem:four} now rules out five consecutive copies of a
++label, with $\deg D=5$. Normalize the labels in order of first
++appearance to $0,1,u$. If only two occur, take $u$ to be any
++third distinct root. There are $27\,710$ words of length eleven
++on at most three such labels, excluding five consecutive copies.
++As before, form
++\[
++ q_i=p_{i+2}-(1+u)p_{i+1}+u p_i,\qquad
++ V_i=(q_i,q_{i+1},q_{i+2},q_{i+3})\quad(1\le i\le6).
++\]
++The sequence has three nonzero bases. Its leading three-by-three
++minor $\Delta$ from rows $1,2,3$ is nonzero, and every four-row
++determinant is zero. Two further nonzero determinants are
++\[
++ D_c=\det(p_{a+b+2}-c p_{a+b+1})_{0\le a,b\le3}
++ \qquad(c=1,u).
++\]
++Indeed the filter $p_{i+1}-c p_i$, $i\ge1$, leaves the four
++nonzero roots different from $c$.
++
++Use the four-row determinants on rows $1234,2345,3456$,
++adjoining $1235,1236,1256$ if needed. As in
++Section~\ref{sec:five}, remove factors shared with
++$U=u(u-1)\Delta$, using also $D_1D_u$ in $U$ on the extended
++pass. If a determinant required to be nonzero vanishes identically,
++we can already discard the word. Among the equations required to
++vanish, discard identities and clear denominators
++to obtain integer polynomials $A_i(n,u)$. Any equation independent
++of $u$ gives a finite list of integer candidates. Otherwise one
++can take a nonzero pairwise resultant in $u$ and list its
++integer roots $n\ge13$. At every candidate with $U(n,u)$ not
++identically zero, take the gcd of the specialized equations and
++remove all factors shared with $U(n,u)$. A nonzero constant
++excludes every admissible $u$.
++
++We detail an acceleration used in place of expanding most
++resultants. Let $R_{ab}(n)=\operatorname{Res}_u(A_a,A_b)$ for
++two equations of positive $u$-degree. At a solution,
++$n+i\mid R_{ab}(-i)$ for any integer $i$ with $n+i>0$.
++Evaluate the Sylvester determinant at $-i$ with its original
++degrees. For each of nine distinct shifts $i\ge-11$, let $G_i$
++be the nonzero gcd of any selection of such values. Remove all
++powers of the first eight primes from $G_i$ to obtain $H_i$.
++For at least one of the nine shifts,
++\[
++              n+i\mid H_i\lcm_{j\ne i}|i-j|.
++\]
++Indeed each of the eight primes can have a strictly largest
++valuation among the $n+i$ at at most one shift. At a shift left
++over, the valuation for each of the eight primes is attained
++or exceeded elsewhere and so is bounded by that of a difference.
++All other factors divide $H_i$. The program enumerates the
++resulting divisors for every shift and retains only candidates
++passing every divisibility test. If it cannot find nine convenient
++shifts, it uses polynomial elimination directly. The choices of
++shifts and the sizes of intermediate integers only affect which
++calculation is used. The first successful tests were as follows:
++\[
++\begin{array}{l|r}
++ \text{Reason for exclusion}&\text{Words}\\\hline
++ \text{Required nonzero minor vanishes identically}&30\\
++ \text{Univariate equation}&225\\
++ \text{Nine shifts, consecutive minors}&27\,130\\
++ \text{Nine shifts, extended set of minors}&284\\
++ \text{Symbolic resultant}&41\\ \hline
++ \text{Total}&27\,710
++\end{array}
++\]
++This excludes all words.
++\end{proof}
+diff --git new/sparse.tex new/sparse.tex
+new file mode 100644
+index 0000000000000000000000000000000000000000..383ae1a5cf6bdf9f7e9289f080c11265287ac433
+--- /dev/null
++++ new/sparse.tex
+@@ -0,0 +1,654 @@
++\section{An obstruction for four-term polynomials}
++\label{sec:sparse}
++
++We prove Theorem~\ref{thm:terms} first at the mean, then at any
++other root, and finally at points outside the root set.
++Translating the mean to zero gives
++\[
++ f(X)=X^n+\sum_{j\in S}d_j X^{n-j},
++ \qquad S\subseteq\{2,\ldots,n-1\},\qquad d_j\ne0.
++\]
++For $j\notin S$ with $1\le j<n$, zero itself is a witness.
++
++\begin{theorem}\label{thm:sparse}
++If $f$ shares a root with each derivative of order $1,\ldots,n-1$,
++then in centred form either $f=X^n$ or $|S|\ge4$.
++\end{theorem}
++
++The arithmetic part of the proof uses a simultaneous divisibility
++condition on three binomial coefficients in a row of Pascal's triangle.
++It leaves two families in even degree. In both families the linear
++coefficient is nonzero, so the witness for the first derivative must
++be a nonzero multiple root. This last condition supplies the obstruction
++that the divisibility test misses.
++
++\subsection{A divisibility test at a single surviving index}
++
++\begin{lemma}\label{lem:sparse-div}
++Write $N_j=\binom nj$. Suppose that $f(0)=0$ and all the witnesses
++exist. The following conditions hold for any nonempty support $S$,
++even when $1\in S$:
++\[
++ \gcd_{j\in S}N_j=1,
++ \qquad
++ \gcd_{j\in S\setminus\{a\}}N_j\mid N_a-1
++ \quad(a\in S,\ |S|\ge2).
++\]
++\end{lemma}
++
++\begin{proof}
++Use the number-field specialization in Section~1 with the prescribed
++nonzero coefficients. For a prime $p$ normalize at the root zero.
++At least one nonleading coefficient is a unit, since otherwise
++reduction gives $X^n$.
++
++Put $d_0=N_0=1$ and let $z_j$ be a witness for $j\in S$.
++The Taylor coefficient of order $n-j$ at $z_j$ gives
++\begin{equation}\label{eq:sparse-rec}
++ \frac{d_j}{N_j}
++ =-\sum_{i\in\{0\}\cup S,\ i<j}
++ \binom ji \frac{d_i}{N_i}z_j^{j-i}.
++\end{equation}
++Thus all $d_j/N_j$ are integral, proving the first claim.
++If $p^e$ divides $N_j$ for all $j\ne a$ in $S$, then $d_a$ is a unit.
++The original, undivided witness equation is
++\[
++ d_a=-N_a z_a^a-\sum_{i\in S,\ i<a}
++ \binom{n-i}{a-i}d_i z_a^{a-i}.
++\]
++It implies that $z_a$ is a unit and
++$d_a\equiv-N_a z_a^a\pmod{p^e}$. Since $f(z_a)=0$, we also have
++$d_a\equiv-z_a^a\pmod{p^e}$. This proves the asserted divisibility.
++\end{proof}
++
++We adapt the orbit polynomial and discriminant argument of Van Doorn
++and Rocca~\cite[Section~5.1]{vdrocca}, who credit L. Price.
++We derive the discriminant recursively to obtain a bound uniform in
++the two indices.
++
++\begin{lemma}\label{lem:sparse-gcd}
++If $1\le i\le j\le n/2$ and $G=\gcd(N_i,N_j)$, then
++\[
++ G\ge \frac{\binom ni}{\binom ji}\ge 2^i.
++\]
++For $i\ge2$ one also has
++\begin{equation}\label{eq:sparse-disc-bound}
++ G\ge\left[1.17\,(1-i/n)(n/i)^{1/4}\right]^i .
++\end{equation}
++\end{lemma}
++
++\begin{proof}
++The first bound follows from
++$N_j\binom ji=N_i\binom{n-i}{j-i}$.
++For integers $k\le\min(u,v)$ put
++\[
++ R_k(u,v;Z)=\sum_{h=0}^k\binom{u}{k-h}\binom vh Z^h.
++\]
++Every coefficient of $R_i(j,n-j;Z)$ is divisible by $N_i/G$.
++Indeed, multiplying it by $N_j$ gives
++$N_i\binom ih\binom{n-i}{j-i+h}$ by counting two subsets
++of sizes $i,j$ with intersection of size $i-h$.
++
++Write $F=R_k(u,v;Z)$, $k\ge2$. The coefficient ratios give
++\[
++ F'=v R_{k-1}(u,v-1;Z),\quad
++ Z(1-Z)F''+[u-k+1+(v+k-1)Z]F'-kvF=0 .
++\]
++Let $L$ be the leading coefficient. The discriminant formula and
++the differential equation give
++\[
++ |\operatorname{disc}F|=k^kL^{k-1}\prod_{F'(r)=0}|F(r)|,
++ \qquad F(r)=\frac{r(1-r)F''(r)}{kv}\quad(F'(r)=0).
++\]
++All products count multiplicity. At the roots of $F'$ we have
++\[
++ \prod |r(1-r)|=\frac{F'(0)F'(1)}{(kL)^2},\qquad
++ \prod |F''(r)|=\frac{|\operatorname{disc}F'|}{(kL)^{k-3}}.
++\]
++Using $F'(0)=v\binom u{k-1}$ and
++$F'(1)=v\binom{u+v-1}{k-1}$, we obtain
++\[
++ |\operatorname{disc}F|=
++ k^{2-k}v^{k-1}\binom u{k-1}\binom{u+v-1}{k-1}
++ |\operatorname{disc}R_{k-1}(u,v-1;Z)|.
++\]
++Starting with discriminant $1$ in degree one and collecting factors
++yields the nonzero absolute discriminant
++\[
++ \prod_{h=1}^i h^{h-2i+2}
++ [(j-i+h)(n-j-i+h)]^{h-1}(n-i+h)^{i-h}
++\]
++for $R_i(j,n-j;Z)$. It is divisible by $(N_i/G)^{2i-2}$.
++Bounding the bracket by $n^2/4$ and the last base by $n$, we find
++\[
++ G\ge
++ \frac{n(n-1)\cdots(n-i+1)\,2^{i/2}}
++ {n^{3i/4}(\prod_{h=1}^i h^h)^{1/(2i-2)}}.
++\]
++Since $\prod_{h=1}^i h^h\le i^{i(i+1)/2-1}$ and
++$\sqrt{2}/i^{1/(2i)}\ge\sqrt{2}/3^{1/6}>1.17$,
++this implies \eqref{eq:sparse-disc-bound}.
++\end{proof}
++
++\subsection{Reduction to two families}
++
++For $|S|=1$ the first condition of Lemma~\ref{lem:sparse-div}
++is impossible. For $|S|=2$ it contradicts
++Lemma~\ref{lem:sparse-gcd}, after replacing each index $j$ by
++$\min(j,n-j)$. If $|S|=3$, these replacements must give three
++distinct indices for the same reason. Write them as $a<b<c\le n/2$,
++and put $A=N_a$, $B=N_b$, $C=N_c$. Then
++\begin{equation}\label{eq:sparse-triple}
++ \gcd(B,C)\mid A-1,\qquad
++ \gcd(A,C)\mid B-1,\qquad
++ \gcd(A,B)\mid C-1 .
++\end{equation}
++
++\begin{proposition}\label{prop:sparse-sieve}
++If $1\le a<b<c\le n/2$ satisfy \eqref{eq:sparse-triple}, then $n=2m$, $m\ge100000$ odd, and
++$(a,b,c)=(1,2,m)$.
++\end{proposition}
++
++\begin{proof}
++First take $a\ge2$ and write $M=n/a$.
++Since $\gcd(A,B,C)=1$ and
++$A\binom{n-a}{b-a}=B\binom ba$, we have
++$\gcd(A,C)\mid\binom ba$.
++If $M\ge16384$, then
++\[
++ \binom ba\ge[1.17(1-1/M)M^{1/4}]^a
++ > (5^5/4^4)^a\ge\binom{5a}a .
++\]
++The last bound follows from the binomial theorem at probabilities
++$1/5,4/5$. Thus $b>5a$.
++Also $2^b\le\gcd(B,C)<A\le(eM)^a$, so
++$b/n<\log_2(eM)/M<0.01$.
++The function $t\mapsto [1.15(n/t)^{1/4}]^t$ is increasing for
++$0<t\le n/100$, by logarithmic differentiation. Consequently,
++\[
++ \gcd(B,C)\ge[1.15(n/b)^{1/4}]^b
++ \ge[1.15(M/5)^{1/4}]^{5a}>(eM)^a ,
++\]
++a contradiction. Here $1.15^5\cdot 16384^{1/4}/5^{5/4}>3$.
++The same argument starting with $2^b<A$ works when $a=1$,
++$b\ge5$ and $n\ge16384$.
++
++For $n\ge2011000$, Schoenfeld's short interval theorem
++\cite[Theorem~12]{sparse-schoenfeld} gives a prime
++$p\in(n(1-1/16598),n)$, since its left endpoint is at least
++$2010759.9$. When $a\ge2$ we already have $a>n/16384$, so that
++$n-p<a$. Every $N_i$ with $a\le i\le n/2$ is then divisible by
++$p$, contradicting \eqref{eq:sparse-triple}.
++
++For $a=1$ put $h=n/\gcd(n,c)$. The equality
++$\gcd(n,B,C)=1$ implies $h\mid b$: for every prime power
++$p^e\Vert n$, at least one of $b,c$ is divisible by $p^e$.
++Indeed $p\nmid N_i$ implies $p^e\mid i$ by the identity
++$iN_i=n\binom{n-1}{i-1}$. In particular $2\le h\mid b$.
++For $b=3,4$ this forces $c=n/h$, with $h\in\{2,3,4\}$.
++Take $j=2$ if $h=3,4$, and $j=3$ if $h=2$ (so $b=4$).
++If a prime power $q=p^e>4$ divides $n-j$, then $p\nmid n-1$
++and $p\mid B$ because $j<b<q$.
++Here and below we use the elementary carry test
++\begin{equation}\label{eq:sparse-carry}
++ i\bmod p^e> n\bmod p^e\quad\Longrightarrow\quad p\mid N_i ,
++\end{equation}
++which follows by applying the factorial valuation formula to $N_i$.
++By \eqref{eq:sparse-triple}, $p\nmid C$, so $c\equiv r\pmod q$
++for $0\le r\le j$. Then $q\mid j-hr$, which is impossible since
++the possible absolute values are $1,2,3,4,6$.
++Hence $n-j\mid12$.
++
++The remaining finite check for $b\ge3$ is given in
++\texttt{check\_sparse.py}. We describe the exact loops so that the
++calculation does not depend on a particular implementation.
++For $6\le n<2011000$, let $p_0$ be the largest prime at most $n$.
++Take $a\le\min(n-p_0,\lfloor n/2\rfloor-2)$, using
++$a>n/16384$ for $a\ge2$, and allowing $a=1$ only for $n<16384$.
++The restriction $a\le n-p_0$ follows by the preceding common
++prime argument. Set
++\[
++ b_* = \min(\lfloor\log_2(A-1)\rfloor,\lfloor n/2\rfloor-1).
++\]
++For $a+2\le c\le n/2$ discard $c$ whenever the largest prime
++power $q$ dividing some $n-j$, $0\le j<a$, satisfies $q>b_*$
++and $c\bmod q>j$. Indeed, by \eqref{eq:sparse-carry} its prime
++divides all of $A,B,C$. For each remaining $c$, test
++\eqref{eq:sparse-triple} for $\max(3,a+1)\le b\le\min(b_*,c-1)$.
++It suffices to take multiples of $n/\gcd(n,\operatorname{lcm}(a,c))$,
++since $n\mid\operatorname{lcm}(a,b,c)$ by the same prime power
++argument used for $h$. The loops reach $1{,}440{,}704$ pairs $(n,a)$
++and test $137{,}393$ triples in the last step. No triple survives.
++
++Finally, for $b=2$ we have $a=1$, $h=2$, $n=2m$ and $c=m$.
++If $m$ is even, $A,B,C$ are all even. If $m$ is odd then
++$\gcd(A,B)=m$, so $\binom{2m}{m}\equiv1\pmod m$.
++The same script checks that this fails for all odd $3\le m<100000$.
++It first discards cases where the congruence fails modulo a prime
++divisor $p$ of $m$, using the expansion of $(1+X)^{2m}$ modulo
++$p$ in powers of $X^{p^j}$. The only remaining value is $m=5831$,
++for which $\binom{11662}{5831}\equiv2976\pmod{5831}$.
++\end{proof}
++
++\subsection{The family with a term of degree \texorpdfstring{$2m-2$}{2m-2}}
++
++For the rest of the proof take $n=2m$ with $m\ge100000$,
++and write
++\[
++ \gamma=\binom{2m}{m},\qquad
++ 3.99^m<4^m/(2m+1)\le\gamma\le4^m.
++\]
++The middle bound follows by summing the binomial coefficients.
++We may assume all coefficients and witnesses algebraic as in
++Lemma~\ref{lem:sparse-div}. Scale the witness for $m$ to $1$.
++In either remaining family the coefficient of $X$ is nonzero,
++so $F(X)=f(X)/X$ has a nonzero multiple root $s$.
++
++\begin{lemma}\label{lem:sparse-first}
++The support $\{2,m,2m-1\}$ is impossible.
++\end{lemma}
++\begin{proof}
++Let $x$ be a witness for $2$, and set
++$B=m(2m-1)$, $T=Bx^2$, and $k=(m-1)/(2(2m-1))$.
++The witness equations at $x$ and $1$ give
++\[
++ F(X)=X^{2m-1}-TX^{2m-3}+DX^{m-1}+E,
++ \qquad D=\gamma(kT-1).
++\]
++The root equations are
++\[
++ E=T-1-D=(B-1)x^{2m-1}-Dx^{m-1}.
++\]
++If $|T|\le20$ then $|x|<0.001$. Subtracting the two formulas
++for $E$ and using $(B-1)|x|^{2m-1}\le20|x|^{2m-3}$ yields
++$|D|\le22$ and $|E|\le43\cdot 0.001^{m-1}$.
++Now $|kT-1|\le22/\gamma$ gives $|T-4|<0.01$ and hence
++$2<|D|<4$. If $|T|>20$, then
++$\gamma|T|/8<|D|<\gamma|T|$ and $|E|\le2|D|$.
++
++By $F(s)=F'(s)=0$ we have
++\begin{align*}
++ (m-1)D&=s^{m-2}[(2m-3)T-(2m-1)s^2],\\
++ (m-1)E&=m s^{2m-3}[s^2-(1-2/m)T].
++\end{align*}
++The first equation gives $|s|>0.99$ for $|T|\le20$, and
++$|s|>3$ for $|T|>20$, by bounding its right side at the indicated
++radii. Thus $|E/D|\,|s|^{1-m}<m^{-3}$ in both cases. Division gives
++\[
++ |s^2-(1-2/m)T|
++ \le 2m^{-3}(|T|+|s|^2)\le6m^{-3}|T|.
++\]
++In particular $|s|>0.99\sqrt{|T|}$. The first bracket differs from
++$(2-2/m)T$ by at most $12m^{-2}|T|$, giving
++$(m-1)|D|\ge |s|^{m-2}|T|$. If $|T|\le20$, then
++$|s|>1.9$ contradicts $|D|<4$. Otherwise $|s|>4.4$ contradicts
++$|D|<4^m|T|$.
++\end{proof}
++
++\subsection{The family with a nonzero quadratic term}
++
++Here $F(X)=X^{2m-1}-\gamma X^{m-1}+DX+E$ and $D+E=\gamma-1$.
++Let $z_1=s$ and let $z_2=y$ be a nonzero root of both $f$ and
++$f''$. For $i=1,2$ put $t_i=a_i/b_i$ with
++\[
++ (a_1,b_1)=(m-1,2m-1),\qquad
++ (a_2,b_2)=(m(m-1)/2,m(2m-1)).
++\]
++For $z=z_i$, put $w_i=z_i^m/\gamma$. The equations
++$F'(s)=0$ and $f''(y)=0$ give, respectively,
++\begin{equation}\label{eq:sparse-D}
++ D=\gamma z_i^{m-2}(a_i-b_iw_i).
++\end{equation}
++The conditions $F(z_i)=0$ are then
++\begin{equation}\label{eq:sparse-root}
++ (a_i-b_iw_i)(z_i-1)
++ =z_i(1-w_i)-(1-\gamma^{-1})z_i^{2-m}.
++\end{equation}
++
++\begin{lemma}\label{lem:sparse-outer}
++Both witnesses satisfy $3.999\le|z_i|\le4$, and
++\[
++ |w_1-1/2|\le2/m,\quad |w_2-t_2|\le1/m^2,\quad
++ |w_2-1/4|\le1/m .
++\]
++Moreover, with $P(z)=z(z-1)$ and $k=1/(4t_2(1-t_2))$,
++\[
++ |P(s)-kP(y)|\le1600/m^2,\qquad 1.333\le k\le1.334.
++\]
++\end{lemma}
++
++\begin{proof}
++If $|z_i|\le2$, then $|w_i|<m^{-4}$ and
++$|D|/\gamma^2<m^{-2}$ by \eqref{eq:sparse-D}.
++If both moduli were at most $2$, equality of the two expressions
++for $D$ would give $|s/y|^{m-2}>m/3$.
++But \eqref{eq:sparse-root} gives
++\[
++ 1-\frac{\gamma-1}{D}
++ =z_i\left(1-\frac{1-w_i}{a_i-b_iw_i}\right).
++\]
++Each parenthesis differs from $1$ by at most $2/m$, so
++$|s/y|\le1+5/m$, contradicting $m/3>e^5$.
++
++For any $|z_i|>2$, division of \eqref{eq:sparse-root} by $z_i-1$
++gives $(b_i-2)|w_i-t_i|\le 2(1-t_i)+2^{2-m}<1.6$.
++This gives the displayed bounds on $w_i$ for each such index.
++Since $0.24<|w_i|<1$, we have
++$4(0.24/(2m+1))^{1/m}\le |z_i|\le4$,
++and the lower bound exceeds $3.999$.
++Set $A_1=1/4$, $A_2=t_2(1-t_2)$. Then
++\[
++ \frac{D}{\gamma^2}P(z_i)
++ =w_i(1-w_i)-\frac{\gamma-1}{\gamma^2}z_i=A_i+\delta_i,
++ \qquad |\delta_i|\le5/m^2.
++\]
++For $i=1$ this uses $w_1(1-w_1)=1/4-(w_1-1/2)^2$.
++As $A_i>0.18$ and $|P(z_i)|\le20$, we have
++$|D|/\gamma^2>0.009$. This excludes an index of modulus at most $2$.
++Subtracting the two estimates with ratio $k=A_1/A_2$ gives the claim.
++\end{proof}
++
++\begin{lemma}\label{lem:sparse-conjugates}
++The system \eqref{eq:sparse-D}--\eqref{eq:sparse-root} has at most two
++ordered pairs $(s,y)$ over $\mathbb C$ with $s,y,D\ne0$.
++Every such pair has $\operatorname{Im}(s/y)\ne0$.
++\end{lemma}
++
++\begin{proof}
++Put $u=s/y$, $x=\operatorname{Re}u$, $r=|u|$ and $Y=|y|$.
++By Lemma~\ref{lem:sparse-outer}, $0.999\le r\le1.001$,
++$3.999\le Y\le4$ and
++\begin{equation}\label{eq:sparse-ratio}
++ |(u^2-k)y-(u-k)|\le410/m^2.
++\end{equation}
++Taking the difference of squared moduli gives $|H|\le2100/m^2$,
++where
++\[
++ H(x,r,Y)=Y^2[(r^2+k)^2-4kx^2]-r^2-k^2+2kx .
++\]
++The parameter bounds give
++\[
++ H(-0.99,r,Y)<-1,\quad H(-0.95,r,Y)>3,\quad H(1.001,r,Y)>1.
++\]
++As a function of $x$, $H$ is concave and
++increases on the negative axis. Thus $-0.99<x<-0.95$ and
++$|\operatorname{Im}u|>0.13$.
++
++Consider two solutions with the same sign of $\operatorname{Im}u$,
++and write $\Delta$ for their difference.
++For $v_1=1/2$, $v_2=t_2$ we have
++\[
++ \big||z_i|-(\gamma v_i)^{1/m}\big|\le34/m^2.
++\]
++Indeed $|\log|w_i|-\log v_i|\le2/(0.24m)$ and the relevant radii
++are at most $4$. Therefore $|\Delta Y|\le68/m^2$ and
++$|\Delta r|\le40/m^2$. On the box just found,
++$|H_r|\le160$, $|H_Y|\le45$, and $H_x\ge150$,
++so the mean value theorem gives
++\[
++ |\Delta x|\le(4200+160\cdot40+45\cdot68)/(150m^2)<100/m^2.
++\]
++Using $(\operatorname{Im}u)^2=r^2-x^2$ and the common sign gives
++$|\Delta u|\le1200/m^2$.
++Since $|u^2-k|>0.32$, subtracting \eqref{eq:sparse-ratio}
++for the two pairs gives
++\[
++ |\Delta y|\le\frac{820+(1+2\cdot1.001\cdot4)1200}{0.32m^2}
++ <37000/m^2 .
++\]
++Thus $|\Delta z_i|\le50000/m^2\le0.5/m$ for both indices.
++
++Finally, \eqref{eq:sparse-root} can be written as
++\[
++ \frac{z^m}{\gamma}
++ =J_i(z):=\frac{a_i-h(z)+(1-\gamma^{-1})z^{2-m}/(z-1)}{b_i-h(z)},
++ \qquad h(z)=\frac{z}{z-1}.
++\]
++On the segment joining $z=z_i$ to $z'=z_i+\Delta z_i$ we have
++$|z|>3$. There $|h|\le1.5$, $|h'|\le1/4$,
++and the term containing $z^{2-m}$ and its derivative have modulus
++less than $1$. The quotient rule gives $|J_i'|<1$.
++In contrast, since $m|\Delta z_i/z|<0.2$, the binomial expansion
++gives
++\[
++ \frac{|(z')^m-z^m|}{\gamma}
++ \ge\frac{m|z|^{m-1}}{2\gamma}|\Delta z_i|
++ \ge0.03m|\Delta z_i| .
++\]
++For the first inequality the sum of terms of order at least two,
++after factoring out $z^m$, is bounded by $e^t-1-t<t/2$ for
++$0<t=m|\Delta z_i/z|<0.2$.
++Hence $z'=z$. Each sign allows at most one pair.
++\end{proof}
++
++\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:sparse}]
++Suppose that the second family has a solution. By
++Lemma~\ref{lem:sparse-conjugates}, all embeddings of
++$K=\mathbb Q(s,y)$ into $\mathbb C$ yield at most two pairs.
++The quotient $s/y$ is nonreal, so $K$ is imaginary quadratic.
++Its norms of $s$ and $y$ are $|s|^2$ and $|y|^2$.
++
++Clearing \eqref{eq:sparse-root}, each $z=z_i$ satisfies
++\[
++ (b_i-1)z^{2m-1}-b_i z^{2m-2}
++ -\gamma(a_i-1)z^{m-1}+\gamma a_i z^{m-2}-(\gamma-1)=0.
++\]
++Fix any embedding of $K$ into $\overline{\mathbb Q}_p$.
++If $|z_i|_p>1$, then $p\mid b_i-1$ so $|b_i|_p=1$.
++The top two terms must tie, hence $|z_i|_p=|b_i-1|_p^{-1}$.
++Also \eqref{eq:sparse-D} gives $|D|_p=|z_i|_p^{2m-2}>1$.
++Conversely, if $|D|_p>1$ then both $|s|_p,|y|_p$ exceed $1$,
++and are equal. This can occur for at most one of the two embeddings:
++at least one of $s,y$ has two distinct conjugates, and the corresponding
++reciprocal polynomial has at most one root in the open unit disc.
++Indeed its linear coefficient is a unit if the disc contains a root,
++and the difference quotient at any two distinct points of the disc
++is then a unit. Consequently both rational norms have denominator
++dividing
++\[
++ \gcd(b_1-1,b_2-1)=\gcd(2(m-1),(m-1)(2m+1))=m-1 .
++\]
++The number $(m-1)(|s|^2-|y|^2)$ is thus an integer.
++But by the mean value theorem applied to $\log$ it equals
++\[
++ \frac{2(m-1)}m\,\xi^2\log|w_1/w_2|,\qquad
++ 3.999\le\xi\le4.
++\]
++Lemma~\ref{lem:sparse-outer} gives
++$|\log|w_1/w_2|-\log2|\le12.5/m$.
++The displayed quantity therefore lies strictly between $22.1$ and
++$22.3$, a contradiction. This disposes of the second family, and
++Lemma~\ref{lem:sparse-first} disposes of the first.
++Since the centred support cannot contain $1$, these are the two
++possibilities left by Proposition~\ref{prop:sparse-sieve}.
++\end{proof}
++\subsection{Expansion at an arbitrary root}
++
++\begin{theorem}\label{thm:sparse-all}
++If a characteristic-zero polynomial shares a root with each of its
++derivatives of positive order below its degree, then either it is a
++scalar multiple of a power of a linear polynomial or its Taylor
++expansion at \emph{every} root has at least five nonzero terms.
++\end{theorem}
++
++\begin{proof}
++Make $f$ monic and translate any root to zero.
++Theorem~\ref{thm:sparse} applies when $1\notin S$.
++The argument up to and including Proposition~\ref{prop:sparse-sieve}
++allows $1\in S$, so the only remaining supports are
++$\{1,2,m\}$ and $\{1,m,2m-2\}$ for $n=2m$, $m\ge100000$.
++Write
++\[
++ R=2m-1,\qquad B=mR,\qquad
++ \delta=\binom m2,\qquad \gamma=\binom{2m}m.
++\]
++The mean is a nonzero root. Scale it to $1$, so $d_1=-2m$.
++
++Choose an odd prime $p\mid R$ and let $e=v_p(R)$.
++Then $p^e\mid B$ and $p^e\mid\gamma$: for the latter, every
++$p^j$ with $1\le j\le e$ contributes a carry, since
++$m\bmod p^j=(p^j+1)/2$. In the $p$-adic normalization of
++Lemma~\ref{lem:sparse-div}, only $d_1$ can be a unit and hence
++it must be a unit. The mean is therefore a unit as well, so scaling
++it to $1$ retains integrality of all roots and all $d_j/N_j$.
++Reduction modulo the maximal ideal gives
++$X^{2m-1}(X-1)$. Its simple root $1$ implies that the only unit root
++of $f$ is $1$ itself.
++For each $j\in S\setminus\{1\}$, \eqref{eq:sparse-rec} shows that a
++nonunit witness implies $v_p(d_j)>e$. Since the two coefficients in
++question sum to $R$, at least one of the two witnesses equals $1$.
++
++\smallskip
++\noindent\emph{Case $S=\{1,2,m\}$.}
++Write $x,z$ for the witnesses for $2,m$. Set $k=\delta/B$.
++Then
++\begin{align*}
++ f(X)/X^m&=X^{m-2}(X^2-2mX+T)+D,\\
++ T&=B(2x-x^2),\quad D=R-T=-\gamma z^{m-2}(z^2-mz+kT).
++\end{align*}
++If $z=1$, these equations give $T=2R+R/(\gamma k-1)$,
++so $2R<T<2R+1$. The equation $2x-x^2=T/B$ forces either
++$0<x<0.1$ or $1.9<x<2$. In the first interval
++$|x^{m-2}(x^2-2mx+T)|<1$. In the second, the quadratic exceeds
++its value $4-4m+T>2$ at $2$. Neither interval gives
++$x^{m-2}(x^2-2mx+T)=-D\in(R,R+1)$.
++
++If $x=1$, then $T=B$. Equating the expressions for $D$ at $z$
++from the root and witness equations gives
++\[
++ (\gamma-1)z^2-m(\gamma-2)z+\gamma\delta-B=0 .
++\]
++Its monic constant term lies between $0.49m^2$ and $0.5m^2$,
++and the sum of its roots is positive and below $m$.
++Thus $|z|>0.7m$, $|\operatorname{Im}z|>0.4m$, and
++$\operatorname{Re}z<m/2$. The imaginary part of $z^2-2mz+B$
++has absolute value greater than $0.4m^2$. This contradicts
++$|z^{m-2}(z^2-2mz+B)|=|R-B|<2m^2$.
++
++\smallskip
++\noindent\emph{Case $S=\{1,m,2m-2\}$.}
++For witnesses $z,y$ at $m,2m-2$ the equations become
++\begin{align*}
++ f(X)/X^2&=X^{2m-3}(X-2m)+DX^{m-2}+E,\\
++ D&=\gamma z^{m-1}(m-z),\qquad E=R-D,\\
++ E&=B y^{2m-3}(2m-2-y)-\delta D y^{m-2}.
++\end{align*}
++If $y=1$, then $(\delta-1)D=B(2m-3)-R$, so $3R<D<5R$.
++For $|z|<1/2$ the two nonconstant terms of $f(z)/z^2$ have
++total modulus below $1$, contradicting $|E|>2R$.
++For $|z|\ge1/2$ we obtain
++$|m-z|\le5R\,2^{m-1}/\gamma<1$.
++This too is impossible, since then
++$|z|^{m-1}|z-2m|\ge(m-1)^m>|D|+|E|/|z|^{m-2}$.
++
++If $z=1$, then $D=\gamma(m-1)$ and $|E|<D$.
++Eliminating $E$ using $f(y)=0$, put
++\[
++ L=\frac{B-1}{\delta-1},\qquad
++ U=\frac{2B(m-1)-2m}{\delta-1},\qquad
++ y_0=\frac{U-2m}{L-1}=2m-\frac{2B}{B-\delta}.
++\]
++One obtains
++\[
++ D=y^{m-1}(U-Ly),\qquad
++ E=-y^{2m-3}(L-1)(y_0-y).
++\]
++Since $4<L<5$ and $0<U<10m$, the first identity gives $|y|>3$.
++Dividing the second by the first yields
++\[
++ |(U-Ly)-(U-Ly_0)|\le\frac{L}{L-1}3^{2-m}|U-Ly|.
++\]
++But $U-Ly_0=2m-y_0\in(2,4)$, so $1<|U-Ly|<5$ and
++$|y-y_0|<1$. Thus $|y|>m$ and $D>m^{m-1}$, contradicting
++$D\le4^m(m-1)$.
++\end{proof}
++\subsection{Expansion away from the roots}
++
++\begin{proof}[Proof of the five-term bound away from the roots]
++By Theorem~\ref{thm:sparse-all} we may suppose $n\ge5$ and that
++the chosen point is not a root. Translate the point to zero, make $f$
++monic, and scale its nonzero mean to $1$.
++Suppose at most four terms occur. The three-term possibility is
++$X^n-nX^{n-1}+n-1$, which would have to vanish at $2$ by the
++condition for $f^{(n-2)}$. This is impossible. Thus
++\[
++ f(X)=X^n-nX^{n-1}+A X^{n-j}+B,\qquad
++ 2\le j<n,\ AB\ne0,\quad A+B=n-1 .
++\]
++For $1\le k<j$, the only nonzero root of $f^{(n-k)}$ is $k$.
++Hence $f(k)=0$.
++
++If $j\ge4$, applying
++\[
++ A=\frac{k^{n-1}(n-k)-(n-1)}{k^{n-j}-1}
++\]
++at $k=2,3$ gives $A<2^j(n-2)$ and
++$A>3^{j-1}(n-3)$, respectively. These are incompatible since
++$3^{j-1}/2^j\ge27/16> (n-2)/(n-3)$.
++
++If $j=3$, then
++\[
++ A=4(n-2)+\frac{3n-7}{2^{n-3}-1}\in(4(n-2),4n).
++\]
++The cubic $g(X)=nX^3-n(n-1)X^2+(n-3)A$ satisfies
++$f'=X^{n-4}g$ and $g(0)>0>g(2)=(n-3)(A-4n)$.
++Thus $g$ has one negative and two positive roots.
++Since $f(1)=f(2)=0$ and $f'(2)<0$, there is a third positive root
++beyond $2$. Rolle's theorem accounts for both positive critical points
++strictly between these roots. The required multiple root $s$ must
++therefore be negative. Combining $f(s)=g(s)=0$ gives
++\[
++ s^{n-1}(2n-3s)=(n-3)(A-n+1)>0,
++\]
++so $n$ is odd. A prime degree is excluded by
++Lemma~\ref{lem:sparse-div} after translating any root to zero.
++Thus $n\ge9$. For $u=-s$,
++\[
++ u^2(n-1+u)=\frac{(n-3)A}{n}>
++ \frac{4(n-3)(n-2)}n>1.4^2(n+0.4).
++\]
++It follows that $u>1.4$, whereas
++$u^{n-1}=(n-3)(A-n+1)/(2n+3u)<2(n-3)<1.4^{n-1}$.
++The last inequality holds at $9$ and the ratio increases thereafter.
++
++It remains to treat $j=2$. Choose an odd prime $p\mid n-1$ if
++possible, and otherwise choose $p=2$. Put $e=v_p(n-1)$, so
++$e\ge2$ when $p=2$. In particular $p\mid\binom n2$.
++We can again work over a number field as in Lemma~\ref{lem:sparse-div}.
++In the normalization with all roots $p$-integral and one a unit,
++\eqref{eq:sparse-rec} still applies to the first two coefficients:
++the constant term contributes to neither derivative.
++Thus the coefficient at index $2$ is a nonunit.
++If the mean were a nonunit, the coefficient at index $1$ would also
++be a nonunit, and evaluation at the mean would imply the same for
++the constant term. This is impossible. Hence all roots remain
++$p$-integral when the mean is $1$.
++The reduction is $X^{n-1}(X-1)$, so the only unit root is $1$
++and it is simple.
++
++Let $s$ be a multiple root, with $t=v_p(s)>0$. The equations at $s$
++give
++\[
++ A=\frac{ns(n-1-s)}{n-2},\qquad
++ B=-\frac{s^{n-1}(n-2s)}{n-2}.
++\]
++If $t\ge e$, both valuations exceed $e$, contrary to $A+B=n-1$.
++Thus $t<e$, and
++$v_p(A)=2t=e$, $v_p(B)=(n-1)t$.
++Every nonunit root has valuation $t$: for a positive valuation
++less than $t$, the term $-nX^{n-1}$ has uniquely least valuation,
++and above $t$ the constant term does.
++
++A witness for $2$ satisfies $Y^2-2Y+2A/(n(n-1))=0$.
++If $p=2$ this forces valuation $1/2$, contradicting $t=e/2\ge1$.
++For odd $p$ the constant term is a unit, so the witness is $1$,
++forcing $A=\binom n2$.
++A witness $y$ for $3$ must now satisfy $y^2-3y+3=0$.
++In a complex embedding $|y|=\sqrt3$ and
++$\operatorname{Re}(y^2-ny+A)=(n-1)(n-3)/2$. Consequently
++\[
++ |y^{n-2}(y^2-ny+A)|\ge
++ 3^{(n-2)/2}(n-1)(n-3)/2>(n-1)(n-2)/2=|B|,
++\]
++contradicting $f(y)=0$.
++\end{proof}
+diff --git new/terms.tex new/terms.tex
+new file mode 100644
+index 0000000000000000000000000000000000000000..986f34dc625240b561b3773c52e14d72f069fce7
+--- /dev/null
++++ new/terms.tex
+@@ -0,0 +1,53 @@
++\subsection{Growth of the number of terms away from the roots}
++
++We prove the quantitative part of Theorem~\ref{thm:terms}.
++After translating the chosen point to zero, write
++\[
++  f(X)=\sum_{i\in S}d_i X^{n-i},
++ \qquad 0,n\in S,\quad d_i\ne0,\quad |S|=s.
++\]
++Work in a complex embedding. For each prefix $S\cap[0,j]$ consider
++the maximum of $|d_i|R^{-i}$ over that prefix as $R$ varies over
++the positive real numbers. Let $\mathcal B$ be the union over the
++prefixes of all radii where two or more maximizing terms tie.
++Then $|\mathcal B|\le s-1$. Indeed the first term gives no tie.
++At each insertion the new exponent $i$ is larger than all previous
++ones. The ratio of the new term to the old maximum is the minimum
++of finitely many strictly decreasing positive powers of $1/R$,
++times positive constants. It decreases from infinity to zero,
++so exactly one radius can be added.
++
++For any nonzero root $y$ of $f$, some $R\in\mathcal B$ satisfies
++$|y|/3\le R\le3|y|$. Otherwise the same index $a$ maximizes
++the full expression at both ends of this interval. Comparison at
++the ends shows that, at $|y|$, the ratio of term $i$ to term $a$
++in modulus is at most $3^{-|i-a|}$. The sum of these bounds for
++$i\ne a$ is strictly less than $2\sum_{h\ge1}3^{-h}=1$,
++since the set of indices is finite. This precludes cancellation.
++
++Consider the powers of two $1\le j<n$. Call $j$ exceptional if
++some $i\in S$ satisfies $j/2<i\le j$. These intervals are disjoint,
++so there are at most $s-1$ exceptional indices. For any other $j$,
++take $y=w_j$, necessarily nonzero. Set $\rho=n|y|/j$.
++The magnitudes of the terms of $F_j(y)/y^j$ are
++\[
++ |d_i|\rho^{-i} b_i,\qquad
++ b_i=\prod_{h=0}^{i-1}\frac{1-h/j}{1-h/n},\qquad i\in S,\ i\le j .
++\]
++Each factor of $b_i$ lies in $[1/2,1]$, since $i\le j/2$.
++Some radius $T\in\mathcal B$ for this prefix lies in
++$[\rho/3,6\rho]$. Indeed if the maximizer $a$ were constant
++on this interval, comparison at $\rho/3$ would bound the ratios
++for $i>a$ by $3^{-(i-a)}$ after including the $b_i$.
++For $i<a$ comparison at $6\rho$ gives $6^{-(a-i)}$ before
++multiplication by $b_i/b_a\le2^{a-i}$. The same strict sum bound
++would contradict $F_j(y)=0$.
++
++Combining the two radii gives
++\[
++    \frac{T}{18R}\le\frac nj\le\frac{9T}{R}.
++\]
++The endpoints have ratio $162<2^8$, so at most eight powers
++of two $j$ can use any ordered pair $(T,R)$. Counting all pairs
++and the exceptional indices proves the asserted bound.
++\hfill$\square$

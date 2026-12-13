@@ -1,0 +1,162 @@
+\section{Divisibility of sums of multiplicities}\label{sec:arith}
+
+Write $m_i$ for the multiplicities of the distinct roots
+$x_1,\ldots,x_r$ of $f$. Define
+\[
+ W=\lcm\left\{\sum_{i\in I}m_i:
+       \varnothing\ne I\subsetneq\{1,\ldots,r\}\right\}.
+\]
+For different primes we may have to use different subsets $I$.
+The use of $W$ will allow us to combine these choices.
+
+\begin{proposition}\label{prop:div}
+Let $\ell<n$ be a prime power and put $K=r+\ell-1$.
+Suppose a set of $t\ge2$ distinct roots supplies the witnesses
+$w_1,\ldots,w_\ell$ in \eqref{eq:rec}. There is a positive integer
+$D_\ell$, depending only on the labels of these witnesses in the set,
+such that
+\begin{equation}\label{eq:div}
+ n-\ell\mid L_K D_\ell^{\,r} W,\qquad
+ D_\ell\le(2^{\ell+1}\ell!)^{\binom{(t-1)\ell}{t-2}} .
+\end{equation}
+\end{proposition}
+
+The proof uses the degree-$\ell$ polynomial $h=F_\ell$.
+When $p^a\mid n-\ell$, its leading coefficients agree to high
+$p$-adic precision with those of $f$. The determinant $D_\ell$
+measures how close all of the prescribed witnesses can come to
+being roots of $h$.
+
+\subsection{A determinant for the auxiliary degree}
+
+Translate $w_\ell$ to zero. Introduce variables
+$Y_1,\ldots,Y_{t-1}$ for the other members of the witness set.
+Use their prescribed labels and zero in \eqref{eq:rec} to construct
+the formal coefficients $a_j(Y)$ for $j\le\ell$. Each is an
+integer polynomial homogeneous of degree $j$, and $a_\ell=0$.
+Write
+\[
+ R_i(Y)=\sum_{j=0}^\ell\binom\ell j a_j(Y)Y_i^{\ell-j},
+ \qquad 1\le i\le t-1 .
+\]
+If $\ell$ is a power of the prime $q$, then $R_i\equiv Y_i^\ell$
+modulo $q$.
+
+Set $d=(t-1)(\ell-1)+1$. For each monomial $M$ of degree $d$,
+choose the first $i$ with $Y_i^\ell\mid M$ and put the coefficient
+vector of $(M/Y_i^\ell)R_i$ in the row indexed by $M$.
+With the same monomial order on columns, the square matrix is
+the identity modulo $q$. Let $D_\ell$ be the absolute value of
+its nonzero determinant. The adjugate identity gives
+\begin{equation}\label{eq:adj}
+ D_\ell M\in(R_1,\ldots,R_{t-1})\subset\Z[Y_1,\ldots,Y_{t-1}]
+ \quad(\deg M=d).
+\end{equation}
+Let $\|\cdot\|_1$ denote the sum of absolute coefficients. By
+\eqref{eq:rec}, induction gives $\|a_j\|_1\le 2^j j!$, using
+$\sum_{i\ge1}2^{-i}/i!<1$. Hence $\|R_i\|_1\le 2^{\ell+1}\ell!$.
+The matrix has $\binom{d+t-2}{t-2}=\binom{(t-1)\ell}{t-2}$ rows,
+so Hadamard's determinant inequality gives the size bound in
+\eqref{eq:div}.
+
+Fix a prime $p\mid n-\ell$ and use the $p$-adic normalization
+with $w_\ell=0$. If a member of the witness set is a unit, apply
+\eqref{eq:adj} to its $d$th power. All the specialized $R_i$
+are values of $h$ at roots of $f$, and at least one has valuation
+at most $v_p(D_\ell)$. If all members are nonunits, then
+$\bar h=X^\ell$ by \eqref{eq:rec}, so $h$ takes a unit value at
+any unit root of $f$. In either case there is a root $\alpha$ of
+$f$ with
+\begin{equation}\label{eq:b}
+ 0\le b:=v_p(h(\alpha))\le v_p(D_\ell).
+\end{equation}
+
+\subsection{From power sums to a subset of roots}
+
+For a monic polynomial $g$ write $s_k(g)$ for the $k$th power sum
+of its roots, with multiplicity, and set $s_0(g)=\deg g$.
+
+\begin{lemma}\label{lem:compare}
+With the preceding normalization,
+\[
+ v_p\big(s_k(f)-s_k(h)\big)\ge E:=
+ v_p(n-\ell)-\lfloor\log_p K\rfloor
+ \qquad (0\le k\le K).
+\]
+\end{lemma}
+
+\begin{proof}
+The case $k=0$ follows from the degrees. For $1\le i\le K$,
+\[
+ \binom ni-\binom\ell i
+ =\sum_{d=1}^{\min(i,n-\ell)}\binom{n-\ell}d\binom\ell{i-d}.
+\]
+Each summand has valuation at least $E$ by
+$d\binom{n-\ell}d=(n-\ell)\binom{n-\ell-1}{d-1}$.
+For $i\le n$ multiply by $a_i$, which is integral. For $i>n$
+both coefficients are zero. This compares the coefficients at
+distance $i$ from the leading term, using zeros past the constant
+term. Newton's identities express $s_k$ as an integer polynomial
+in the first $k$ such coefficients, so the same estimate holds
+for the power sums.
+\end{proof}
+
+\begin{lemma}\label{lem:cluster}
+Let $I=\{i:v_p(x_i-\alpha)>b\}$, with $b$ as in \eqref{eq:b}.
+Then $I$ is nonempty and proper, and
+\[
+             v_p\left(\sum_{i\in I}m_i\right)\ge E-rb .
+\]
+\end{lemma}
+
+\begin{proof}
+The set contains the index of $\alpha$. Since $h$ has integral
+coefficients, $v_p(h(x_i))=b$ for $i\in I$.
+The root $w_\ell=0$ of $f$ is also a root of $h$, so it is
+outside the set.
+
+We construct a polynomial $B$ of degree at most $r-1$ which
+takes the value $1/h(x_i)$ for $i\in I$ and zero elsewhere
+among the $x_i$. Order the nodes in $I$ first. For any consecutive
+list of $k+1$ nodes the divided difference of these values has
+valuation at least $-(k+1)b$. Here are the details. The bound holds
+at order zero. On a mixed list the endpoint difference has
+valuation at most $b$, so the usual difference quotient and
+induction give the bound. A list lying entirely outside $I$ gives
+zero. For a list $u_0,\ldots,u_k$ in $I$ and $k>0$, use the
+divided-difference product rule on $hB=1$ at these nodes:
+\[
+  h(u_0)B[u_0,\ldots,u_k]=
+      -\sum_{j=1}^k h[u_0,\ldots,u_j]B[u_j,\ldots,u_k].
+\]
+The divided differences of an integral polynomial at integral
+nodes are integral, as follows by successive monic division by
+$X-u_j$. Since $v_p(h(u_0))=b$, induction proves the claim.
+Newton interpolation now gives a coefficient bound of $-rb$ for
+$B$ and hence for $hB$.
+
+The polynomial $hB$ has degree at most $K$. Its sum over the roots
+of $h$ is zero and its sum over the roots of $f$ is
+$\sum_{i\in I}m_i$, with multiplicity in each sum. Apply
+Lemma~\ref{lem:compare} term by term.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:div}]
+By Lemma~\ref{lem:cluster} and \eqref{eq:b},
+\[
+ v_p(n-\ell)\le v_p(W)+\lfloor\log_p K\rfloor+r v_p(D_\ell).
+\]
+The middle term is $v_p(L_K)$. This proves the divisibility
+simultaneously at every prime. The determinant bound was proved
+above.
+\end{proof}
+
+
+For example, let $J<n$ and take $\mathcal P$ to be the prime powers
+$\ell\le J$ with $\ell\ge2$. Proposition~\ref{prop:div} gives
+\[
+ \lcm_{\ell\in\mathcal P}(n-\ell)
+      \mid W L_{r+J}\prod_{\ell\in\mathcal P}D_\ell^r .
+\]
+Only one copy of $W$ occurs, even if the subsets in
+Lemma~\ref{lem:cluster} vary with the shift and the prime.

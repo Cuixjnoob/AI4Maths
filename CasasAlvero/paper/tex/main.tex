@@ -1,0 +1,231 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\lcm}{lcm}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+
+\title{Distinct Roots and Sparse Expansions\\
+       in the Casas--Alvero Problem}
+\author{AI-generated mathematical results by ChatGPT 6.3 Astra}
+\date{13 December 2026}
+\hypersetup{pdftitle={Distinct Roots and Sparse Expansions in the Casas-Alvero Problem},
+  pdfauthor={ChatGPT 6.3 Astra (AI-generated mathematical results)}}
+
+\begin{document}
+\maketitle
+\begin{center}
+\small The manuscript and accompanying exact-arithmetic programs
+are AI-generated.
+\end{center}
+
+\begin{abstract}
+Let $f$ be a monic polynomial of degree $n$ in characteristic zero
+sharing a root with each derivative of order $1,\ldots,n-1$.
+If $f$ has $r\ge2$ distinct roots and largest multiplicity $M$, we prove
+\[
+ \log(n-M)=O(r^2\log r),\qquad \log_2\log n\le r+O(\log r).
+\]
+In particular, for any fixed number of distinct roots, only finitely
+many degrees can occur. The first bound follows from a simultaneous
+nonvanishing theorem for Taylor coefficients. Reduction modulo primes
+then constrains the total degree by subset sums of the multiplicities.
+For fixed $m$ and prime $p$ with $p\nmid m$, in degrees $mp^e$
+we obtain the linear bound $r\gg_{m,p} n$ by grouping nearby roots
+and comparing their moments.
+We prove that $r\ge6$, with equality possible only for collinear
+roots. Every Taylor expansion has at least five nonzero terms.
+Away from the roots, their number is at least of order
+$\sqrt{\log n}$. The exclusions for small numbers of roots and
+terms use finite computations in exact arithmetic.
+\end{abstract}
+
+\section{Results and scope}
+
+Let $f$ be a monic polynomial of degree $n>1$ in characteristic zero.
+The Casas--Alvero conjecture asserts that if
+\begin{equation}\label{eq:ca}
+  \deg\gcd(f,f^{(i)})>0 \qquad (1\le i<n),
+\end{equation}
+then $f=(X-a)^n$. Call a polynomial satisfying \eqref{eq:ca}
+with at least two distinct roots a \emph{counterexample}.
+We count roots over an algebraic closure. A \emph{witness} for a
+derivative is a root shared with $f$. The witnesses for different
+derivatives may differ.
+
+\begin{theorem}\label{thm:growth}
+Suppose a counterexample of degree $n$ has $r$ distinct roots and
+largest multiplicity $M$. If $t$ roots supply witnesses for the
+derivatives of orders $M,\ldots,n-1$, then
+\begin{equation}\label{eq:growth}
+ n-M<C(r-1,t),\qquad n\le(n-M)^{2^{r-1}-1},
+\end{equation}
+where $C$ is explicit in Theorem~\ref{thm:common}. In particular,
+\[
+  \log(n-M)=O(rt\log r),\qquad
+  \log_2\log n\le r+O(\log r)
+\]
+with absolute implied constants and $\log$ the natural logarithm.
+\end{theorem}
+
+Along any sequence of counterexamples whose degrees tend to infinity,
+the number of distinct roots must therefore tend to infinity. If
+$M\le n/2$, the first estimate gives the stronger lower bound
+$r\gg\sqrt{\log n/\log\log n}$. When the roots are collinear we also obtain
+$\log(n-M)=O(r\log(t+1))$ by Corollary~\ref{cor:real}.
+In degrees $n=mp^e$ with $p\nmid m$, $m\ge2$ and $p$ prime,
+Theorem~\ref{thm:linear} gives an explicit $c(m,p)>0$ such that
+$r\ge c(m,p)n$ for every $e\ge1$.
+
+\begin{theorem}\label{thm:five}
+Every counterexample has at least six distinct roots. If it has
+exactly six, they are collinear in every complex realization.
+\end{theorem}
+
+\begin{theorem}\label{thm:terms}
+For every counterexample $f$ and every $c$ in an algebraic closure,
+the expansion of $f(c+X)$ has at least five nonzero terms, including
+the leading term. If $f(c)\ne0$ and the expansion has $s$ nonzero
+terms, then
+\[
+ \lfloor\log_2(n-1)\rfloor+1\le(s-1)+8(s-1)^2.
+\]
+\end{theorem}
+
+Graf von Bothmer, Labs, Schicho and van de Woestijne
+\cite{bothmer} proved the conjecture in degrees $p^a$ and $2p^a$
+by reduction to positive characteristic. Castryck, Laterveer and
+Ouna\"ies \cite[Theorem~13]{clo} proved the lower bound of five
+distinct roots. Their article also gives a computation in degree 12.
+Marashdeh \cite[Theorem~5.9]{marashdeh} excluded expansions at the
+mean with at most three nonzero terms. Theorem~\ref{thm:five}
+raises the root bound by one. Theorem~\ref{thm:terms} raises the term
+bound by one and allows an arbitrary centre.
+
+Section~\ref{sec:weights} gives a short proof of finiteness by allowing
+complex multiplicities. Section~\ref{sec:simultaneous} proves the
+quantitative result. Section~\ref{sec:linear} proves the linear
+bound in degrees $mp^e$. Sections~\ref{sec:five}--\ref{sec:six} treat five and six distinct roots.
+Section~\ref{sec:sparse} concerns sparse expansions. The appendix gives
+additional divisibility and root-distance conditions. These results
+leave the conjecture open when both the degree and the number of
+distinct roots are unrestricted.
+
+\subsection{Normalization}
+
+Write
+\begin{equation}\label{eq:appell}
+ f(X)=\sum_{k=0}^n\binom nk a_k X^{n-k},\qquad
+ F_j(X)=\frac{j!}{n!} f^{(n-j)}(X)
+       =\sum_{k=0}^j\binom jk a_k X^{j-k},\qquad a_0=1 .
+\end{equation}
+Thus $F_n=f$ and $F_j'=jF_{j-1}$. We number a witness $w_j$ by
+the \emph{degree} $j$ of $F_j$. For $1\le j<n$ we have
+$f(w_j)=F_j(w_j)=0$. In particular $w_1$ is the mean of the roots with multiplicity. With $w_n$ any
+root of $f$, the equations give the recursion
+\begin{equation}\label{eq:rec}
+ a_j=-\sum_{k=0}^{j-1}\binom jk a_k w_j^{j-k},\qquad 1\le j\le n.
+\end{equation}
+Affine changes of variable, with the leading coefficient restored
+to one, preserve the conditions. A single witness for all derivatives in
+\eqref{eq:ca} would give a pure power by Taylor expansion.
+
+For arguments over $\C$ one may embed the field generated over $\Q$
+by the roots into $\C$. For the arithmetic arguments one can also
+replace a configuration by one over a number field with the same
+multiplicities and witness labels. Write the polynomial as a product
+with the prescribed multiplicities, impose the witness equations, and
+invert the product of all pairwise differences of the distinct roots.
+The weak Nullstellensatz supplies an algebraic point. Any required
+coefficient zeros and nonzeros can be preserved in the same way.
+
+Write $L_a=\lcm(1,\ldots,a)$ for $a\ge1$.
+At a prime $p$ we extend $v_p$, with $v_p(p)=1$, to a splitting
+field. Translate a chosen root to zero and divide the roots by a
+nonzero root of least valuation. All roots are then integral and
+at least one is a unit. By \eqref{eq:rec} all $a_j$ are integral.
+In particular, if $n$ is a power of $p$, reduction gives $\bar f=X^n$,
+contradicting the unit root. We shall use the same argument at
+auxiliary degrees while keeping the original polynomial fixed.
+
+\section{Finitely many degrees for a fixed number of roots}
+\label{sec:weights}
+
+We give a qualitative proof first. The point is to express the
+conditions for all degrees in one fixed affine space.
+
+\begin{proposition}\label{prop:weights}
+Fix $r\ge2$. For distinct $z_1,\ldots,z_r\in\C$ and nonzero
+$m_1,\ldots,m_r\in\C$, consider the equations
+\begin{equation}\label{eq:weight}
+  \prod_{i=1}^r\left([T^k]\prod_{h=1}^r
+        (1+(z_i-z_h)T)^{m_h}\right)=0 \qquad(k=1,2,\ldots).
+\end{equation}
+Powers are expanded at zero by the binomial series.
+The set of values of $S=\sum_h m_h$ on this locus is finite.
+Its positive integers are exactly the degrees of counterexamples
+with $r$ distinct roots.
+\end{proposition}
+
+\begin{proof}
+Every equation is polynomial in the $2r$ variables. Their common
+zero set, intersected with the indicated open conditions, is locally
+closed. Chevalley's constructibility theorem makes its image under
+$S$ a constructible subset of $\C$, hence finite or cofinite.
+
+For positive integral $m_h$ put $f(X)=\prod_h(X-z_h)^{m_h}$.
+The $i$th series is $T^S f(z_i+1/T)$. For $1\le k<S$ its
+coefficient of $T^k$ vanishes precisely when $z_i$ is a witness
+for $F_k$. For $k\ge S$ the coefficient vanishes at every node.
+Thus counterexamples give points of \eqref{eq:weight}.
+
+Conversely, suppose only that $S=n$ is a positive integer.
+Translate the nodes so all $z_i\ne0$, and write
+\[
+  A(T)=\prod_h(1-z_hT)^{m_h}=\sum_{j\ge0}b_jT^j .
+\]
+The $i$th series in \eqref{eq:weight} equals
+$(1+z_iT)^n A(T/(1+z_iT))$. For $k>n$ its coefficient is
+\[
+  \sum_{j=0}^k b_j\binom{n-j}{k-j} z_i^{k-j}.
+\]
+Every summand with $j\le n$ is zero. Inductively, those with
+$n<j<k$ also vanish, leaving $b_k$ for every $i$. Thus $b_k^r=0$
+by \eqref{eq:weight}. This proves that $A$ is a polynomial.
+Its logarithmic derivative
+\[
+  \frac{A'(T)}{A(T)}=\sum_h\frac{m_h}{T-1/z_h}
+\]
+has residue $m_h$ at each of the distinct poles. Each residue is a
+positive integer, the multiplicity of a zero of $A$. We are therefore
+in the integral case already considered. Prime degrees are impossible
+by the preceding normalization argument, so the image misses
+infinitely many positive integers and cannot be cofinite.
+\end{proof}
+
+The conditions on the individual weights are essential. For example,
+the nodes $(0,1,\sqrt2)$ with weights $(\sqrt2-1,1,1)$ satisfy
+\eqref{eq:weight}. The coefficient of $T$ vanishes at $1$, the
+coefficient of $T^2$ vanishes at $\sqrt2$, and the series at $0$
+has degree two. Thus the equations admit positive nonintegral weights.
+
+\input{recurrence}
+\input{moments}
+\input{five}
+\input{six}
+\input{sparse}
+\input{terms}
+\appendix
+\input{arithmetic}
+\input{local}
+\input{references}
+\end{document}

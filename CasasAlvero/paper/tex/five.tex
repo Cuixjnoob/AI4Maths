@@ -1,0 +1,200 @@
+\section{Excluding five distinct roots}\label{sec:five}
+
+Write $M=\max_i m_i$ and $N=n-M$. We have $M\ge2$ by the
+condition on $f'$. We first give the reduction for at most four
+roots, following the alternating-witness argument of
+\cite[Theorem~13]{clo}. We then combine a finite rank test
+and a moment calculation to exclude five.
+
+\begin{lemma}\label{lem:defect}
+For any counterexample and any root of multiplicity $n-N$, one has
+$n\mid L_N$.
+\end{lemma}
+\begin{proof}
+Put that root at zero and normalize at $p$ as in
+Section~1. Then $a_k=0$ for $k>N$. If $p^e\mid n$ and $p^e>N$,
+then $p\mid\binom nk$ for $1\le k\le N$, by
+$k\binom nk=n\binom{n-1}{k-1}$. Integrality of the $a_k$
+would give $\bar f=X^n$, which is impossible.
+\end{proof}
+
+\subsection{At most four distinct roots}
+
+For $k\le N$ the order $n-k$
+is at least $M$, so $w_k$ lies in the relative interior of the convex
+hull of the roots. To see this, a zero of the derivative which
+is not inherited from a zero of its parent polynomial is a strictly
+positive weighted average of the distinct parent roots. This follows
+by conjugating the logarithmic derivative equation, with weights
+proportional to the multiplicities divided by squared distances.
+At a boundary point a supporting line therefore allows only the
+inherited zeros until its multiplicity is exhausted. Indeed all
+successive root sets stay in the hull and have the same mean in
+its relative interior, so no such set lies on a supporting line.
+
+If $N\le4$, the conditions $N+2\le n$ and $n\mid L_N$ leave
+only $(N,n)=(3,6),(4,6),(4,12)$. To remove the first two cases,
+we record one further restriction. If $q=p^e\Vert n$ and $2q>N$,
+then
+\begin{equation}\label{eq:ndigits}
+ n/q\equiv1\pmod p .
+\end{equation}
+Indeed, in the normalization of Lemma~\ref{lem:defect},
+$\bar f=X^n+\overline{(n/q)}\,\bar a_q X^{n-q}$ since
+$\binom nq\equiv n/q\pmod p$, by the expansion of
+$(1+T^q)^{n/q}$ in characteristic $p$. A unit root forces
+$\bar a_q\ne0$. A witness for $\bar F_q=X^q+\bar a_q$ is then
+a unit. Substitution in $\bar f$ proves \eqref{eq:ndigits}.
+Take $q=3$ to exclude $n=6$ in this range.
+
+Suppose there are at most four roots. If only one point $b$
+serves as witness for $F_1,\ldots,F_N$, then $F_N=(X-b)^N$.
+A root $a$ of multiplicity $M$ differs from $b$, since
+$f^{(M)}(a)\ne0$. Scale $a,b$ to $0,1$. Integrating $M$ times
+from zero gives $f(1)$ proportional by a nonzero constant to
+$\int_0^1 (1-x)^{M-1}(x-1)^N\,dx\ne0$, a contradiction.
+Thus there must be two distinct interior roots. This requires
+four collinear points.
+
+After an affine change the roots are real. For a real-rooted
+polynomial, Rolle's theorem and degree counting give exactly one
+simple critical point in each gap between distinct roots, and all
+multiple critical points are inherited. Thus every derivative of
+order at least $M$ has simple roots. Consecutive witnesses among
+$w_1,\ldots,w_N$ must differ. Normalize $w_1=0,w_2=1$.
+If $N\ge5$ the forced prefix $01010$ gives
+$F_5=X(X^2-5)^2$ by \eqref{eq:rec}, an impossibility.
+
+For $(N,n)=(4,12)$ we have $F_4=X^4-6X^2+5$. If $a$ is the root
+of multiplicity eight, $f(0)=f(1)=0$ rules out $a=0,1$ since
+$F_4>0$ on $(0,1)$ and the eight integrations start at $a$.
+At $b=0,1$ the integral
+$\int_0^1 t^7 F_4(b+(a-b)t)\,dt$ must vanish. Clearing
+denominators and dividing the second equation by $a-1$ gives
+\[
+ 10a^4-72a^2+75=0,\qquad
+ 33(a-1)^3+144(a-1)^2-352=0 .
+\]
+The resultant is $2\,600\,943\,253\ne0$.
+
+\subsection{Five roots with \texorpdfstring{$N\le8$}{N at most eight}}
+
+Suppose now that there are exactly five distinct roots, so $N\ge4$.
+Take the other four multiplicities in nondecreasing order,
+$1\le b_1\le\cdots\le b_4$, with $N=\sum b_i\le8$.
+For each divisor $n$ of $L_N$ with $n\ge N+b_4$, append $M=n-N$.
+There are 185 lists. For each possible multiplicity of the mean
+root, choose one representative among roots of that multiplicity
+and put it at zero. The equation $\sum m_i x_i=0$ eliminates
+one of the four remaining coordinates, leaving three variables.
+
+Choose the witnesses for $F_2,F_3,F_4$ independently from all five
+labels, allowing repetitions. Put $e_j=[X^{n-j}]f(X)$, with $e_0=1$,
+and $p_j=\sum_i m_i x_i^j$. The three required forms have degrees
+$k=2,3,4$ and are
+\[
+  G_k=\sum_{j=0}^k\binom{n-j}{k-j} e_j w_k^{k-j},
+  \qquad j e_j=-\sum_{a=1}^j e_{j-a}p_a \quad(j\ge1).
+\]
+These are coefficients of $f(w_k+X)$ at degree $n-k$. Form a
+matrix with columns the 36 monomials of degree seven and rows
+the coefficients of all monomial multiples of the $G_k$ of degree
+seven. There are $21+15+10=46$ rows.
+
+For all $73\,625$ choices the matrix has rank 36 modulo
+$1\,000\,000\,007$. The denominators in the elimination and
+Newton identities are units there since $n\le L_8=840$.
+A nonzero maximal minor after reduction is nonzero over $\Q$.
+Thus the three forms generate all monomials of degree seven in
+characteristic zero and have no common zero except the origin.
+The five distinct roots cannot occur.
+
+\subsection{Witnesses for the highest derivatives}
+
+Now $N\ge9$, and hence $n\ge11$. If the five points are noncollinear, at most two roots are interior.
+They must supply at least two labels in $w_1,\ldots,w_9$, by
+the following observation.
+
+\begin{lemma}\label{lem:four}
+No four consecutive witnesses among $w_1,\ldots,w_N$ are equal.
+\end{lemma}
+\begin{proof}
+At a root $b$ of multiplicity $m$, write
+$f(b+X)=X^m H(X)$. Put $D(X)=\prod_{x_i\ne b}(X+b-x_i)$.
+Then $D(0)\ne0$, $\deg D=4$, and $DH'=GH$ for a polynomial $G$
+of degree at most three. Comparing coefficients of $X^j$ expresses
+$(j+1)D(0)[X^{j+1}]H$ through the coefficients of $H$ at
+$j,j-1,j-2,j-3$. Four consecutive zeros among the coefficients
+through degree $\deg H$ would force the leading coefficient to
+vanish. Each witness at $b$ in the stated range gives such a
+coefficient zero at index $n-k-m\ge0$.
+\end{proof}
+
+Normalize the two labels to $0,1$ with $w_1=0$.
+We must test binary words of length nine starting in zero without
+four identical consecutive letters.
+
+If the five points are collinear, take them to be real. The
+three interior roots suffice as an alphabet. As above,
+consecutive witnesses differ. Normalize $w_1=0,w_2=1$ and call
+the third interior point $u$. The same $F_5$ calculation forbids
+the prefix $01010$. We test all remaining words of
+length eight on $0,1,u$, including those omitting $u$.
+
+\subsection{Eliminating the unobserved roots}
+
+For each word of length $l$, compute $a_k$ by \eqref{eq:rec},
+$e_k=\binom nk a_k$, and
+\[
+ p_k=-k e_k-\sum_{j=1}^{k-1} e_j p_{k-j}\quad(1\le k\le l).
+\]
+Use the following filtered sums at $i\ge1$:
+\[
+\begin{array}{c|c|c|c}
+ \text{alphabet}&l&q_i&h\\ \hline
+ 0,1&9&p_{i+1}-p_i&3\\
+ 0,1,u&8&p_{i+2}-(1+u)p_{i+1}+u p_i&2
+\end{array}
+\]
+In each case $q_i$ is a sum $\sum_{b} c_b b^i$ over the $h$
+roots outside the alphabet. All $b$ are distinct and nonzero,
+and $c_b$ is the multiplicity at $b$ times $b-1$ in the first
+case and times $(b-1)(b-u)$ in the second. In particular
+$c_b\ne0$.
+
+Set $V_i=(q_i,\ldots,q_{i+h})$. Let $\Delta$ be the determinant
+of the first $h$ columns of $V_1,\ldots,V_h$, and $A,B$ the
+determinants obtained by appending to these full rows $V_{h+1}$
+and $V_{h+2}$, respectively. The necessary conditions are
+\begin{equation}\label{eq:hankel}
+ \Delta\ne0,\qquad A=B=0 .
+\end{equation}
+Indeed $\Delta$ is a squared Vandermonde determinant times
+$\prod_b c_b b$, and the full rows lie in the span of the $h$
+vectors $(1,b,\ldots,b^h)$. The largest moment needed is $p_l$.
+The computation scales all moments by $l!$ to work over $\Z$.
+
+For the binary words, take the integer roots $n\ge11$ of
+$\gcd(A,B)$ in $\Q[n]$. For the ternary words put
+$U=u(u-1)\Delta$ and divide $A,B$ separately by their gcd
+with $U$ repeatedly until the gcd is constant. Call the results
+$A_*,B_*$. Any solution with $U\ne0$ persists. Take the integer
+roots $n\ge11$ of $\operatorname{Res}_u(A_*,B_*)$. The polynomials
+used to select integer roots are all nonzero. The complete counts
+are
+\[
+\begin{array}{c|r|r|r|r}
+ &\text{words}&\text{no candidate}&
+     \text{only } n=54&\text{only }n=15\\ \hline
+ \text{binary}&149&145&4&0\\
+ \text{ternary}&56&52&0&4
+\end{array}
+\]
+All four binary exceptions have $\Delta(54)=0$.
+In the four ternary exceptions, take the gcd of
+$A_*(15,u)$ and $B_*(15,u)$ and again remove all factors shared
+with $U(15,u)$. In each case only a nonzero constant remains.
+Thus no word satisfies \eqref{eq:hankel} at an admissible point.
+Together with the small-$N$ computation this proves
+the five-root exclusion in Theorem~\ref{thm:five}. Both computations are implemented in
+\texttt{verify\_five.py}.

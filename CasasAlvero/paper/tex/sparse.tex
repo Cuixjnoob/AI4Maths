@@ -1,0 +1,654 @@
+\section{An obstruction for four-term polynomials}
+\label{sec:sparse}
+
+We prove Theorem~\ref{thm:terms} first at the mean, then at any
+other root, and finally at points outside the root set.
+Translating the mean to zero gives
+\[
+ f(X)=X^n+\sum_{j\in S}d_j X^{n-j},
+ \qquad S\subseteq\{2,\ldots,n-1\},\qquad d_j\ne0.
+\]
+For $j\notin S$ with $1\le j<n$, zero itself is a witness.
+
+\begin{theorem}\label{thm:sparse}
+If $f$ shares a root with each derivative of order $1,\ldots,n-1$,
+then in centred form either $f=X^n$ or $|S|\ge4$.
+\end{theorem}
+
+The arithmetic part of the proof uses a simultaneous divisibility
+condition on three binomial coefficients in a row of Pascal's triangle.
+It leaves two families in even degree. In both families the linear
+coefficient is nonzero, so the witness for the first derivative must
+be a nonzero multiple root. This last condition supplies the obstruction
+that the divisibility test misses.
+
+\subsection{A divisibility test at a single surviving index}
+
+\begin{lemma}\label{lem:sparse-div}
+Write $N_j=\binom nj$. Suppose that $f(0)=0$ and all the witnesses
+exist. The following conditions hold for any nonempty support $S$,
+even when $1\in S$:
+\[
+ \gcd_{j\in S}N_j=1,
+ \qquad
+ \gcd_{j\in S\setminus\{a\}}N_j\mid N_a-1
+ \quad(a\in S,\ |S|\ge2).
+\]
+\end{lemma}
+
+\begin{proof}
+Use the number-field specialization in Section~1 with the prescribed
+nonzero coefficients. For a prime $p$ normalize at the root zero.
+At least one nonleading coefficient is a unit, since otherwise
+reduction gives $X^n$.
+
+Put $d_0=N_0=1$ and let $z_j$ be a witness for $j\in S$.
+The Taylor coefficient of order $n-j$ at $z_j$ gives
+\begin{equation}\label{eq:sparse-rec}
+ \frac{d_j}{N_j}
+ =-\sum_{i\in\{0\}\cup S,\ i<j}
+ \binom ji \frac{d_i}{N_i}z_j^{j-i}.
+\end{equation}
+Thus all $d_j/N_j$ are integral, proving the first claim.
+If $p^e$ divides $N_j$ for all $j\ne a$ in $S$, then $d_a$ is a unit.
+The original, undivided witness equation is
+\[
+ d_a=-N_a z_a^a-\sum_{i\in S,\ i<a}
+ \binom{n-i}{a-i}d_i z_a^{a-i}.
+\]
+It implies that $z_a$ is a unit and
+$d_a\equiv-N_a z_a^a\pmod{p^e}$. Since $f(z_a)=0$, we also have
+$d_a\equiv-z_a^a\pmod{p^e}$. This proves the asserted divisibility.
+\end{proof}
+
+We adapt the orbit polynomial and discriminant argument of Van Doorn
+and Rocca~\cite[Section~5.1]{vdrocca}, who credit L. Price.
+We derive the discriminant recursively to obtain a bound uniform in
+the two indices.
+
+\begin{lemma}\label{lem:sparse-gcd}
+If $1\le i\le j\le n/2$ and $G=\gcd(N_i,N_j)$, then
+\[
+ G\ge \frac{\binom ni}{\binom ji}\ge 2^i.
+\]
+For $i\ge2$ one also has
+\begin{equation}\label{eq:sparse-disc-bound}
+ G\ge\left[1.17\,(1-i/n)(n/i)^{1/4}\right]^i .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The first bound follows from
+$N_j\binom ji=N_i\binom{n-i}{j-i}$.
+For integers $k\le\min(u,v)$ put
+\[
+ R_k(u,v;Z)=\sum_{h=0}^k\binom{u}{k-h}\binom vh Z^h.
+\]
+Every coefficient of $R_i(j,n-j;Z)$ is divisible by $N_i/G$.
+Indeed, multiplying it by $N_j$ gives
+$N_i\binom ih\binom{n-i}{j-i+h}$ by counting two subsets
+of sizes $i,j$ with intersection of size $i-h$.
+
+Write $F=R_k(u,v;Z)$, $k\ge2$. The coefficient ratios give
+\[
+ F'=v R_{k-1}(u,v-1;Z),\quad
+ Z(1-Z)F''+[u-k+1+(v+k-1)Z]F'-kvF=0 .
+\]
+Let $L$ be the leading coefficient. The discriminant formula and
+the differential equation give
+\[
+ |\operatorname{disc}F|=k^kL^{k-1}\prod_{F'(r)=0}|F(r)|,
+ \qquad F(r)=\frac{r(1-r)F''(r)}{kv}\quad(F'(r)=0).
+\]
+All products count multiplicity. At the roots of $F'$ we have
+\[
+ \prod |r(1-r)|=\frac{F'(0)F'(1)}{(kL)^2},\qquad
+ \prod |F''(r)|=\frac{|\operatorname{disc}F'|}{(kL)^{k-3}}.
+\]
+Using $F'(0)=v\binom u{k-1}$ and
+$F'(1)=v\binom{u+v-1}{k-1}$, we obtain
+\[
+ |\operatorname{disc}F|=
+ k^{2-k}v^{k-1}\binom u{k-1}\binom{u+v-1}{k-1}
+ |\operatorname{disc}R_{k-1}(u,v-1;Z)|.
+\]
+Starting with discriminant $1$ in degree one and collecting factors
+yields the nonzero absolute discriminant
+\[
+ \prod_{h=1}^i h^{h-2i+2}
+ [(j-i+h)(n-j-i+h)]^{h-1}(n-i+h)^{i-h}
+\]
+for $R_i(j,n-j;Z)$. It is divisible by $(N_i/G)^{2i-2}$.
+Bounding the bracket by $n^2/4$ and the last base by $n$, we find
+\[
+ G\ge
+ \frac{n(n-1)\cdots(n-i+1)\,2^{i/2}}
+ {n^{3i/4}(\prod_{h=1}^i h^h)^{1/(2i-2)}}.
+\]
+Since $\prod_{h=1}^i h^h\le i^{i(i+1)/2-1}$ and
+$\sqrt{2}/i^{1/(2i)}\ge\sqrt{2}/3^{1/6}>1.17$,
+this implies \eqref{eq:sparse-disc-bound}.
+\end{proof}
+
+\subsection{Reduction to two families}
+
+For $|S|=1$ the first condition of Lemma~\ref{lem:sparse-div}
+is impossible. For $|S|=2$ it contradicts
+Lemma~\ref{lem:sparse-gcd}, after replacing each index $j$ by
+$\min(j,n-j)$. If $|S|=3$, these replacements must give three
+distinct indices for the same reason. Write them as $a<b<c\le n/2$,
+and put $A=N_a$, $B=N_b$, $C=N_c$. Then
+\begin{equation}\label{eq:sparse-triple}
+ \gcd(B,C)\mid A-1,\qquad
+ \gcd(A,C)\mid B-1,\qquad
+ \gcd(A,B)\mid C-1 .
+\end{equation}
+
+\begin{proposition}\label{prop:sparse-sieve}
+If $1\le a<b<c\le n/2$ satisfy \eqref{eq:sparse-triple}, then $n=2m$, $m\ge100000$ odd, and
+$(a,b,c)=(1,2,m)$.
+\end{proposition}
+
+\begin{proof}
+First take $a\ge2$ and write $M=n/a$.
+Since $\gcd(A,B,C)=1$ and
+$A\binom{n-a}{b-a}=B\binom ba$, we have
+$\gcd(A,C)\mid\binom ba$.
+If $M\ge16384$, then
+\[
+ \binom ba\ge[1.17(1-1/M)M^{1/4}]^a
+ > (5^5/4^4)^a\ge\binom{5a}a .
+\]
+The last bound follows from the binomial theorem at probabilities
+$1/5,4/5$. Thus $b>5a$.
+Also $2^b\le\gcd(B,C)<A\le(eM)^a$, so
+$b/n<\log_2(eM)/M<0.01$.
+The function $t\mapsto [1.15(n/t)^{1/4}]^t$ is increasing for
+$0<t\le n/100$, by logarithmic differentiation. Consequently,
+\[
+ \gcd(B,C)\ge[1.15(n/b)^{1/4}]^b
+ \ge[1.15(M/5)^{1/4}]^{5a}>(eM)^a ,
+\]
+a contradiction. Here $1.15^5\cdot 16384^{1/4}/5^{5/4}>3$.
+The same argument starting with $2^b<A$ works when $a=1$,
+$b\ge5$ and $n\ge16384$.
+
+For $n\ge2011000$, Schoenfeld's short interval theorem
+\cite[Theorem~12]{sparse-schoenfeld} gives a prime
+$p\in(n(1-1/16598),n)$, since its left endpoint is at least
+$2010759.9$. When $a\ge2$ we already have $a>n/16384$, so that
+$n-p<a$. Every $N_i$ with $a\le i\le n/2$ is then divisible by
+$p$, contradicting \eqref{eq:sparse-triple}.
+
+For $a=1$ put $h=n/\gcd(n,c)$. The equality
+$\gcd(n,B,C)=1$ implies $h\mid b$: for every prime power
+$p^e\Vert n$, at least one of $b,c$ is divisible by $p^e$.
+Indeed $p\nmid N_i$ implies $p^e\mid i$ by the identity
+$iN_i=n\binom{n-1}{i-1}$. In particular $2\le h\mid b$.
+For $b=3,4$ this forces $c=n/h$, with $h\in\{2,3,4\}$.
+Take $j=2$ if $h=3,4$, and $j=3$ if $h=2$ (so $b=4$).
+If a prime power $q=p^e>4$ divides $n-j$, then $p\nmid n-1$
+and $p\mid B$ because $j<b<q$.
+Here and below we use the elementary carry test
+\begin{equation}\label{eq:sparse-carry}
+ i\bmod p^e> n\bmod p^e\quad\Longrightarrow\quad p\mid N_i ,
+\end{equation}
+which follows by applying the factorial valuation formula to $N_i$.
+By \eqref{eq:sparse-triple}, $p\nmid C$, so $c\equiv r\pmod q$
+for $0\le r\le j$. Then $q\mid j-hr$, which is impossible since
+the possible absolute values are $1,2,3,4,6$.
+Hence $n-j\mid12$.
+
+The remaining finite check for $b\ge3$ is given in
+\texttt{check\_sparse.py}. We describe the exact loops so that the
+calculation does not depend on a particular implementation.
+For $6\le n<2011000$, let $p_0$ be the largest prime at most $n$.
+Take $a\le\min(n-p_0,\lfloor n/2\rfloor-2)$, using
+$a>n/16384$ for $a\ge2$, and allowing $a=1$ only for $n<16384$.
+The restriction $a\le n-p_0$ follows by the preceding common
+prime argument. Set
+\[
+ b_* = \min(\lfloor\log_2(A-1)\rfloor,\lfloor n/2\rfloor-1).
+\]
+For $a+2\le c\le n/2$ discard $c$ whenever the largest prime
+power $q$ dividing some $n-j$, $0\le j<a$, satisfies $q>b_*$
+and $c\bmod q>j$. Indeed, by \eqref{eq:sparse-carry} its prime
+divides all of $A,B,C$. For each remaining $c$, test
+\eqref{eq:sparse-triple} for $\max(3,a+1)\le b\le\min(b_*,c-1)$.
+It suffices to take multiples of $n/\gcd(n,\operatorname{lcm}(a,c))$,
+since $n\mid\operatorname{lcm}(a,b,c)$ by the same prime power
+argument used for $h$. The loops reach $1{,}440{,}704$ pairs $(n,a)$
+and test $137{,}393$ triples in the last step. No triple survives.
+
+Finally, for $b=2$ we have $a=1$, $h=2$, $n=2m$ and $c=m$.
+If $m$ is even, $A,B,C$ are all even. If $m$ is odd then
+$\gcd(A,B)=m$, so $\binom{2m}{m}\equiv1\pmod m$.
+The same script checks that this fails for all odd $3\le m<100000$.
+It first discards cases where the congruence fails modulo a prime
+divisor $p$ of $m$, using the expansion of $(1+X)^{2m}$ modulo
+$p$ in powers of $X^{p^j}$. The only remaining value is $m=5831$,
+for which $\binom{11662}{5831}\equiv2976\pmod{5831}$.
+\end{proof}
+
+\subsection{The family with a term of degree \texorpdfstring{$2m-2$}{2m-2}}
+
+For the rest of the proof take $n=2m$ with $m\ge100000$,
+and write
+\[
+ \gamma=\binom{2m}{m},\qquad
+ 3.99^m<4^m/(2m+1)\le\gamma\le4^m.
+\]
+The middle bound follows by summing the binomial coefficients.
+We may assume all coefficients and witnesses algebraic as in
+Lemma~\ref{lem:sparse-div}. Scale the witness for $m$ to $1$.
+In either remaining family the coefficient of $X$ is nonzero,
+so $F(X)=f(X)/X$ has a nonzero multiple root $s$.
+
+\begin{lemma}\label{lem:sparse-first}
+The support $\{2,m,2m-1\}$ is impossible.
+\end{lemma}
+\begin{proof}
+Let $x$ be a witness for $2$, and set
+$B=m(2m-1)$, $T=Bx^2$, and $k=(m-1)/(2(2m-1))$.
+The witness equations at $x$ and $1$ give
+\[
+ F(X)=X^{2m-1}-TX^{2m-3}+DX^{m-1}+E,
+ \qquad D=\gamma(kT-1).
+\]
+The root equations are
+\[
+ E=T-1-D=(B-1)x^{2m-1}-Dx^{m-1}.
+\]
+If $|T|\le20$ then $|x|<0.001$. Subtracting the two formulas
+for $E$ and using $(B-1)|x|^{2m-1}\le20|x|^{2m-3}$ yields
+$|D|\le22$ and $|E|\le43\cdot 0.001^{m-1}$.
+Now $|kT-1|\le22/\gamma$ gives $|T-4|<0.01$ and hence
+$2<|D|<4$. If $|T|>20$, then
+$\gamma|T|/8<|D|<\gamma|T|$ and $|E|\le2|D|$.
+
+By $F(s)=F'(s)=0$ we have
+\begin{align*}
+ (m-1)D&=s^{m-2}[(2m-3)T-(2m-1)s^2],\\
+ (m-1)E&=m s^{2m-3}[s^2-(1-2/m)T].
+\end{align*}
+The first equation gives $|s|>0.99$ for $|T|\le20$, and
+$|s|>3$ for $|T|>20$, by bounding its right side at the indicated
+radii. Thus $|E/D|\,|s|^{1-m}<m^{-3}$ in both cases. Division gives
+\[
+ |s^2-(1-2/m)T|
+ \le 2m^{-3}(|T|+|s|^2)\le6m^{-3}|T|.
+\]
+In particular $|s|>0.99\sqrt{|T|}$. The first bracket differs from
+$(2-2/m)T$ by at most $12m^{-2}|T|$, giving
+$(m-1)|D|\ge |s|^{m-2}|T|$. If $|T|\le20$, then
+$|s|>1.9$ contradicts $|D|<4$. Otherwise $|s|>4.4$ contradicts
+$|D|<4^m|T|$.
+\end{proof}
+
+\subsection{The family with a nonzero quadratic term}
+
+Here $F(X)=X^{2m-1}-\gamma X^{m-1}+DX+E$ and $D+E=\gamma-1$.
+Let $z_1=s$ and let $z_2=y$ be a nonzero root of both $f$ and
+$f''$. For $i=1,2$ put $t_i=a_i/b_i$ with
+\[
+ (a_1,b_1)=(m-1,2m-1),\qquad
+ (a_2,b_2)=(m(m-1)/2,m(2m-1)).
+\]
+For $z=z_i$, put $w_i=z_i^m/\gamma$. The equations
+$F'(s)=0$ and $f''(y)=0$ give, respectively,
+\begin{equation}\label{eq:sparse-D}
+ D=\gamma z_i^{m-2}(a_i-b_iw_i).
+\end{equation}
+The conditions $F(z_i)=0$ are then
+\begin{equation}\label{eq:sparse-root}
+ (a_i-b_iw_i)(z_i-1)
+ =z_i(1-w_i)-(1-\gamma^{-1})z_i^{2-m}.
+\end{equation}
+
+\begin{lemma}\label{lem:sparse-outer}
+Both witnesses satisfy $3.999\le|z_i|\le4$, and
+\[
+ |w_1-1/2|\le2/m,\quad |w_2-t_2|\le1/m^2,\quad
+ |w_2-1/4|\le1/m .
+\]
+Moreover, with $P(z)=z(z-1)$ and $k=1/(4t_2(1-t_2))$,
+\[
+ |P(s)-kP(y)|\le1600/m^2,\qquad 1.333\le k\le1.334.
+\]
+\end{lemma}
+
+\begin{proof}
+If $|z_i|\le2$, then $|w_i|<m^{-4}$ and
+$|D|/\gamma^2<m^{-2}$ by \eqref{eq:sparse-D}.
+If both moduli were at most $2$, equality of the two expressions
+for $D$ would give $|s/y|^{m-2}>m/3$.
+But \eqref{eq:sparse-root} gives
+\[
+ 1-\frac{\gamma-1}{D}
+ =z_i\left(1-\frac{1-w_i}{a_i-b_iw_i}\right).
+\]
+Each parenthesis differs from $1$ by at most $2/m$, so
+$|s/y|\le1+5/m$, contradicting $m/3>e^5$.
+
+For any $|z_i|>2$, division of \eqref{eq:sparse-root} by $z_i-1$
+gives $(b_i-2)|w_i-t_i|\le 2(1-t_i)+2^{2-m}<1.6$.
+This gives the displayed bounds on $w_i$ for each such index.
+Since $0.24<|w_i|<1$, we have
+$4(0.24/(2m+1))^{1/m}\le |z_i|\le4$,
+and the lower bound exceeds $3.999$.
+Set $A_1=1/4$, $A_2=t_2(1-t_2)$. Then
+\[
+ \frac{D}{\gamma^2}P(z_i)
+ =w_i(1-w_i)-\frac{\gamma-1}{\gamma^2}z_i=A_i+\delta_i,
+ \qquad |\delta_i|\le5/m^2.
+\]
+For $i=1$ this uses $w_1(1-w_1)=1/4-(w_1-1/2)^2$.
+As $A_i>0.18$ and $|P(z_i)|\le20$, we have
+$|D|/\gamma^2>0.009$. This excludes an index of modulus at most $2$.
+Subtracting the two estimates with ratio $k=A_1/A_2$ gives the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:sparse-conjugates}
+The system \eqref{eq:sparse-D}--\eqref{eq:sparse-root} has at most two
+ordered pairs $(s,y)$ over $\mathbb C$ with $s,y,D\ne0$.
+Every such pair has $\operatorname{Im}(s/y)\ne0$.
+\end{lemma}
+
+\begin{proof}
+Put $u=s/y$, $x=\operatorname{Re}u$, $r=|u|$ and $Y=|y|$.
+By Lemma~\ref{lem:sparse-outer}, $0.999\le r\le1.001$,
+$3.999\le Y\le4$ and
+\begin{equation}\label{eq:sparse-ratio}
+ |(u^2-k)y-(u-k)|\le410/m^2.
+\end{equation}
+Taking the difference of squared moduli gives $|H|\le2100/m^2$,
+where
+\[
+ H(x,r,Y)=Y^2[(r^2+k)^2-4kx^2]-r^2-k^2+2kx .
+\]
+The parameter bounds give
+\[
+ H(-0.99,r,Y)<-1,\quad H(-0.95,r,Y)>3,\quad H(1.001,r,Y)>1.
+\]
+As a function of $x$, $H$ is concave and
+increases on the negative axis. Thus $-0.99<x<-0.95$ and
+$|\operatorname{Im}u|>0.13$.
+
+Consider two solutions with the same sign of $\operatorname{Im}u$,
+and write $\Delta$ for their difference.
+For $v_1=1/2$, $v_2=t_2$ we have
+\[
+ \big||z_i|-(\gamma v_i)^{1/m}\big|\le34/m^2.
+\]
+Indeed $|\log|w_i|-\log v_i|\le2/(0.24m)$ and the relevant radii
+are at most $4$. Therefore $|\Delta Y|\le68/m^2$ and
+$|\Delta r|\le40/m^2$. On the box just found,
+$|H_r|\le160$, $|H_Y|\le45$, and $H_x\ge150$,
+so the mean value theorem gives
+\[
+ |\Delta x|\le(4200+160\cdot40+45\cdot68)/(150m^2)<100/m^2.
+\]
+Using $(\operatorname{Im}u)^2=r^2-x^2$ and the common sign gives
+$|\Delta u|\le1200/m^2$.
+Since $|u^2-k|>0.32$, subtracting \eqref{eq:sparse-ratio}
+for the two pairs gives
+\[
+ |\Delta y|\le\frac{820+(1+2\cdot1.001\cdot4)1200}{0.32m^2}
+ <37000/m^2 .
+\]
+Thus $|\Delta z_i|\le50000/m^2\le0.5/m$ for both indices.
+
+Finally, \eqref{eq:sparse-root} can be written as
+\[
+ \frac{z^m}{\gamma}
+ =J_i(z):=\frac{a_i-h(z)+(1-\gamma^{-1})z^{2-m}/(z-1)}{b_i-h(z)},
+ \qquad h(z)=\frac{z}{z-1}.
+\]
+On the segment joining $z=z_i$ to $z'=z_i+\Delta z_i$ we have
+$|z|>3$. There $|h|\le1.5$, $|h'|\le1/4$,
+and the term containing $z^{2-m}$ and its derivative have modulus
+less than $1$. The quotient rule gives $|J_i'|<1$.
+In contrast, since $m|\Delta z_i/z|<0.2$, the binomial expansion
+gives
+\[
+ \frac{|(z')^m-z^m|}{\gamma}
+ \ge\frac{m|z|^{m-1}}{2\gamma}|\Delta z_i|
+ \ge0.03m|\Delta z_i| .
+\]
+For the first inequality the sum of terms of order at least two,
+after factoring out $z^m$, is bounded by $e^t-1-t<t/2$ for
+$0<t=m|\Delta z_i/z|<0.2$.
+Hence $z'=z$. Each sign allows at most one pair.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:sparse}]
+Suppose that the second family has a solution. By
+Lemma~\ref{lem:sparse-conjugates}, all embeddings of
+$K=\mathbb Q(s,y)$ into $\mathbb C$ yield at most two pairs.
+The quotient $s/y$ is nonreal, so $K$ is imaginary quadratic.
+Its norms of $s$ and $y$ are $|s|^2$ and $|y|^2$.
+
+Clearing \eqref{eq:sparse-root}, each $z=z_i$ satisfies
+\[
+ (b_i-1)z^{2m-1}-b_i z^{2m-2}
+ -\gamma(a_i-1)z^{m-1}+\gamma a_i z^{m-2}-(\gamma-1)=0.
+\]
+Fix any embedding of $K$ into $\overline{\mathbb Q}_p$.
+If $|z_i|_p>1$, then $p\mid b_i-1$ so $|b_i|_p=1$.
+The top two terms must tie, hence $|z_i|_p=|b_i-1|_p^{-1}$.
+Also \eqref{eq:sparse-D} gives $|D|_p=|z_i|_p^{2m-2}>1$.
+Conversely, if $|D|_p>1$ then both $|s|_p,|y|_p$ exceed $1$,
+and are equal. This can occur for at most one of the two embeddings:
+at least one of $s,y$ has two distinct conjugates, and the corresponding
+reciprocal polynomial has at most one root in the open unit disc.
+Indeed its linear coefficient is a unit if the disc contains a root,
+and the difference quotient at any two distinct points of the disc
+is then a unit. Consequently both rational norms have denominator
+dividing
+\[
+ \gcd(b_1-1,b_2-1)=\gcd(2(m-1),(m-1)(2m+1))=m-1 .
+\]
+The number $(m-1)(|s|^2-|y|^2)$ is thus an integer.
+But by the mean value theorem applied to $\log$ it equals
+\[
+ \frac{2(m-1)}m\,\xi^2\log|w_1/w_2|,\qquad
+ 3.999\le\xi\le4.
+\]
+Lemma~\ref{lem:sparse-outer} gives
+$|\log|w_1/w_2|-\log2|\le12.5/m$.
+The displayed quantity therefore lies strictly between $22.1$ and
+$22.3$, a contradiction. This disposes of the second family, and
+Lemma~\ref{lem:sparse-first} disposes of the first.
+Since the centred support cannot contain $1$, these are the two
+possibilities left by Proposition~\ref{prop:sparse-sieve}.
+\end{proof}
+\subsection{Expansion at an arbitrary root}
+
+\begin{theorem}\label{thm:sparse-all}
+If a characteristic-zero polynomial shares a root with each of its
+derivatives of positive order below its degree, then either it is a
+scalar multiple of a power of a linear polynomial or its Taylor
+expansion at \emph{every} root has at least five nonzero terms.
+\end{theorem}
+
+\begin{proof}
+Make $f$ monic and translate any root to zero.
+Theorem~\ref{thm:sparse} applies when $1\notin S$.
+The argument up to and including Proposition~\ref{prop:sparse-sieve}
+allows $1\in S$, so the only remaining supports are
+$\{1,2,m\}$ and $\{1,m,2m-2\}$ for $n=2m$, $m\ge100000$.
+Write
+\[
+ R=2m-1,\qquad B=mR,\qquad
+ \delta=\binom m2,\qquad \gamma=\binom{2m}m.
+\]
+The mean is a nonzero root. Scale it to $1$, so $d_1=-2m$.
+
+Choose an odd prime $p\mid R$ and let $e=v_p(R)$.
+Then $p^e\mid B$ and $p^e\mid\gamma$: for the latter, every
+$p^j$ with $1\le j\le e$ contributes a carry, since
+$m\bmod p^j=(p^j+1)/2$. In the $p$-adic normalization of
+Lemma~\ref{lem:sparse-div}, only $d_1$ can be a unit and hence
+it must be a unit. The mean is therefore a unit as well, so scaling
+it to $1$ retains integrality of all roots and all $d_j/N_j$.
+Reduction modulo the maximal ideal gives
+$X^{2m-1}(X-1)$. Its simple root $1$ implies that the only unit root
+of $f$ is $1$ itself.
+For each $j\in S\setminus\{1\}$, \eqref{eq:sparse-rec} shows that a
+nonunit witness implies $v_p(d_j)>e$. Since the two coefficients in
+question sum to $R$, at least one of the two witnesses equals $1$.
+
+\smallskip
+\noindent\emph{Case $S=\{1,2,m\}$.}
+Write $x,z$ for the witnesses for $2,m$. Set $k=\delta/B$.
+Then
+\begin{align*}
+ f(X)/X^m&=X^{m-2}(X^2-2mX+T)+D,\\
+ T&=B(2x-x^2),\quad D=R-T=-\gamma z^{m-2}(z^2-mz+kT).
+\end{align*}
+If $z=1$, these equations give $T=2R+R/(\gamma k-1)$,
+so $2R<T<2R+1$. The equation $2x-x^2=T/B$ forces either
+$0<x<0.1$ or $1.9<x<2$. In the first interval
+$|x^{m-2}(x^2-2mx+T)|<1$. In the second, the quadratic exceeds
+its value $4-4m+T>2$ at $2$. Neither interval gives
+$x^{m-2}(x^2-2mx+T)=-D\in(R,R+1)$.
+
+If $x=1$, then $T=B$. Equating the expressions for $D$ at $z$
+from the root and witness equations gives
+\[
+ (\gamma-1)z^2-m(\gamma-2)z+\gamma\delta-B=0 .
+\]
+Its monic constant term lies between $0.49m^2$ and $0.5m^2$,
+and the sum of its roots is positive and below $m$.
+Thus $|z|>0.7m$, $|\operatorname{Im}z|>0.4m$, and
+$\operatorname{Re}z<m/2$. The imaginary part of $z^2-2mz+B$
+has absolute value greater than $0.4m^2$. This contradicts
+$|z^{m-2}(z^2-2mz+B)|=|R-B|<2m^2$.
+
+\smallskip
+\noindent\emph{Case $S=\{1,m,2m-2\}$.}
+For witnesses $z,y$ at $m,2m-2$ the equations become
+\begin{align*}
+ f(X)/X^2&=X^{2m-3}(X-2m)+DX^{m-2}+E,\\
+ D&=\gamma z^{m-1}(m-z),\qquad E=R-D,\\
+ E&=B y^{2m-3}(2m-2-y)-\delta D y^{m-2}.
+\end{align*}
+If $y=1$, then $(\delta-1)D=B(2m-3)-R$, so $3R<D<5R$.
+For $|z|<1/2$ the two nonconstant terms of $f(z)/z^2$ have
+total modulus below $1$, contradicting $|E|>2R$.
+For $|z|\ge1/2$ we obtain
+$|m-z|\le5R\,2^{m-1}/\gamma<1$.
+This too is impossible, since then
+$|z|^{m-1}|z-2m|\ge(m-1)^m>|D|+|E|/|z|^{m-2}$.
+
+If $z=1$, then $D=\gamma(m-1)$ and $|E|<D$.
+Eliminating $E$ using $f(y)=0$, put
+\[
+ L=\frac{B-1}{\delta-1},\qquad
+ U=\frac{2B(m-1)-2m}{\delta-1},\qquad
+ y_0=\frac{U-2m}{L-1}=2m-\frac{2B}{B-\delta}.
+\]
+One obtains
+\[
+ D=y^{m-1}(U-Ly),\qquad
+ E=-y^{2m-3}(L-1)(y_0-y).
+\]
+Since $4<L<5$ and $0<U<10m$, the first identity gives $|y|>3$.
+Dividing the second by the first yields
+\[
+ |(U-Ly)-(U-Ly_0)|\le\frac{L}{L-1}3^{2-m}|U-Ly|.
+\]
+But $U-Ly_0=2m-y_0\in(2,4)$, so $1<|U-Ly|<5$ and
+$|y-y_0|<1$. Thus $|y|>m$ and $D>m^{m-1}$, contradicting
+$D\le4^m(m-1)$.
+\end{proof}
+\subsection{Expansion away from the roots}
+
+\begin{proof}[Proof of the five-term bound away from the roots]
+By Theorem~\ref{thm:sparse-all} we may suppose $n\ge5$ and that
+the chosen point is not a root. Translate the point to zero, make $f$
+monic, and scale its nonzero mean to $1$.
+Suppose at most four terms occur. The three-term possibility is
+$X^n-nX^{n-1}+n-1$, which would have to vanish at $2$ by the
+condition for $f^{(n-2)}$. This is impossible. Thus
+\[
+ f(X)=X^n-nX^{n-1}+A X^{n-j}+B,\qquad
+ 2\le j<n,\ AB\ne0,\quad A+B=n-1 .
+\]
+For $1\le k<j$, the only nonzero root of $f^{(n-k)}$ is $k$.
+Hence $f(k)=0$.
+
+If $j\ge4$, applying
+\[
+ A=\frac{k^{n-1}(n-k)-(n-1)}{k^{n-j}-1}
+\]
+at $k=2,3$ gives $A<2^j(n-2)$ and
+$A>3^{j-1}(n-3)$, respectively. These are incompatible since
+$3^{j-1}/2^j\ge27/16> (n-2)/(n-3)$.
+
+If $j=3$, then
+\[
+ A=4(n-2)+\frac{3n-7}{2^{n-3}-1}\in(4(n-2),4n).
+\]
+The cubic $g(X)=nX^3-n(n-1)X^2+(n-3)A$ satisfies
+$f'=X^{n-4}g$ and $g(0)>0>g(2)=(n-3)(A-4n)$.
+Thus $g$ has one negative and two positive roots.
+Since $f(1)=f(2)=0$ and $f'(2)<0$, there is a third positive root
+beyond $2$. Rolle's theorem accounts for both positive critical points
+strictly between these roots. The required multiple root $s$ must
+therefore be negative. Combining $f(s)=g(s)=0$ gives
+\[
+ s^{n-1}(2n-3s)=(n-3)(A-n+1)>0,
+\]
+so $n$ is odd. A prime degree is excluded by
+Lemma~\ref{lem:sparse-div} after translating any root to zero.
+Thus $n\ge9$. For $u=-s$,
+\[
+ u^2(n-1+u)=\frac{(n-3)A}{n}>
+ \frac{4(n-3)(n-2)}n>1.4^2(n+0.4).
+\]
+It follows that $u>1.4$, whereas
+$u^{n-1}=(n-3)(A-n+1)/(2n+3u)<2(n-3)<1.4^{n-1}$.
+The last inequality holds at $9$ and the ratio increases thereafter.
+
+It remains to treat $j=2$. Choose an odd prime $p\mid n-1$ if
+possible, and otherwise choose $p=2$. Put $e=v_p(n-1)$, so
+$e\ge2$ when $p=2$. In particular $p\mid\binom n2$.
+We can again work over a number field as in Lemma~\ref{lem:sparse-div}.
+In the normalization with all roots $p$-integral and one a unit,
+\eqref{eq:sparse-rec} still applies to the first two coefficients:
+the constant term contributes to neither derivative.
+Thus the coefficient at index $2$ is a nonunit.
+If the mean were a nonunit, the coefficient at index $1$ would also
+be a nonunit, and evaluation at the mean would imply the same for
+the constant term. This is impossible. Hence all roots remain
+$p$-integral when the mean is $1$.
+The reduction is $X^{n-1}(X-1)$, so the only unit root is $1$
+and it is simple.
+
+Let $s$ be a multiple root, with $t=v_p(s)>0$. The equations at $s$
+give
+\[
+ A=\frac{ns(n-1-s)}{n-2},\qquad
+ B=-\frac{s^{n-1}(n-2s)}{n-2}.
+\]
+If $t\ge e$, both valuations exceed $e$, contrary to $A+B=n-1$.
+Thus $t<e$, and
+$v_p(A)=2t=e$, $v_p(B)=(n-1)t$.
+Every nonunit root has valuation $t$: for a positive valuation
+less than $t$, the term $-nX^{n-1}$ has uniquely least valuation,
+and above $t$ the constant term does.
+
+A witness for $2$ satisfies $Y^2-2Y+2A/(n(n-1))=0$.
+If $p=2$ this forces valuation $1/2$, contradicting $t=e/2\ge1$.
+For odd $p$ the constant term is a unit, so the witness is $1$,
+forcing $A=\binom n2$.
+A witness $y$ for $3$ must now satisfy $y^2-3y+3=0$.
+In a complex embedding $|y|=\sqrt3$ and
+$\operatorname{Re}(y^2-ny+A)=(n-1)(n-3)/2$. Consequently
+\[
+ |y^{n-2}(y^2-ny+A)|\ge
+ 3^{(n-2)/2}(n-1)(n-3)/2>(n-1)(n-2)/2=|B|,
+\]
+contradicting $f(y)=0$.
+\end{proof}

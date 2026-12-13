@@ -1,0 +1,235 @@
+\section{A linear bound along a prime-power progression}\label{sec:linear}
+
+Fix a prime $p$ and an integer $m\ge2$ prime to $p$. In degrees
+$n=mp^e$ the previous estimates can be strengthened. We do not
+assume that the degree-$m$ problem has a positive answer in
+characteristic $p$. All valuations below have $v(p)=1$.
+
+\begin{theorem}\label{thm:linear}
+Put
+\[
+ J=(m-1)^m,\qquad K=1+m\lfloor\log_p(m-1)\rfloor,\qquad
+ A=4Kp^K,\qquad g=\lceil\log_p(4mJA)\rceil.
+\]
+For a counterexample with $r$ distinct roots in degree $n=mq$,
+where $q=p^e$ and $e\ge1$, we have
+\begin{equation}\label{eq:tower}
+       q < J A p^{K+1+(m-2)g} r .
+\end{equation}
+\end{theorem}
+
+Thus if the degree is multiplied repeatedly by the same prime,
+any counterexamples must retain a positive fraction of the degree
+as distinct roots. The fraction can be very small. The point of
+the proof is that we may choose the scale at which to group the
+roots. We use at most $m$ groups even when many roots have the
+same residue and their pairwise valuations are arbitrarily small.
+
+\subsection{Moments and groups of roots}
+
+Use the normalization of Section~1. Denote the distinct roots by
+$x_i$, their multiplicities by $b_i$, and put
+\[
+   L(P)=\frac{1}{n}\sum_i b_i P(x_i).
+\]
+Then $L(P)$ is integral for every polynomial $P$ with integral
+coefficients. Indeed $f'/n=F_{n-1}$ has integral coefficients,
+so the expansion of $f'/(nf)$ at infinity has integral
+coefficients $L(X^j)$ at $X^{-1-j}$, for all $j\ge0$.
+
+If $1\le j\le q/p^K$ and $w$ is a witness for $F_j$, then
+\begin{equation}\label{eq:smallmoment}
+       v\big(L((X-w)^j)\big)\ge K .
+\end{equation}
+In fact, for $i=1,\ldots,j$ the coefficient $d_i$ of $X^{n-i}$
+in $f(w+X)$ is $\binom ni F_i(w)$ and has valuation at least
+$e-v(i)\ge K$. Also $d_j=0$. Newton's identity, divided by $n$,
+gives
+\[
+ L((X-w)^j)=-\sum_{i=1}^{j-1} d_i L((X-w)^{j-i})-j d_j/n ,
+\]
+which proves \eqref{eq:smallmoment}.
+
+Partition the roots into groups by the equivalence relation
+$v(x_i-x_k)>D$ for some $0\le D<1/r$. For a group $C$ let
+$\mathbf 1_C$ denote its indicator on the roots. Its polynomial
+interpolant of degree at most $r-1$ has coefficients of valuation
+at least $-(r-1)D$. To see this, order the nodes of $C$ first.
+Divided differences of order $k$ on consecutive nodes have valuation
+at least $-kD$ by induction. On a list contained in one part of the
+indicator the positive-order differences vanish. On a mixed list the
+endpoints differ by an element of valuation at most $D$. Newton
+interpolation proves the coefficient estimate.
+
+Consequently $v(L(\mathbf 1_C))\ge-(r-1)D>-1$. Since the value
+is rational it is $p$-integral. In particular
+\begin{equation}\label{eq:groupmass}
+       \sum_{x_i\in C} b_i=q h_C,\qquad
+       h_C\in\Z_{>0},\qquad\sum_C h_C=m .
+\end{equation}
+At $D=0$ there are at least two groups. Every distinct valuation
+of a pairwise difference in $(0,1/r)$ increases the number of
+groups when $D$ reaches that value. There are therefore at most
+$m-2$ such valuations.
+
+We also need the moments inside each group. Choose a representative
+$z_C$ from $C$ and assume all differences within $C$ have valuation
+at least $B>0$. If $t$ is the number of distinct roots in $C$, then
+\begin{equation}\label{eq:insidemoment}
+ v\big(L(\mathbf 1_C(X-z_C)^l)\big)
+ \ge -(r-1)D+\max(0,l-t+1)B\qquad(l\ge0).
+\end{equation}
+The interpolant gives this bound through $l=t-1$. For later
+indices the moments obey the recurrence with characteristic
+polynomial $\prod_{x_i\in C}(Z-(x_i-z_C))$, each distinct root
+taken once. The coefficient at distance $a$ from the leading
+term has valuation at least $aB$, proving the bound by induction.
+
+\subsection{Choosing a scale and returning to index zero}
+
+\begin{proof}[Proof of Theorem~\ref{thm:linear}]
+Suppose that \eqref{eq:tower} fails. For
+$H_0=p^{\lceil\log_p(Ar)\rceil}$ consider the $m-1$ choices
+$H=H_0p^{ag}$, $0\le a\le m-2$. They all satisfy
+\[
+            Ar\le H,\qquad JH\le q/p^K.
+\]
+The intervals
+\[
+   \left(\frac{1}{4mJH},\frac{A}{H}\right)
+\]
+are disjoint and lie in $(0,1/r)$. By the count following
+\eqref{eq:groupmass}, at least one interval contains no valuation
+of a pairwise difference. Fix this $H$ and take
+$D=1/(4mJH)$ and $B=A/H$. The resulting $d$ groups have
+$2\le d\le m$, with valuations at least $B$ inside and at most
+$D$ across groups.
+
+For $1\le u\le J$ put $j=Hu$. If a witness $w$ for $F_j$ lies
+in group $C$, we claim that
+\begin{equation}\label{eq:groupvanish}
+  v\left(\sum_{E\ne C}\frac{h_E}{m}(z_E-z_C)^{Hu}\right)\ge K .
+\end{equation}
+First replace $w$ by $z_C$ in \eqref{eq:smallmoment}, expanding
+the difference by the binomial theorem. Then expand $(X-z_C)^j$
+in powers of $X-z_E$ in each group $E$. In either expansion
+all positive-order terms have valuation at least $K$ after
+applying $L$. Indeed, for $1\le l<H/p^K$,
+\[
+ v\binom jl\ge v(j)-v(l)\ge K+1
+\]
+absorbs the possible loss $(r-1)D<1$ in
+\eqref{eq:insidemoment}. For $l\ge H/p^K$ we have
+$(l-r+1)B\ge 4K-1$, since $rB\le1$. Thus the powers of $w-z_C$
+in the first expansion and the moment estimate
+\eqref{eq:insidemoment} in the second give the required precision.
+The constant terms now give \eqref{eq:groupvanish} by
+\eqref{eq:groupmass}.
+
+For $u\ge0$ put
+\[
+ P_u=\prod_C\left(\sum_{E\ne C}\frac{h_E}{m}
+                         \big((z_E-z_C)^H\big)^u\right).
+\]
+Each factor is integral and for $1\le u\le J$ some factor has
+valuation at least $K$. Expanding gives at most $(d-1)^d\le J$
+exponentials. Their bases are nonzero, of valuations between
+zero and $dHD\le1/(4J)$. Form the monic polynomial with these
+bases as roots, keeping repetitions. Its coefficients are integral
+and its constant term has valuation at most $1/4$. The associated
+recurrence at index zero therefore gives $v(P_0)\ge K-1/4$.
+But
+\[
+ P_0=\prod_C\frac{m-h_C}{m},\qquad
+ v(P_0)\le d\lfloor\log_p(m-1)\rfloor\le K-1,
+\]
+a contradiction. Excluding $E=C$ in \eqref{eq:groupvanish} is
+what makes this last value nonzero.
+\end{proof}
+
+\subsection{Reduction in one step and ramification}
+
+For ordinary residue classes two further conclusions follow. We
+keep the notation of Theorem~\ref{thm:linear}. A normalized
+polynomial over $\overline{\Q}_p$ has integral roots and at least
+two distinct residues.
+
+\begin{corollary}\label{cor:short}
+If $3\le m<p$, then every counterexample in degree $mq$ satisfies
+\[
+                 r>\frac{q}{p(m-2)^{m-1}} .
+\]
+\end{corollary}
+
+\begin{proof}
+Group by residue, so $D=0$. By \eqref{eq:groupmass} we have
+$\bar f=G^q$, with $G$ monic of degree $m$ and $d$ distinct
+roots. Since $\binom{mq}q\equiv m\pmod p$, comparing the
+coefficient of $T^q$ in $f(X+T)$ gives
+$\bar F_{(m-1)q}=(G'/m)^q$. A witness for this derivative
+forces a multiple root of $G$, so $d\le m-1$.
+
+Take the least power $H$ of $p$ with $H\ge r$, and put
+$J_0=(m-2)^{m-1}$. Suppose $HJ_0<q$. For $j=Hu$,
+$1\le u\le J_0$, the proof of \eqref{eq:smallmoment} gives
+positive valuation, since $i<q$ for all $i\le j$. In the two
+binomial expansions leading to \eqref{eq:groupvanish}, only
+indices divisible by $H$ can survive reduction, by Frobenius.
+For every such positive index the corresponding powers of
+$w-z_C$ and the moments in \eqref{eq:insidemoment} have positive
+valuation, since the index is at least $r$. Thus $P_1,\ldots,P_{J_0}$
+all reduce to zero. There are at most $(d-1)^d\le J_0$ bases, all
+units. The same recurrence forces $\bar P_0=0$, impossible
+since $0<m-h_C<p$. Hence $q\le HJ_0<prJ_0$.
+\end{proof}
+
+\begin{proposition}\label{prop:ram}
+Write $a=\lceil\log_p J\rceil$ and $C_*=2(2K+a)p^{2K+a}$.
+If $e\ge K+a$, any normalized counterexample of degree $mq$ over
+$\overline{\Q}_p$ has two roots whose difference has valuation
+strictly between $0$ and $C_*/q$. Consequently the absolute
+ramification index of any finite splitting field over $\Q_p$ is
+greater than $q/C_*$.
+\end{proposition}
+
+\begin{proof}
+Suppose all differences within ordinary residue classes have
+valuation at least $\delta=C_*/q$. For each such class $E$, put
+\[
+ G(X)=\prod_{x_i\in E}(X-x_i)^{b_i},\qquad
+ W=\deg G=q h_E,\qquad U=f/G .
+\]
+Then $G'/n$ is integral. In fact $f'/n=F_{n-1}$ is integral
+and $U$ is invertible modulo $G$ over the valuation ring since
+their resultant is a unit. Reducing $f'=G'U+GU'$ modulo $G$
+proves the assertion, as $\deg G'<W$.
+
+Write $R(T)=T^W G(z_E+1/T)=1+\sum_{i=1}^W d_i T^i$.
+For $1\le i<q$ we have $v(d_i)\ge i\delta$ and
+$v(d_i)\ge e-v(i)\ge1$ by integrality of $G'/n$ and
+$v(W-i)=v(i)$. Hence for $1\le l<q$,
+\[
+ v\big(L(\mathbf 1_E(X-z_E)^l)\big)
+ =v\left(-\frac{l}{n}[T^l]\log R(T)\right)
+ \ge v(l)-e+l\delta/2 .
+\]
+Indeed each product contributing to $[T^l](R-1)^k$ has valuation
+at least $\max(k,l\delta)$, and division by $k$ costs at most
+$k/2$ in valuation.
+
+Set $h=e-K-a$ and $H=p^h$, so $HJ\le q/p^K$. Repeat the
+proof of \eqref{eq:groupvanish} at $D=0$ with $j=Hu$ for
+$1\le u\le J$. The terms with $1\le l<H/p^K$ are controlled
+as before. For $l\ge H/p^K$ the change of centre costs no
+precision because $l\delta\ge2(2K+a)$. In the expansion over
+each class the preceding logarithm estimate, including the
+binomial coefficient, gives a lower bound
+\[
+            h-e+l\delta/2\ge K .
+\]
+Thus $v(P_u)\ge K$ for $1\le u\le J$. All bases are units and
+the recurrence again contradicts $v(P_0)\le K-1$. This proves
+the assertion about differences. In a field of absolute
+ramification index $b$ every positive valuation is at least
+$1/b$, giving the last conclusion.
+\end{proof}

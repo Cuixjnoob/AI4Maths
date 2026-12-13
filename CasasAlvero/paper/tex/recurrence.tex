@@ -1,0 +1,276 @@
+\section{A common nonzero coefficient near the leading end}
+\label{sec:simultaneous}
+
+Consider $t$ complex polynomials, each with constant term one
+and $d$ distinct zeros. We prove that, if their degrees are large
+enough, some positive index near zero has a nonzero coefficient
+in all of them. Only the number of distinct zeros enters the bound,
+not their multiplicities.
+
+\begin{theorem}\label{thm:common}
+Let $d,t\ge1$ and put
+\[
+ L=d^t,\qquad B=(2t)^{dt/2},\qquad
+ C(d,t)=BL+t d B^2 L^{d+1}.
+\]
+For $1\le i\le t$ let
+\[
+ P_i(T)=\prod_{a=1}^d (1-\lambda_{ia}T)^{m_{ia}}
+       =\sum_{k\ge0} c_{ik}T^k ,
+\]
+where $m_{ia}$ are positive integers and the $\lambda_{ia}$
+are nonzero and distinct within each row $i$.
+If $\min_i\deg P_i\ge C(d,t)$, there is an integer
+$1\le k\le C(d,t)$ with $\prod_i c_{ik}\ne0$.
+\end{theorem}
+
+The coefficients obey recurrences with rational functions of the
+index as coefficients. At infinity these recurrences have constant
+coefficients. We first choose a step $H$ so that products of
+exponential sums from the limiting recurrences cannot vanish
+identically. Taking every $H$th term may merge several eigenvalues.
+We keep track of the actual dimension of the sampled recurrence
+before using its limit.
+
+\subsection{A step separating products}
+
+\begin{lemma}\label{lem:step}
+For the array in Theorem~\ref{thm:common} there is an integer
+$1\le H\le B$ and a real number $w_{ia}$ attached to each entry
+with the following two properties.
+\begin{enumerate}
+\item Within row $i$, the weights of two entries are equal if
+and only if their $H$th powers are equal.
+\item If $\prod_i\lambda_{ia_i}^H=\prod_i\lambda_{ib_i}^H$, then
+$\sum_i w_{ia_i}=\sum_i w_{ib_i}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $e_{ia}$ be the standard basis of $\Z^{dt}$, and let
+$\chi:\Z^{dt}\to\C^*$ send $e_{ia}$ to $\lambda_{ia}$.
+Let $\mathcal V$ consist of all differences
+$\sum_i(e_{ia_i}-e_{ib_i})$, including differences in a single
+row. Their Euclidean lengths are at most $\sqrt{2t}$.
+
+Start with the zero lattice $D$ and $H=1$. Maintain
+$D=\Z^{dt}\cap\operatorname{span}_{\Q}D$ and $\chi^H=1$ on $D$.
+If some $v\in\mathcal V\setminus D$ satisfies $\chi(v)^H=1$, put
+\[
+ D'=\Z^{dt}\cap\operatorname{span}_{\Q}(D,v),\qquad
+ h=[D':D+\Z v].
+\]
+Replace $D,H$ by $D',hH$. The new character is trivial on $D'$
+because $hD'\subseteq D+\Z v$. Each step increases the rank.
+After selecting vectors $v_1,\ldots,v_s$, the current $H$ equals
+$[D:\sum_j\Z v_j]$ by multiplicativity of indices, since each
+new vector is independent of the previous ones. This index is at
+most the Euclidean volume of their parallelepiped. Indeed the
+covolume of $D$ in its span is at least one by the integer minors
+of any basis matrix. Hence $H\le(2t)^{s/2}\le B$.
+
+At termination, for $v\in\mathcal V$ the condition $\chi(v)^H=1$
+is equivalent to $v\in D$. Choose a linear functional on
+$\mathbb R^{dt}$ vanishing on $D$ and nonzero on every vector of
+$\mathcal V\setminus D$. This is possible by avoiding finitely
+many proper hyperplanes, since an integral vector in the real span
+of $D$ lies in $D$. The values on the $e_{ia}$ are the required
+weights.
+\end{proof}
+
+In particular, suppose $E_i(s)$ are nonzero exponential polynomials
+in $s\ge0$ with bases among $\lambda_{ia}^H$. Combine equal bases
+in each row and discard zero polynomial coefficients. In each row
+there is a unique remaining base of maximum weight. Their product
+has a nonzero polynomial coefficient in $\prod_i E_i(s)$, since
+any other choice has strictly smaller total weight. Distinct
+nonzero bases with polynomial coefficients are linearly independent
+as sequences. For example, powers of the shift minus each unwanted
+base kill its summand and act invertibly on the other summands
+of bounded polynomial degree. Thus $\prod_i E_i$ is not identically
+zero.
+
+\subsection{Sampling a recurrence}
+
+Suppress the row index $i$ and write $D=\deg P$ in this subsection.
+Set
+\[
+ A(T)=\prod_a(1-\lambda_aT)=\sum_{j=0}^d A_jT^j,\qquad
+ G(T)=A(T)P'(T)/P(T)=\sum_{j=0}^{d-1}G_jT^j .
+\]
+Put $c_j=0$ for $j<0$. Comparing coefficients in $AP'=GP$ gives
+\begin{equation}\label{eq:coeff-rec}
+ k c_k=\sum_{j=1}^d(G_{j-1}-(k-j)A_j)c_{k-j}\qquad(k\ge1).
+\end{equation}
+For $Y(k)=(c_k,\ldots,c_{k-d+1})^{\mathsf T}$ let
+$T(X)$ be the rational matrix defined by
+$Y(k+1)=T(k)Y(k)$ via \eqref{eq:coeff-rec}.
+Its first row has denominator $X+1$ and linear numerators.
+The other rows shift the coordinates.
+Since $G_{d-1}=DA_d$, the coefficient of $c_{k-d}$ on the
+right of \eqref{eq:coeff-rec} is $A_d(D+d-k)$.
+In particular all transitions from $Y(0)$ up to $Y(D)$ are
+invertible. The limit $T(\infty)$ has characteristic polynomial
+$Z^d A(1/Z)=\prod_a(Z-\lambda_a)$.
+
+Let $K=\C(X)$, set $T_H(X)=T(X+H-1)\cdots T(X)$, and define
+on row vectors
+\[
+ \Phi(v)(X)=v(X+H)T_H(X),\qquad U_s=\Phi^s(1,0,\ldots,0).
+\]
+The map is invertible and semilinear for the shift of $K$, so $U_s$
+is defined for all integers $s$. For nonnegative $s$,
+$U_s(k)Y(k)=c_{k+Hs}$. The same identity holds for negative $s$
+when $0\le k+Hs\le k\le D$, by the invertibility just proved.
+The space $V=\operatorname{span}_K\{U_s:s\ge0\}$ contains all
+negative rows as well. Indeed $\Phi(V)\subseteq V$ and the two
+spaces have the same dimension.
+
+\begin{lemma}\label{lem:limit}
+If the rows indexed by $S\subseteq\{0,\ldots,L-1\}$ do not span
+$V$ over $K$, there is a nonzero sequence $E(s)$ vanishing on $S$
+of the form $\ell_0(M^s u)$, where $M$ is an invertible complex
+matrix of size at most $d$ with eigenvalues among $\lambda_a^H$,
+$u$ is a column vector and $\ell_0$ is a linear functional.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal O\subset K$ be the ring of rational functions regular
+at infinity, with uniformizer $z=1/X$. The shift $X\mapsto X+H$
+preserves this ring and acts trivially on the residue field.
+All $U_s$ for $s\ge0$ are regular at infinity. Their
+$\mathcal O$-span $\Lambda\subseteq\mathcal O^d$ is free of
+rank $b=\dim_K V$, since $\mathcal O$ is a discrete valuation ring.
+The map $\Phi$ preserves $\Lambda$ and induces a complex linear
+operator $M$ on $\Lambda/z\Lambda$. This vector space has
+dimension $b$ and is spanned by the orbit of the class $u$ of $U_0$.
+
+To check the spectrum, let $Q$ be the characteristic polynomial
+of $T(\infty)^H$. On each quotient
+$z^j\mathcal O^d/z^{j+1}\mathcal O^d$, $j\ge0$, the action of
+$\Phi$ is right multiplication by $T(\infty)^H$, since
+$(X+H)^{-j}=z^j+O(z^{j+1})$. Thus $Q(\Phi)$ raises the order
+of vanishing by at least one. For sufficiently large $a$,
+\[
+ Q(\Phi)^a\Lambda\subseteq\Lambda\cap z^a\mathcal O^d
+                 \subseteq z\Lambda .
+\]
+For the last inclusion, solve for the coordinates in a lattice
+basis using any nonzero $b$-rowed minor of its basis matrix.
+Its inverse has a fixed finite pole order at infinity. It follows
+that $Q(M)^a=0$. All eigenvalues of $M$ are therefore among the
+nonzero $\lambda_a^H$.
+
+If the indicated classes spanned the quotient, $b$ of them would
+have a unit determinant in the lattice basis, so the corresponding
+rows would span $V$. Choose a nonzero functional $\ell_0$ killing
+those classes. It does not kill the entire orbit of $u$, proving
+the assertion.
+\end{proof}
+
+\subsection{A simultaneous index}
+
+\begin{proof}[Proof of Theorem~\ref{thm:common}]
+Choose $H$ from Lemma~\ref{lem:step}. For each row $i$ use the
+construction above, with spaces $V_i$ of dimensions $b_i\le d$.
+For any partition of $0,\ldots,L-1$ into labelled sets
+$S_1,\ldots,S_t$, at least one $S_i$ spans $V_i$ through its
+corresponding rows. Otherwise Lemma~\ref{lem:limit} gives
+sequences $E_i(s)$ with product zero on that whole interval.
+Each sequence is an exponential polynomial by Jordan normal
+form. Their product is a matrix coefficient of the tensor product
+of the $M_i$, of size at most $d^t=L$. By Cayley--Hamilton its
+first $L$ zeros force it to vanish identically, contradicting
+the maximum-weight argument after Lemma~\ref{lem:step}.
+
+We now specialize the rational rows at an integer $k$. For each
+$i$ and each choice of $b_i$ rows among the first $L$ spanning
+$V_i$, choose one nonzero $b_i$-rowed minor. Clearing each row by
+$\prod_{j=1}^{HL}(X+j)$ gives polynomial entries of degree at most
+$HL$, by the transition formula. Thus the chosen minors together
+exclude at most
+\[
+ \sum_i \binom L{b_i} b_i HL\le t d H L^{d+1}
+\]
+nonnegative integer values of $k$. Take a positive multiple of $H$
+outside this exceptional set with
+$k\le H(1+t d H L^{d+1})$. Then
+$k+H(L-1)\le C(d,t)$.
+
+If the theorem fails, assign each $s=0,\ldots,L-1$ to a row $i$
+with $c_{i,k+Hs}=0$. Some $S_i$ spans $V_i$. The corresponding
+specialized basis rows kill $Y_i(k)$. Since $H\mid k$, the row
+$U_{-k/H}$ belongs to $V_i$ and is regular at $k$, as
+$k\le\deg P_i$. It remains in the span of the basis after
+specialization, by solving with the chosen nonvanishing minor.
+Hence it too kills $Y_i(k)$. This gives $c_{i0}=0$, contradicting
+$P_i(0)=1$.
+\end{proof}
+
+\subsection{The degree and the largest multiplicity}
+
+\begin{proof}[Proof of Theorem~\ref{thm:growth}]
+Let $M$ be the largest multiplicity and $N=n-M$. At each of the
+$t$ witness roots $x_i$ take
+\[
+ P_i(T)=T^n f(x_i+1/T)=\prod_{a\ne i}(1+(x_i-x_a)T)^{m_a}.
+\]
+Here $d=r-1$ and $\deg P_i=n-m_i\ge N$. The coefficient of $T^k$
+is $f^{(n-k)}(x_i)/(n-k)!$. At every index $1\le k\le N$
+one polynomial has this coefficient zero. Thus
+$N<C(r-1,t)$ by Theorem~\ref{thm:common}.
+
+Number the root of multiplicity $M$ last. For each prime power
+$p^e\Vert n$, put that root at zero and normalize $p$-adically.
+Since $p\mid\binom nk$ whenever $p^e\nmid k$, the reduction of
+$f$ is a polynomial in $X^{p^e}$. Every root in the residue field
+has multiplicity divisible by $p^e$. At least one nonzero residue
+occurs, and the multiplicity there is the sum of the multiplicities
+of some nonempty subset of the other $r-1$ roots. Consequently
+\begin{equation}\label{eq:subset-degree}
+ n\ \bigm|\ \lcm_{\varnothing\ne I\subseteq\{1,\ldots,r-1\}}
+                   \left(\sum_{i\in I}m_i\right),
+ \qquad n\le N^{\,2^{r-1}-1}.
+\end{equation}
+Now $\log C(r-1,t)=O(rt\log r)$ since $t\le r$.
+Taking logarithms in \eqref{eq:subset-degree} proves the bound.
+\end{proof}
+
+The number of distinct subset sums in \eqref{eq:subset-degree}
+can matter more than their sizes. For example, if the remaining
+$r-1$ roots have $u$ different multiplicities occurring
+$b_1,\ldots,b_u$ times, there are at most
+$\prod_i(1+b_i)-1$ nonempty sums. For fixed $u$ this gives
+$\log n=O_u(r^{u+2}\log r)$. If all $r-1$ multiplicities are
+equal to $m$, the lcm is exactly $mL_{r-1}$ and
+$\log n=O(r^2\log r)$.
+
+\begin{corollary}\label{cor:real}
+In the setting of Theorem~\ref{thm:growth}, if the roots are
+collinear in a complex embedding, then
+$\log(n-M)=O(r\log(t+1))$.
+\end{corollary}
+
+\begin{proof}
+Make the roots real by an affine transformation. In the proof of
+Theorem~\ref{thm:common} use $H=2$ and $L=t(d-1)+1$, where
+$d=r-1$. We verify that every partition still gives a spanning
+set of rows for some $i$.
+
+All the bases of the sequences in Lemma~\ref{lem:limit} are now
+positive. Each nonzero sequence has at most $d-1$ distinct zeros
+on the nonnegative integers. Indeed its expression from Jordan
+normal form extends to a sum of $e^{a x}P_a(x)$ with distinct
+real $a$ and $\sum_a(1+\deg P_a)\le d$, summing only over nonzero
+terms. Take a nonzero real or imaginary part. Divide by one
+exponential and differentiate. The sum of the degree counts drops
+by at least one. Rolle's theorem and induction give the bound,
+with the constant case immediate. Thus $t$ such zero sets cannot
+cover $L$ indices.
+
+The specialization argument now excludes at most
+$2tdL\max_{1\le b\le d}\binom Lb$ starting indices. Since
+$d\le L\le td$, we have $\binom Lb\le(eL/b)^b\le(et)^d$.
+The same choice of an even starting index gives
+$N=n-M<2L+4tdL(et)^d$, as required.
+\end{proof}
