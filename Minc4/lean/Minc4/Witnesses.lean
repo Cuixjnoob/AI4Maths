@@ -63,12 +63,12 @@ theorem permanent_expand {n : ℕ} (A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℕ) 
 
 /-- A computable permanent for the finite witnesses. Zero entries omit the
 corresponding minor completely. -/
-private def permanentRecursive : {n : ℕ} → Matrix (Fin n) (Fin n) ℕ → ℕ
+def permanentRecursive : {n : ℕ} → Matrix (Fin n) (Fin n) ℕ → ℕ
   | 0, _ => 1
   | _ + 1, A => ∑ i, if A i 0 = 0 then 0
       else A i 0 * permanentRecursive (A.submatrix i.succAbove Fin.succ)
 
-private theorem permanentRecursive_correct {n : ℕ} (A : Matrix (Fin n) (Fin n) ℕ) :
+theorem permanentRecursive_correct {n : ℕ} (A : Matrix (Fin n) (Fin n) ℕ) :
     permanentRecursive A = A.permanent := by
   induction n with
   | zero => exact Matrix.permanent_isEmpty.symm

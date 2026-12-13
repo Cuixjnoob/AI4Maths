@@ -8,5 +8,14 @@ import ThomasFermi
 #print axioms ThomasFermi.branch_seven
 #print axioms ThomasFermi.branch_certificate
 #print axioms ThomasFermi.no_invariant_at_infinity
+#print axioms ThomasFermi.primitive_solution_relation
+#print axioms ThomasFermi.monic_invariant_of_algebraic_solution
+#print axioms ThomasFermi.monic_invariant_of_solution_relation
+#print axioms ThomasFermi.evaluated_invariant_at_infinity
+#print axioms ThomasFermi.infinity_cofactor_vanishing
+#print axioms ThomasFermi.infinity_fraction_model
+#print axioms ThomasFermi.no_regular_invariant_at_infinity
+#print axioms ThomasFermi.regular_representatives_of_degree_bounds
+#print axioms ThomasFermi.no_original_invariant_of_degree_bounds
 #print axioms ThomasFermi.degree_drop_le_one
 #print axioms ThomasFermi.tower_visits_one

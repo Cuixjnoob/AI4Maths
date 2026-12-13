@@ -7,4 +7,4 @@ The paper gives the maximum permanent of a degree-four binary matrix at every or
 - [Manuscript PDF](paper/paper.pdf) and [LaTeX source](paper/tex/main.tex)
 - [Lean statements and reproduction](lean/README.md) and [axiom audit](lean/Verify.lean)
 - [Prefix and small-block certificates](code/README.md) and [evidence map](paper/tex/EVIDENCE.md)
-- [Original manuscript](<Minc4 (1).pdf>)
+- [Original manuscript](paper/archive/original.pdf)

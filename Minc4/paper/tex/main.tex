@@ -359,16 +359,20 @@ spectra, permutation orbits and circulant permanents. The arithmetic
 used for pruning is one-sided, so the strict comparisons do not depend
 on floating-point evaluations of $\rho$.
 
-The Lean companion checks that every accepted integer pruning
-comparison implies \eqref{eq:prune} for the supplied counts of
-local matchings. It verifies the five representative matrices and
-permanents, the factorization over square blocks, and attainment
-of the stated values by degree-four matrices. Given a matrix
-decomposition with the classified small blocks and the strict local
-bounds on all other blocks, Lean derives the maximum and gap with
-their equality cases. The manuscript supplies the graph decomposition,
-the Br\'egman bound on completions, and the coverage of the finite
-search whose outcomes are checked by the programs.
+Lean proves Br\'egman's inequality and the bound in Lemma~\ref{lem:prefix}.
+It translates the integer
+pruning comparison to the strict bound on completions, constructs
+the connected block decomposition of a regular matrix, and classifies
+the blocks of orders four through seven. It also verifies the finite
+circulant cases. Lean's compiled evaluator checks the orbit tests at
+orders six and seven and the circulant enumeration at order seven.
+
+Given the two connected-order inequalities in
+Proposition~\ref{prop:large}, Lean proves the global bounds and their
+equality classifications for an arbitrary regular matrix. It also
+constructs witnesses attaining both bounds. The paper supplies the
+coverage argument for the search that proves the connected-order
+inequalities, and the C++ verifier checks its finite table.
 
 \begin{thebibliography}{9}
 \raggedright

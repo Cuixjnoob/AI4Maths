@@ -224,6 +224,17 @@ has degree two. Thus the equations admit positive nonintegral weights.
 \input{six}
 \input{sparse}
 \input{terms}
+
+\section*{Lean verification}
+
+The Lean companion verifies the normalized derivative identities and
+the resulting coefficient recursion for witnesses, including descent
+to a subring containing the witnesses. It verifies the prime-power
+reduction in characteristic \(p\) for monic polynomials with integral
+derivative witnesses, and the coefficient recurrence that forbids
+consecutive equal witnesses. The root-count estimates and the finite rank, elimination
+and sparse checks are given in the manuscript and its Python programs.
+
 \appendix
 \input{arithmetic}
 \input{local}

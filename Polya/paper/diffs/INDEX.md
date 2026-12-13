@@ -20,3 +20,10 @@
 - 改动 明确高维收敛的是估计中的乘法系数。用周期性测试函数和双波截面分别证明两类逐截面比较的系数不能优于 1.005 和 0.995，并加入常数逐项核查。
 - 源码 SHA-256 677baa2f5052dabf2a94a36831db7b64e4cba8ed07f0e1fa601444983cd969b1 → 183bc6e41ce62857b0812793e98129d44c58f138682b4555a630476c99300998
 - PDF paper.pdf · SHA-256 2c510d2f94272a3c30a76d1483ab2d91cb7f45809af8286ca6c817049ea3a727
+
+## 2026-12-13T21:01:57+08:00 · lean-verification
+
+- [20261213-210157456293-lean-verification.diff](20261213-210157456293-lean-verification.diff)
+- 改动 补记柱体计数的舍入及全长度等价，并记录 Bernstein 多项式的形式化下界。
+- 源码 SHA-256 183bc6e41ce62857b0812793e98129d44c58f138682b4555a630476c99300998 → baafce05baf29930ec2ec98d6f4b2e6281e95002ba398843c60d9a175cb6d31d
+- PDF paper.pdf · SHA-256 24ca5bf999f2424d54de8def7e1877a14f0c1645394e7cdfa35b6b05ca3f7d39

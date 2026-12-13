@@ -603,17 +603,20 @@ $2x^{25}/(25(1-x^2))$.
 
 \section{Lean verification}
 
-The Lean companion verifies the finite matrix resolvent bound from
-a symmetric inverse of the compressed diagonal matrix, the pointwise
-log-cosh expansion, the moment threshold arithmetic, and both rounding
-regimes. From \eqref{eq:transport} and the angular bounds it derives
-\eqref{eq:deficit}, proves block averaging of the projection matrix at
-zero deficit, and verifies the block orthant integral and its balanced
-equality case. The paper supplies the geometric cone normalization,
-the determinant logarithm integral, the transport and Hermite arguments,
-the continuous quadrature error bounds, and the geometric stability
-proof. The finite midpoint computation is reproducible with Python
-integers and rational comparisons.
+The Lean companion verifies the exponential integral on the cone over
+a finite convex hull, the log-determinant remainder in
+Lemma~\ref{lem:det}, and the change-of-variables and Jensen inequality
+for an injective transport with positive Jacobian. It also verifies the
+symmetry argument for the shifted log-cosh expectation.
+The fixed-point computation in Appendix~\ref{app:certificate}
+is checked by Lean's compiled evaluator and independently reproduced
+with Python integers.
+From \eqref{eq:transport} and the angular bounds, Lean derives
+\eqref{eq:deficit} and checks the block-averaging conclusion at zero
+deficit and the balanced orthant integral. The paper identifies the
+base of the cone with the simplex projection and supplies the Gaussian
+transport hypotheses, the Hermite and continuous quadrature arguments,
+and the stability proof.
 
 \begin{thebibliography}{9}
 \raggedright

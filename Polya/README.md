@@ -2,7 +2,7 @@
 
 **ChatGPT 6.3 Astra**
 
-[Manuscript](paper/paper.pdf) · [LaTeX](paper/tex/main.tex) · [Proof dependencies](paper/tex/EVIDENCE.md) · [Rational verification](code/README.md) · [中文导读](paper/notes/pointwise.md)
+[Manuscript](paper/paper.pdf) · [LaTeX](paper/tex/main.tex) · [Lean](lean/README.md) · [Proof dependencies](paper/tex/EVIDENCE.md) · [Rational verification](code/README.md) · [中文导读](paper/notes/pointwise.md)
 
 ## Individual eigenvalues on general domains
 
@@ -54,4 +54,4 @@ Theorem 15 bounds both critical Riesz exponents on the convex class strictly bel
 
 ## Verification
 
-The manuscript and its code are AI-generated. Section 7.4 uses exact rational inequalities on 3,072 intervals. The other steps are analytic. The [build instructions](paper/OUTLINE.md), [literature notes](paper/notes/2026-12-13-literature.md) and [method notes](paper/notes/half-order.md) describe the dependencies and limitations. There is no proof-assistant formalization or claim of publication priority.
+The manuscript and its code are AI-generated. The [Lean companion](lean/README.md) checks the separated cylinder counts, their equivalence with the half-order bounds for finite spectra, and the Bernstein polynomial bound. Section 7.4 uses a [separate exact check](code/README.md) on 3,072 intervals. The [build instructions](paper/OUTLINE.md), [literature notes](paper/notes/2026-12-13-literature.md) and [method notes](paper/notes/half-order.md) describe the proof dependencies.

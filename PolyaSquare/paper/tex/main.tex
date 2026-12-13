@@ -786,6 +786,16 @@ well-defined local $H^1$ extension, and disjointness allows summation
 of the bounds. Compactness follows by extending to $Q_L$, using the
 compact embedding there and restricting to $\Omega$.
 
+\section*{Lean verification}
+
+The Lean companion checks the Schur-complement identity for symmetric
+elimination, the five rational pivot counts in Section~4, and the strict
+inequalities for Neumann mode indices 2 through 39 in Section~6.3.
+Lean's compiled evaluator checks the pivot counts. The lattice
+ranges and parameter boxes are reproduced by
+\texttt{code/verify\_square.cpp}. The comparison with the variational
+counts is supplied by the paper.
+
 \begin{thebibliography}{9}
 \raggedright
 \bibitem{C}

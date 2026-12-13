@@ -20,3 +20,10 @@
 - 改动 按用户指定署名 ChatGPT 6.3 Astra，同步标题页、PDF 元数据与 AI 说明。
 - 源码 SHA-256 7756aa3fd9129c0ffecefcb5e8f0f2a2ffaff1694095da9075081629c5e0a1a7 → aa81a7cd61d2daf41433c1accf33382908e1fe5a5749d1691252423680d4cbbe
 - PDF paper.pdf · SHA-256 1572073fd6c2783f3f75c7918c8ff9775135fc3d89b6ca2dc24510aeac1b1476
+
+## 2026-12-13T21:01:57+08:00 · lean-verification
+
+- [20261213-210157455271-lean-verification.diff](20261213-210157455271-lean-verification.diff)
+- 改动 补记五组有理主元、Schur 补恒等式与第 2 至 39 个 Neumann 模态的不等式。
+- 源码 SHA-256 aa81a7cd61d2daf41433c1accf33382908e1fe5a5749d1691252423680d4cbbe → aaef78b80221f199a7d3970bcc9326c228af715781b7b9c27e9567becc674d3f
+- PDF paper.pdf · SHA-256 219e6b235a9a644333daf04cf0381c89d0cf05e00a502edff1830f001db359d6

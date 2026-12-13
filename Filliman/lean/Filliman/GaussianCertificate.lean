@@ -11,13 +11,13 @@ public section
 namespace Filliman
 
 /-- The six midpoint centers, in millionths, from Appendix A. -/
-def centerA : Fin 6 → ℤ := ![408017, 300165, 160861, 131808, 73072, 66422]
+@[expose] def centerA : Fin 6 → ℤ := ![408017, 300165, 160861, 131808, 73072, 66422]
 
-def centerB : Fin 6 → ℤ := ![300165, 131808, 66422, 36501, 21455, 13374]
+@[expose] def centerB : Fin 6 → ℤ := ![300165, 131808, 66422, 36501, 21455, 13374]
 
-def centerV : Fin 6 → ℤ := ![338583, 148117, 194398, 89292, 114657, 49061]
+@[expose] def centerV : Fin 6 → ℤ := ![338583, 148117, 194398, 89292, 114657, 49061]
 
-def centerW : Fin 6 → ℤ := ![-184774, 123967, -20955, 121802, 5826, 97602]
+@[expose] def centerW : Fin 6 → ℤ := ![-184774, 123967, -20955, 121802, 5826, 97602]
 
 noncomputable def endpoint (center : ℤ) : ℝ := ((|center| + 25 : ℤ) : ℝ) / 1000000
 

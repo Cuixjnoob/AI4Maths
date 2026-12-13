@@ -6,4 +6,4 @@ The sharp results concern half-order means, cylinders, sectors and the convex-cl
 
 The two proofs in Sections 4 and 5 address pointwise counting directly. Neither requires the common endpoint used in the Dirichlet half-order argument. Section 10 identifies two strict limitations of applying a universal comparison separately to each transverse section. To go further one would have to use additional information, for example the evolution of the boundary data between successive sections. Inverting a half-order inequality by differentiation would also require an additional sign argument.
 
-See the [proof map](paper/tex/EVIDENCE.md), [notes](paper/notes/INDEX.md) and the [square-frame project](../PolyaSquare/README.md).
+The [Lean project](lean/README.md) verifies the cylinder rounding equivalences and the positive Bernstein lower bound in Section 5.3. See the [proof map](paper/tex/EVIDENCE.md), [notes](paper/notes/INDEX.md) and the [square-frame project](../PolyaSquare/README.md).

@@ -17,3 +17,9 @@ import Filliman
 #print axioms Filliman.block_integral_formula
 #print axioms Filliman.balanced_block_integral
 #print axioms Filliman.hasSum_log_cosh_hazard
+#print axioms Filliman.vertexCone_integral
+#print axioms Filliman.log_det_compression
+#print axioms Filliman.log_cone_ge_integral_log_jacobian
+#print axioms Filliman.integral_log_cosh_le_shift
+#print axioms Filliman.GaussianMidpoint.positive_at_node
+#print axioms Filliman.GaussianMidpoint.midpoint_center_enclosures

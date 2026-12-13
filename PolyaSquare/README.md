@@ -18,7 +18,8 @@ The perforated open set and the open holes must be mutually disjoint and cover t
 Chandru's earlier Dirichlet preprint covers arbitrary displacement for parallel square holes and allows a larger total side length for finite collections of square holes. Our estimates add an explicit gap on the stated ranges. The two Neumann results treat all thicknesses with controlled displacement and many holes under size conditions that are independent of the number of holes.
 
 - [Manuscript PDF](paper/paper.pdf) and [LaTeX source](paper/tex/main.tex)
+- [Lean statements and reproduction](lean/README.md)
 - [Exact verification and reproduction](code/README.md)
 - [Evidence map](paper/tex/EVIDENCE.md) and [literature notes](paper/notes/2026-12-13-literature.md)
 
-The argument combines analysis with exact C++ and Python checks. The continuous part is a paper proof. The project makes no claim of a solution on arbitrary domains or of publication priority.
+The Lean companion checks the five rational pivot counts, the Schur-complement identity, and the strict low-frequency Neumann inequalities. The paper gives the continuous argument on the ranges stated above, with exact C++ and Python checks for the remaining finite certificates.

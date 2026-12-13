@@ -2250,6 +2250,17 @@ on the preceding sections. Controlling that relation may permit a
 sharper estimate. The unrestricted pointwise inequalities
 \eqref{eq:polya} remain unresolved here.
 
+\section*{Lean verification}
+
+The Lean companion verifies the Dirichlet and Neumann longitudinal
+mode formulas, including the two energy cutoffs. For a given finite
+transverse spectrum, it derives the equivalences between the half-order
+bound and counting bounds at all interval lengths. It also verifies the
+Bernstein change of basis and strict positivity of the polynomial
+used in Section~5.3. The spectral reductions and continuous estimates
+are supplied by the paper. The radial interval check is reproduced
+by \texttt{code/verify\_radial.py}.
+
 \begin{thebibliography}{99}
 \raggedright
 \bibitem{Kr} P. Kr\"oger,

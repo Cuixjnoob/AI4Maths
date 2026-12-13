@@ -1,0 +1,55 @@
+diff --git old/EVIDENCE.md new/EVIDENCE.md
+index 8cad51b213a679090eef7855e85d2b3d220eddea..a778bb98f6443f3339a2de7f19f04d2093c854fc 100644
+--- old/EVIDENCE.md
++++ new/EVIDENCE.md
+@@ -1,10 +1,10 @@
+ # Proof and verification map
+ 
+-The supplied [original manuscript](<../../Minc4 (1).pdf>) is the source of the results, proofs and search tables. The revised TeX follows the [Thomas–Fermi article](../../../thomas-fermi-non-liouvillian/paper/tex/main.tex). The initial [revision record](../diffs/INDEX.md) tracks the English edition.
++The supplied [original manuscript](../archive/original.pdf) is the source of the results, proofs and search tables. The revised TeX follows the [Thomas–Fermi article](../../../thomas-fermi-non-liouvillian/paper/tex/main.tex). The [revision record](../diffs/INDEX.md) tracks the English edition.
+ 
+ | Claim in the current paper | Mathematical evidence | Computational verification |
+ |---|---|---|
+-| Uniform bound for connected components | Sections 2–3, the Brégman bound, coverage under prefix relabeling, and the integer pruning rule | [verify_prefix.cpp](../../code/verify_prefix.cpp) reproduces the complete table. [PrefixWeights.lean](../../lean/Minc4/PrefixWeights.lean) proves the implication of each accepted integer comparison for the true radical weights. |
+-| Optimal small blocks and all equality types | Section 4, binary mask enumeration and the permutation orbits | [verify_blocks.py](../../code/verify_blocks.py) verifies the spectra and disjoint extremal orbits. [Witnesses.lean](../../lean/Minc4/Witnesses.lean) checks regularity, permanent and the inequivalence of \(F,G\). |
+-| Maximum at every order and sharp \(444/451\) gap | Section 4, local component ratios and the normal forms after replacement | [BlockPermanent.lean](../../lean/Minc4/BlockPermanent.lean) verifies the matrix conclusions under a supplied decomposition and local certificates. [MatrixAttainment.lean](../../lean/Minc4/MatrixAttainment.lean) constructs actual degree-four witnesses for both bounds. |
+-| Circulant attainment | Section 5, cyclic symmetry and the finite cases | [verify_blocks.py](../../code/verify_blocks.py) verifies the 35 order-seven circulants and the witnesses at orders five and six. |
++| Uniform bound for connected components | Sections 2–3 give the exposed-row argument and the search coverage under prefix relabeling. | [Bregman.lean](../../lean/Minc4/Bregman.lean) and [PrefixBound.lean](../../lean/Minc4/PrefixBound.lean) prove the completion bound. [PrefixWeights.lean](../../lean/Minc4/PrefixWeights.lean) verifies directed rounding. [verify_prefix.cpp](../../code/verify_prefix.cpp) checks the complete table. |
++| Optimal small blocks and all equality types | Section 4 uses binary mask enumeration and permutation orbits. | [SmallBlocks.lean](../../lean/Minc4/SmallBlocks.lean) verifies the classifications at orders four through seven. [verify_blocks.py](../../code/verify_blocks.py) independently verifies the spectra and orbits. [Witnesses.lean](../../lean/Minc4/Witnesses.lean) proves the inequivalence of \(F,G\). |
++| Maximum at every order and sharp \(444/451\) gap | Section 4 combines the local component ratios and the normal forms after replacement. | [GraphDecomposition.lean](../../lean/Minc4/GraphDecomposition.lean) constructs the connected blocks. [MainTheorems.lean](../../lean/Minc4/MainTheorems.lean) proves the global bounds and equality cases from the two connected-order bounds. [MatrixAttainment.lean](../../lean/Minc4/MatrixAttainment.lean) constructs actual degree-four witnesses. |
++| Circulant attainment | Section 5, cyclic symmetry and the finite cases | [Circulants.lean](../../lean/Minc4/Circulants.lean) and [verify_blocks.py](../../code/verify_blocks.py) verify the 35 order-seven circulants and the witnesses at orders five and six. |
+diff --git old/main.tex new/main.tex
+index 3d7e88ee03adc5a42c443886766a6f720df42b21..524a2d0f44f5dd14c05e9b49c3a4a68f902b83a8 100644
+--- old/main.tex
++++ new/main.tex
+@@ -359,16 +359,20 @@ spectra, permutation orbits and circulant permanents. The arithmetic
+ used for pruning is one-sided, so the strict comparisons do not depend
+ on floating-point evaluations of $\rho$.
+ 
+-The Lean companion checks that every accepted integer pruning
+-comparison implies \eqref{eq:prune} for the supplied counts of
+-local matchings. It verifies the five representative matrices and
+-permanents, the factorization over square blocks, and attainment
+-of the stated values by degree-four matrices. Given a matrix
+-decomposition with the classified small blocks and the strict local
+-bounds on all other blocks, Lean derives the maximum and gap with
+-their equality cases. The manuscript supplies the graph decomposition,
+-the Br\'egman bound on completions, and the coverage of the finite
+-search whose outcomes are checked by the programs.
++Lean proves Br\'egman's inequality and the bound in Lemma~\ref{lem:prefix}.
++It translates the integer
++pruning comparison to the strict bound on completions, constructs
++the connected block decomposition of a regular matrix, and classifies
++the blocks of orders four through seven. It also verifies the finite
++circulant cases. Lean's compiled evaluator checks the orbit tests at
++orders six and seven and the circulant enumeration at order seven.
++
++Given the two connected-order inequalities in
++Proposition~\ref{prop:large}, Lean proves the global bounds and their
++equality classifications for an arbitrary regular matrix. It also
++constructs witnesses attaining both bounds. The paper supplies the
++coverage argument for the search that proves the connected-order
++inequalities, and the C++ verifier checks its finite table.
+ 
+ \begin{thebibliography}{9}
+ \raggedright

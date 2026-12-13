@@ -1,0 +1,17 @@
+module
+
+import CasasAlvero
+
+#print axioms CasasAlvero.hasseDeriv_appell
+#print axioms CasasAlvero.derivative_appell
+#print axioms CasasAlvero.iteratedDerivative_isRoot_iff
+#print axioms CasasAlvero.witness_coefficient
+#print axioms CasasAlvero.coeff_mem_subring_of_witnesses
+#print axioms CasasAlvero.appell_primePower
+#print axioms CasasAlvero.primePower_witness_reduces_to_zero
+#print axioms CasasAlvero.pure_power_of_common_witness
+#print axioms CasasAlvero.appell_normalizedCoefficients
+#print axioms CasasAlvero.monic_primePower_reduction
+#print axioms CasasAlvero.cleared_derivative_product
+#print axioms CasasAlvero.no_coeff_zero_window
+#print axioms CasasAlvero.split_product_no_repeated_hasse_witness_window

@@ -7,4 +7,4 @@ For a regular simplex with \(N=n+1\) vertices and edge length \(\sqrt2\), put \(
 - [Manuscript PDF](paper/paper.pdf) and [LaTeX source](paper/tex/main.tex)
 - [Lean statements and reproduction](lean/README.md) and [axiom audit](lean/Verify.lean)
 - [Gaussian moment certificate](code/README.md) and [evidence map](paper/tex/EVIDENCE.md)
-- [Original manuscript](<Filliman .pdf>)
+- [Original manuscript](paper/archive/original.pdf)
